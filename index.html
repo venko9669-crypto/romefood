@@ -136,7 +136,7 @@ body.fs #mapwrap{position:fixed;inset:0;z-index:2000;height:auto;border:0}
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <script>
 {
-const HOTEL=[41.90338,12.50446];
+const HOTEL=[41.9033675,12.5073378];
 const CATS={
  buf:{n:'Бюфет',c:'#d9482b',k:'food'},meat:{n:'Месо',c:'#7a1f1a',k:'food'},pasta:{n:'Паста',c:'#e3a72f',k:'food'},pizza:{n:'Пица',c:'#2f7d4f',k:'food'},sand:{n:'Сандвичи',c:'#c2557a',k:'food'},cheap:{n:'Евтино',c:'#3a6ea5',k:'food'},
  mon:{n:'Монументи',c:'#8a5a2b',k:'sight'},church:{n:'Църкви',c:'#6b3fa0',k:'sight'},sq:{n:'Площади и фонтани',c:'#0f8a9d',k:'sight'},view:{n:'Гледки',c:'#e0115f',k:'sight'},mus:{n:'Музеи и дворци',c:'#455a64',k:'sight'},park:{n:'Паркове',c:'#4a8c2a',k:'sight'},xmas:{n:'Коледа и шопинг',c:'#c62828',k:'sight'}
@@ -160,7 +160,7 @@ function setV(p,on){if(on)VIS[p.n]=new Date().toISOString().slice(0,10);else del
 const icon=p=>L.divIcon({className:'',html:`<div class="pin${p.k==='sight'?' s':''}${isV(p)?' v':''}" style="--c:${CATS[p.c].c}"></div>`,iconSize:[20,20],iconAnchor:[10,10],popupAnchor:[0,-8]});
 const save=()=>{try{localStorage.setItem('rome-food',JSON.stringify({mode:st.mode,cat:st.cat,open:st.open,hidev:st.hidev}))}catch(e){}};
 const from=()=>st.base==='me'&&st.me?st.me:HOTEL;
-const HOTEL_NAME='Хотел Palma Residence',HOTEL_ADDR='Via Varese 5, до гара Термини';
+const HOTEL_NAME='Хотел Palma Residences',HOTEL_ADDR='Viale Castro Pretorio 25, до гара Термини';
 const dirs=p=>`https://www.google.com/maps/dir/?api=1&destination=${p.pid?encodeURIComponent(p.n+' Roma')+'&destination_place_id='+p.pid:p.lat+','+p.lng}&travelmode=${p.min<=30?'walking':'transit'}`;
 const dist=p=>p.min<=30?`~${p.min} мин пеша`:`${p.km.toFixed(1)} км`;
 const photos=p=>p.pid?`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(p.n+' Roma')}&query_place_id=${p.pid}`:`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(p.n+' Roma')}`;
