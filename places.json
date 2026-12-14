@@ -596,8 +596,7 @@
 "kind": "sight",
 "lat": 41.88502,
 "lng": 12.44488,
-"wiki": "Villa_Doria_Pamphili",
-"query": "Villa Doria Pamphili Rome"
+"query": "Villa Doria Pamphili lago"
 },
 {
 "name": "Борго Пио",
@@ -628,16 +627,14 @@
 "kind": "sight",
 "lat": 41.8998,
 "lng": 12.483,
-"wiki": "Madonna_dell'Archetto",
-"query": "Madonna dell'Archetto Rome"
+"query": "Madonna dell'Archetto"
 },
 {
 "name": "Слонът с обелиска",
 "kind": "sight",
 "lat": 41.8981,
 "lng": 12.4779,
-"wiki": "Elephant_and_Obelisk",
-"query": "Elephant and Obelisk Rome"
+"query": "Pulcino della Minerva"
 },
 {
 "name": "Палацо Балдока-Мучоли",
@@ -660,16 +657,14 @@
 "kind": "sight",
 "lat": 41.9011,
 "lng": 12.48,
-"wiki": "Palazzo_Chigi",
-"query": "Palazzo Chigi Rome"
+"query": "Palazzo Chigi Roma"
 },
 {
 "name": "Палацо Фалкониери",
 "kind": "sight",
 "lat": 41.8946,
 "lng": 12.4697,
-"wiki": "Palazzo_Falconieri",
-"query": "Palazzo Falconieri Rome"
+"query": "Palazzo Falconieri"
 },
 {
 "name": "Палацо Ведекинд",
@@ -724,8 +719,7 @@
 "kind": "sight",
 "lat": 41.8948,
 "lng": 12.5048,
-"wiki": "Piazza_Vittorio_Emanuele_II_(Rome)",
-"query": "Piazza Vittorio Emanuele II Rome"
+"query": "Piazza Vittorio Emanuele II giardini"
 },
 {
 "name": "Четирите фонтана",
@@ -788,8 +782,7 @@
 "kind": "sight",
 "lat": 41.8933,
 "lng": 12.4827,
-"wiki": "Palazzo_Senatorio",
-"query": "Palazzo Senatorio Rome"
+"query": "Palazzo Senatorio Campidoglio"
 },
 {
 "name": "Римската опера",
@@ -964,7 +957,6 @@
 "kind": "sight",
 "lat": 41.8995,
 "lng": 12.4796,
-"wiki": "Temple_of_Hadrian",
-"query": "Temple of Hadrian Rome"
+"query": "Tempio di Adriano Piazza di Pietra"
 }
 ]

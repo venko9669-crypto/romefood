@@ -676,26 +676,6 @@
    "d": 1
   }
  ],
- "Вила Памфили: Езерото Белведере": [
-  {
-   "f": "img/7025bd09c8-1.jpg",
-   "a": "Ryan Hodnett",
-   "l": "CC BY-SA 4.0",
-   "s": "https://commons.wikimedia.org/wiki/File:Great_Horsetail_(Equiseto_Massimo)_(Equisetum_telmateia)_-_Rome,_Italy_2024-03-03.jpg"
-  },
-  {
-   "f": "img/7025bd09c8-2.jpg",
-   "a": "Ryan Hodnett",
-   "l": "CC BY-SA 4.0",
-   "s": "https://commons.wikimedia.org/wiki/File:Palm_(Arecaceae)_-_Rome,_Italy_2024-03-03.jpg"
-  },
-  {
-   "f": "img/7025bd09c8-3.jpg",
-   "a": "Ryan Hodnett",
-   "l": "CC BY-SA 4.0",
-   "s": "https://commons.wikimedia.org/wiki/File:Pond_Sliders_(Testuggine_Palustre_Americana)_(Trachemys_scripta)_-_Rome,_Italy_2024-03-03_(03).jpg"
-  }
- ],
  "Борго Пио": [
   {
    "f": "img/36986f6e84-1.jpg",
@@ -748,74 +728,9 @@
    "a": "Jean-Pol GRANDMONT",
    "l": "CC BY 4.0",
    "s": "https://commons.wikimedia.org/wiki/File:0_Domus_Severiana_-_Mt_Palatin_-_Rome.jpg"
-  },
-  {
-   "f": "img/9cc4e10a73-3.jpg",
-   "a": "Maarten van Heemskerck",
-   "l": "Public domain",
-   "s": "https://commons.wikimedia.org/wiki/File:Heemskerck,_Maarten_van_-_Blick_von_der_Domus_Severiana_zum_Kolosseum.jpg"
   }
  ],
- "Мадоната на Арките (Madonna dell'Archetto)": [
-  {
-   "f": "img/2b5c4863ea-1.jpg",
-   "a": "Joris",
-   "l": "CC BY-SA 4.0",
-   "s": "https://commons.wikimedia.org/wiki/File:Interior_of_Santa_Rita_da_Cascia_alle_Vergini_(Rome)_2025_I.jpg"
-  },
-  {
-   "f": "img/2b5c4863ea-2.jpg",
-   "a": "Joris",
-   "l": "CC BY-SA 4.0",
-   "s": "https://commons.wikimedia.org/wiki/File:Interior_of_Santa_Rita_da_Cascia_alle_Vergini_(Rome)_2025_E.jpg"
-  },
-  {
-   "f": "img/2b5c4863ea-3.jpg",
-   "a": "Joris",
-   "l": "CC BY-SA 4.0",
-   "s": "https://commons.wikimedia.org/wiki/File:Interior_of_Santa_Rita_da_Cascia_alle_Vergini_(Rome)_2025_F.jpg"
-  }
- ],
- "Слонът с обелиска": [
-  {
-   "f": "img/ae5ed947b2-1.jpg",
-   "a": "My Past",
-   "l": "CC BY 2.0",
-   "s": "https://commons.wikimedia.org/wiki/File:Michelangelo_%E2%80%93_Cristo_della_Minerva.jpg"
-  },
-  {
-   "f": "img/ae5ed947b2-2.jpg",
-   "a": "Rodney",
-   "l": "CC BY-SA 2.0",
-   "s": "https://commons.wikimedia.org/wiki/File:Funeral_Monument_of_Benedict_XIII_(20247976331).jpg"
-  },
-  {
-   "f": "img/ae5ed947b2-3.jpg",
-   "a": "Vlad Lesnov",
-   "l": "CC BY 3.0",
-   "s": "https://commons.wikimedia.org/wiki/File:Santa_Maria_sopra_Minerva_-_panoramio.jpg"
-  }
- ],
- "Палацо Балдока-Мучоли": [
-  {
-   "f": "img/467691e03b-1.jpg",
-   "a": "Peter1936F",
-   "l": "CC BY-SA 4.0",
-   "s": "https://commons.wikimedia.org/wiki/File:Via_Giulia_Farnesebogen.jpg"
-  },
-  {
-   "f": "img/467691e03b-2.jpg",
-   "a": "Galzu",
-   "l": "Public domain",
-   "s": "https://commons.wikimedia.org/wiki/File:Via_Giulia_-_La_fontana_del_Mascherone.JPG"
-  },
-  {
-   "f": "img/467691e03b-3.jpg",
-   "a": "Alex1011",
-   "l": "CC BY-SA 3.0",
-   "s": "https://commons.wikimedia.org/wiki/File:ViaGiulia.jpg"
-  }
- ],
+ "Палацо Балдока-Мучоли": [],
  "Палацо Барберини": [
   {
    "f": "img/f7057e97a1-1.jpg",
@@ -824,33 +739,13 @@
    "s": "https://commons.wikimedia.org/wiki/File:Ceiling_of_Palazzo_Barberini.jpg"
   },
   {
-   "f": "img/f7057e97a1-2.jpg",
-   "a": "Livioandronico2013",
-   "l": "CC BY-SA 4.0",
-   "s": "https://commons.wikimedia.org/wiki/File:Ceiling_in_Palazzo_Barberini_(Roma).jpg"
-  },
-  {
    "f": "img/f7057e97a1-3.jpg",
    "a": "Livioandronico2013",
    "l": "CC BY-SA 4.0",
    "s": "https://commons.wikimedia.org/wiki/File:Fontaine_of_Palazzo_Barberini_(Rome).jpg"
   }
  ],
- "Палацо Киджи": [],
- "Палацо Фалкониери": [],
  "Палацо Ведекинд": [
-  {
-   "f": "img/3808f8e39c-1.jpg",
-   "a": "Pymouss",
-   "l": "CC BY-SA 4.0",
-   "s": "https://commons.wikimedia.org/wiki/File:Roma_-_Colonna_di_Marco_Aurelio_20231229.jpg"
-  },
-  {
-   "f": "img/3808f8e39c-2.jpg",
-   "a": "jeffwarder",
-   "l": "CC BY-SA 3.0",
-   "s": "https://commons.wikimedia.org/wiki/File:Roma_-_Column_of_Marcus_Aurelius_-_Piazza_Colonna_-_panoramio.jpg"
-  },
   {
    "f": "img/3808f8e39c-3.jpg",
    "a": "Anil Öztas",
@@ -864,12 +759,6 @@
    "a": "Alex Sirac",
    "l": "CC BY 4.0",
    "s": "https://commons.wikimedia.org/wiki/File:A_column_in_the_middle_of_rome.jpg"
-  },
-  {
-   "f": "img/6b63284e67-2.jpg",
-   "a": "At61",
-   "l": "CC BY-SA 4.0",
-   "s": "https://commons.wikimedia.org/wiki/File:Galleria_Alberto_Sordi_(2),_Roma.jpg"
   },
   {
    "f": "img/6b63284e67-3.jpg",
@@ -906,12 +795,6 @@
    "s": "https://commons.wikimedia.org/wiki/File:Fontana_del_Tritone_(Rome)_-_details.jpg"
   },
   {
-   "f": "img/2eda0172bc-2.jpg",
-   "a": "This Photo was taken by Timothy A. Gonsalves.  Feel free to use my photos, but p",
-   "l": "CC BY-SA 4.0",
-   "s": "https://commons.wikimedia.org/wiki/File:Triton_Fountain_Vatican_Gardens_Sep19_D72_11765.jpg"
-  },
-  {
    "f": "img/2eda0172bc-3.jpg",
    "a": "Architas",
    "l": "CC BY-SA 4.0",
@@ -930,27 +813,9 @@
    "a": "Chabe01",
    "l": "CC BY-SA 4.0",
    "s": "https://commons.wikimedia.org/wiki/File:Fontaine_Acqua_Paola_-_Rome_(IT62)_-_2021-08-27_-_1.jpg"
-  },
-  {
-   "f": "img/1f18660c0d-3.jpg",
-   "a": "Lalupa",
-   "l": "CC BY-SA 3.0",
-   "s": "https://commons.wikimedia.org/wiki/File:Regola_-_fontana_dell_acqua_Paola_a_p_Cairoli_P1000881.JPG"
   }
  ],
  "Фонтанът на Наядите": [
-  {
-   "f": "img/715a578ac8-1.jpg",
-   "a": "tiger rus",
-   "l": "CC BY 3.0",
-   "s": "https://commons.wikimedia.org/wiki/File:%D0%91%D0%B0%D0%B7%D0%B8%D0%BB%D0%B8%D0%BA%D0%B0_%D0%A1%D0%B0%D0%BD%D1%82%D0%B0-%D0%9C%D0%B0%D1%80%D0%B8%D1%8F-%D0%B4%D0%B5%D0%BB%D1%8C%D0%B8-%D0%90%D0%BD%D0%B4%D0%B6%D0%B5%D0%BB%D0%B8-%D1%8D-%D0%B4%D0%B5%D0%B8-%D0%9C%D0%B0%D1%80%D1%82%D0%B8%D1%80%D0%B8_(Santa_Maria_degli_Angeli_e_dei_Martiri)_-_panoramio.jpg"
-  },
-  {
-   "f": "img/715a578ac8-2.jpg",
-   "a": "Jordiferrer",
-   "l": "CC BY-SA 4.0",
-   "s": "https://commons.wikimedia.org/wiki/File:2016_Santa_Maria_degli_Angeli_e_dei_Martiri_02.jpg"
-  },
   {
    "f": "img/715a578ac8-3.jpg",
    "a": "Jordiferrer",
@@ -958,19 +823,12 @@
    "s": "https://commons.wikimedia.org/wiki/File:2016_Fontana_e_Palazzi_dell%27Esedra_(Rome).jpg"
   }
  ],
- "Градината на Пиаца Виторио": [],
  "Четирите фонтана": [
   {
    "f": "img/62f3fdacdf-1.jpg",
    "a": "Dguendel",
    "l": "CC BY 3.0",
    "s": "https://commons.wikimedia.org/wiki/File:Rom,_die_Stra%C3%9Fe_Via_delle_Quattro_Fontane.JPG"
-  },
-  {
-   "f": "img/62f3fdacdf-2.jpg",
-   "a": "Bargioni",
-   "l": "CC0",
-   "s": "https://commons.wikimedia.org/wiki/File:Elisabetta_Canori_Mora.png"
   },
   {
    "f": "img/62f3fdacdf-3.jpg",
@@ -987,12 +845,6 @@
    "s": "https://commons.wikimedia.org/wiki/File:1461RomaMontecitorio.jpg"
   },
   {
-   "f": "img/2ca95f513a-2.jpg",
-   "a": "Simone Ramella from Roma, Italy",
-   "l": "CC BY 2.0",
-   "s": "https://commons.wikimedia.org/wiki/File:La_Sala_della_Lupa_di_Palazzo_Montecitorio_(35145137941).jpg"
-  },
-  {
    "f": "img/2ca95f513a-3.jpg",
    "a": "Vlad Lesnov",
    "l": "CC BY 3.0",
@@ -1005,12 +857,6 @@
    "a": "Fred Romero from Paris, France",
    "l": "CC BY 2.0",
    "s": "https://commons.wikimedia.org/wiki/File:Roma_-_Palazzo_Farnese_(42794650881).jpg"
-  },
-  {
-   "f": "img/f317ac3ee3-2.jpg",
-   "a": "Chabe01",
-   "l": "CC BY-SA 4.0",
-   "s": "https://commons.wikimedia.org/wiki/File:Palais_Fusconi_Pighini_-_Rome_(IT62)_-_2021-08-29_-_1.jpg"
   },
   {
    "f": "img/f317ac3ee3-3.jpg",
@@ -1051,60 +897,15 @@
    "a": "Raboe001",
    "l": "CC BY-SA 3.0",
    "s": "https://commons.wikimedia.org/wiki/File:Rom_2025_-_Textus_deinde_veniet_-_by-RaBoe_517.jpg"
-  },
-  {
-   "f": "img/97b2a4c542-3.jpg",
-   "a": "Raboe001",
-   "l": "CC BY-SA 3.0",
-   "s": "https://commons.wikimedia.org/wiki/File:Rom_2025_-_Textus_deinde_veniet_-_by-RaBoe_514.jpg"
   }
  ],
- "Порта Сан Панкрацио": [
-  {
-   "f": "img/843bb8c0d0-1.jpg",
-   "a": "Carlo8688",
-   "l": "CC BY-SA 4.0",
-   "s": "https://commons.wikimedia.org/wiki/File:Roma_-_ginko_-_202109220753.jpg"
-  }
- ],
+ "Порта Сан Панкрацио": [],
  "Стълбите на Арачели": [
-  {
-   "f": "img/ab9333ebbb-1.jpg",
-   "a": "José Luiz",
-   "l": "CC BY-SA 4.0",
-   "s": "https://commons.wikimedia.org/wiki/File:San_Biagio_de_Mercato_-_Ara_Coeli_Insula_-_Campidoglio_-_Rome_2016.jpg"
-  },
-  {
-   "f": "img/ab9333ebbb-2.jpg",
-   "a": "José Luiz",
-   "l": "CC BY-SA 4.0",
-   "s": "https://commons.wikimedia.org/wiki/File:San_Biagio_de_Mercato_-_Ara_Coeli_Insula_-_Campidoglio_-_Rome_2016_(2).jpg"
-  },
   {
    "f": "img/ab9333ebbb-3.jpg",
    "a": "Bradley  Weber",
    "l": "CC BY 2.0",
    "s": "https://commons.wikimedia.org/wiki/File:Sunset_-_Campidoglio_(44892320282).jpg"
-  }
- ],
- "Сенаторският дворец": [
-  {
-   "f": "img/8996c81fc8-1.jpg",
-   "a": "rene boulay",
-   "l": "CC BY-SA 3.0",
-   "s": "https://commons.wikimedia.org/wiki/File:Italie_Rome_Musee_Capitole_Palazzo_Conservatori_Marsyas_20042008_-_panoramio.jpg"
-  },
-  {
-   "f": "img/8996c81fc8-2.jpg",
-   "a": "rene boulay",
-   "l": "CC BY-SA 3.0",
-   "s": "https://commons.wikimedia.org/wiki/File:Italie_Rome_Musee_Capitole_Palazzo_Conservatori_Venus_Esquiline_20042008_-_panoramio.jpg"
-  },
-  {
-   "f": "img/8996c81fc8-3.jpg",
-   "a": "rene boulay",
-   "l": "CC BY-SA 3.0",
-   "s": "https://commons.wikimedia.org/wiki/File:Italie_Rome_Musee_Capitole_Palazzo_Conservatori_Sarcophage_Artemis_20042008_-_panoramio.jpg"
   }
  ],
  "Римската опера": [
@@ -1127,7 +928,26 @@
    "s": "https://commons.wikimedia.org/wiki/File:Th%C3%A9%C3%A2tre_Opera_-_Rome_(IT62)_-_2021-08-30_-_1.jpg"
   }
  ],
- "Via Giulia": [],
+ "Via Giulia": [
+  {
+   "f": "img/467691e03b-1.jpg",
+   "a": "Peter1936F",
+   "l": "CC BY-SA 4.0",
+   "s": "https://commons.wikimedia.org/wiki/File:Via_Giulia_Farnesebogen.jpg"
+  },
+  {
+   "f": "img/467691e03b-2.jpg",
+   "a": "Galzu",
+   "l": "Public domain",
+   "s": "https://commons.wikimedia.org/wiki/File:Via_Giulia_-_La_fontana_del_Mascherone.JPG"
+  },
+  {
+   "f": "img/467691e03b-3.jpg",
+   "a": "Alex1011",
+   "l": "CC BY-SA 3.0",
+   "s": "https://commons.wikimedia.org/wiki/File:ViaGiulia.jpg"
+  }
+ ],
  "Via Margutta": [
   {
    "f": "img/cf4c0540aa-1.jpg",
@@ -1154,27 +974,9 @@
    "a": "Stendhal55",
    "l": "CC BY-SA 4.0",
    "s": "https://commons.wikimedia.org/wiki/File:Il_Babuino.jpg"
-  },
-  {
-   "f": "img/3697220803-2.jpg",
-   "a": "Girolamus",
-   "l": "CC BY-SA 4.0",
-   "s": "https://commons.wikimedia.org/wiki/File:Babuino.jpg"
-  },
-  {
-   "f": "img/3697220803-3.jpg",
-   "a": "Girolamocannat",
-   "l": "CC BY-SA 4.0",
-   "s": "https://commons.wikimedia.org/wiki/File:Monumento_a_Pasquino.jpg"
   }
  ],
  "Арката на Тит": [
-  {
-   "f": "img/8d1ff5fceb-1.jpg",
-   "a": "Mikhail Malykh",
-   "l": "CC BY 3.0",
-   "s": "https://commons.wikimedia.org/wiki/File:Rione_X_Campitelli,_00186_Roma,_Italy_-_panoramio_(159).jpg"
-  },
   {
    "f": "img/8d1ff5fceb-2.jpg",
    "a": "Tournasol7",
@@ -1189,12 +991,6 @@
   }
  ],
  "Базилика Юлия": [
-  {
-   "f": "img/6c3a025017-1.jpg",
-   "a": "Rabax63",
-   "l": "CC BY-SA 4.0",
-   "s": "https://commons.wikimedia.org/wiki/File:CaligaSeptimiusSeverusBogen1.jpg"
-  },
   {
    "f": "img/6c3a025017-2.jpg",
    "a": "Rabax63",
@@ -1216,12 +1012,6 @@
    "s": "https://commons.wikimedia.org/wiki/File:Relief_CoA_Pius_V_ceiling_Santa_Maria_in_Aracoeli,_Rome,_Italy.jpg"
   },
   {
-   "f": "img/091587d708-2.jpg",
-   "a": "Jebulon",
-   "l": "CC0",
-   "s": "https://commons.wikimedia.org/wiki/File:Stained_glass_window_CoA_Urbanus_VIII_Santa_Maria_in_Aracoeli,_Rome,_Italy.jpg"
-  },
-  {
    "f": "img/091587d708-3.jpg",
    "a": "Benozzo Gozzoli",
    "l": "CC0",
@@ -1234,12 +1024,6 @@
    "a": "Herbert Weber, Hildesheim",
    "l": "CC BY-SA 4.0",
    "s": "https://commons.wikimedia.org/wiki/File:San_Paolo_fuori_le_mura-3.jpg"
-  },
-  {
-   "f": "img/55a3b75e3c-2.jpg",
-   "a": "Janusz Białek",
-   "l": "CC BY 3.0",
-   "s": "https://commons.wikimedia.org/wiki/File:Quartiere_X_Ostiense,_Roma,_Italy_-_panoramio_(3).jpg"
   },
   {
    "f": "img/55a3b75e3c-3.jpg",
@@ -1256,12 +1040,6 @@
    "s": "https://commons.wikimedia.org/wiki/File:La_maison_des_Vestales_(Forum_Romain)_(5983227387).jpg"
   },
   {
-   "f": "img/b27ddbd0b9-2.jpg",
-   "a": "Jean-Pierre Dalbéra from Paris, France",
-   "l": "CC BY 2.0",
-   "s": "https://commons.wikimedia.org/wiki/File:La_maison_des_Vestales_(Forum_Romain)_(5983789754).jpg"
-  },
-  {
    "f": "img/b27ddbd0b9-3.jpg",
    "a": "Edgar Jiménez from Porto, Portugal",
    "l": "CC BY-SA 2.0",
@@ -1276,12 +1054,6 @@
    "s": "https://commons.wikimedia.org/wiki/File:0_Fa%C3%A7ade_c%C3%B4t%C3%A9_jardins_de_la_villa_M%C3%A9dicis_%C3%A0_Rome_(2).JPG"
   },
   {
-   "f": "img/09f7b53e45-2.jpg",
-   "a": "Jean-Pol GRANDMONT",
-   "l": "CC BY 4.0",
-   "s": "https://commons.wikimedia.org/wiki/File:Statue_de_la_d%C3%A9esse_Ammout_-_Villa_M%C3%A9dicis_%C3%A0_Rome.jpg"
-  },
-  {
    "f": "img/09f7b53e45-3.jpg",
    "a": "Jean-Pol GRANDMONT",
    "l": "CC BY 4.0",
@@ -1290,22 +1062,10 @@
  ],
  "Палацо деле Еспозициони": [
   {
-   "f": "img/9d8c40eb47-1.jpg",
-   "a": "Paolo Monti",
-   "l": "CC BY-SA 4.0",
-   "s": "https://commons.wikimedia.org/wiki/File:Paolo_Monti_-_Servizio_fotografico_(Italia,_1965)_-_BEIC_6343298.jpg"
-  },
-  {
    "f": "img/9d8c40eb47-2.jpg",
    "a": "Another Believer",
    "l": "CC BY-SA 4.0",
    "s": "https://commons.wikimedia.org/wiki/File:Rome,_Italy_(2025)_-_020.jpg"
-  },
-  {
-   "f": "img/9d8c40eb47-3.jpg",
-   "a": "Mister No",
-   "l": "CC BY 3.0",
-   "s": "https://commons.wikimedia.org/wiki/File:Via_Milano_-_panoramio_(1).jpg"
   }
  ],
  "Площад Капитолий (Кампидолио)": [
@@ -1340,12 +1100,6 @@
    "a": "Luca Nebuloni",
    "l": "CC BY 2.0",
    "s": "https://commons.wikimedia.org/wiki/File:Arco_di_Costantino_(25432700152).jpg"
-  },
-  {
-   "f": "img/5cc72d6db9-3.jpg",
-   "a": "Artyszka",
-   "l": "CC BY-SA 4.0",
-   "s": "https://commons.wikimedia.org/wiki/File:%C5%81uk_Konstantyna,_widok_z_Koloseum.jpg"
   }
  ],
  "Ара Пацис и Мавзолеят на Август": [
@@ -1410,18 +1164,6 @@
  ],
  "Порта Маджоре": [
   {
-   "f": "img/93fe4ccd37-1.jpg",
-   "a": "Mikhail Malykh",
-   "l": "CC BY 3.0",
-   "s": "https://commons.wikimedia.org/wiki/File:Rione_XV_Esquilino,_Roma,_Italy_-_panoramio_(42).jpg"
-  },
-  {
-   "f": "img/93fe4ccd37-2.jpg",
-   "a": "Raboe001",
-   "l": "CC BY-SA 3.0",
-   "s": "https://commons.wikimedia.org/wiki/File:Rom_2025_-_Textus_deinde_veniet_-_by-RaBoe_136.jpg"
-  },
-  {
    "f": "img/93fe4ccd37-3.jpg",
    "a": "Another Believer",
    "l": "CC BY-SA 4.0",
@@ -1440,12 +1182,6 @@
    "a": "rene boulay",
    "l": "CC BY-SA 3.0",
    "s": "https://commons.wikimedia.org/wiki/File:Italie_Rome_Saint-Jean_De_Latran_-_panoramio.jpg"
-  },
-  {
-   "f": "img/1795722fc9-3.jpg",
-   "a": "Giovanni Dore",
-   "l": "CC BY 3.0",
-   "s": "https://commons.wikimedia.org/wiki/File:Roma.Basil.Di_S.Giovanni_in_Laterano_-_panoramio.jpg"
   }
  ],
  "Санта Мария Маджоре": [
@@ -1507,6 +1243,5 @@
    "l": "CC BY-SA 4.0",
    "s": "https://commons.wikimedia.org/wiki/File:Templo_de_Venus_y_Roma,_Roma,_Italia,_2022-09-15,_DD_95.jpg"
   }
- ],
- "Храмът на Адриан": []
+ ]
 }
