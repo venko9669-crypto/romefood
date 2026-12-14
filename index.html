@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Храна в Рим</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@800&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#140c0b);--ink:light-dark(#1c1412,#f6eeea);--mut:light-dark(#6e625e,#b9aaa4);--red:#a8322a;--och:#e3a72f;--card:light-dark(#f7f2ef,#221614);--line:light-dark(#e6dcd7,#3a2824);--mapH:44vh}
+@supports(height:1dvh){:root{--mapH:44dvh}}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:hidden}
+button,input{font:inherit}
+header{background:var(--red);color:#fff;padding:calc(env(safe-area-inset-top) + 8px) 12px 8px;display:flex;align-items:center;gap:10px}
+header h1{font:800 21px/1.1 Archivo,sans-serif;margin:0;flex:1}
+#gps{min-height:40px;padding:0 14px;border-radius:20px;border:0;background:#fff;color:var(--red);font-weight:600;font-size:15px}
+#gps.on{background:var(--och);color:#1c1412}
+#mapwrap{position:sticky;top:0;z-index:10;height:var(--mapH);border-bottom:2px solid var(--line);background:#ddd}
+#map{position:absolute;inset:0}
+.bar{position:sticky;top:var(--mapH);z-index:9;background:var(--bg);padding:8px 10px;border-bottom:1px solid var(--line);display:flex;flex-direction:column;gap:6px}
+.chips{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;min-height:36px;padding:0 12px;border-radius:18px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font-weight:600;font-size:14px}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chip i{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--c);margin-right:6px}
+.row{display:flex;gap:6px}
+.row input[type=search]{flex:1;min-height:38px;font-size:16px;padding:0 10px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);color:var(--ink)}
+.tog{display:flex;align-items:center;gap:6px;padding:0 10px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);font-size:14px;white-space:nowrap}
+.tog input{width:18px;height:18px;accent-color:var(--red)}
+#list{padding:10px 10px calc(env(safe-area-inset-bottom) + 24px);display:grid;gap:10px}
+@media(min-width:900px){
+ body{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);grid-template-rows:auto auto 1fr;height:100vh;overflow:hidden}
+ header{grid-column:1/3}#mapwrap{grid-row:2/4;height:auto;position:relative}
+ .bar{position:static}#list{overflow-y:auto}
+}
+.count{color:var(--mut);font-size:13px;margin:0}
+.card{background:var(--card);border:1px solid var(--line);border-left:6px solid var(--c);border-radius:12px;padding:12px 14px;scroll-margin-top:calc(var(--mapH) + 110px)}
+.card.on{box-shadow:0 0 0 3px var(--och)}
+.card h3{font:800 17px/1.15 Archivo,sans-serif;margin:0;display:flex;justify-content:space-between;gap:8px}
+.card h3 b{font:600 13px Inter,sans-serif;color:var(--mut);white-space:nowrap}
+.tag{font-size:13px;font-weight:600;color:var(--c)}
+.card p{margin:4px 0}
+.meta{display:flex;flex-wrap:wrap;gap:2px 12px;font-size:13px;color:var(--mut)}
+.meta .pr{color:var(--ink);font-weight:600}.closed{color:var(--red);font-weight:600}
+.acts{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}
+.acts a,.acts button{display:inline-flex;align-items:center;min-height:40px;padding:0 14px;border-radius:10px;font-weight:600;text-decoration:none;font-size:14px;border:1.5px solid var(--line);background:none;color:var(--ink)}
+.acts a.go{background:var(--red);color:#fff;border-color:var(--red)}
+.pin{width:20px;height:20px;border-radius:50%;background:var(--c);border:2.5px solid #fff;box-shadow:0 1px 4px #0006}
+.hotel{width:24px;height:24px;border-radius:6px;background:#1c1412;color:#fff;font:800 13px/20px Inter;text-align:center;border:2px solid #fff}
+.me{width:18px;height:18px;border-radius:50%;background:#1a73e8;border:3px solid #fff;box-shadow:0 0 0 6px #1a73e855}
+.msg{font-size:13px;color:var(--red)}
+.leaflet-popup-content{margin:10px 12px;font:14px/1.4 Inter,sans-serif;min-width:180px}
+.pp b{display:block;font:800 15px/1.2 Archivo,sans-serif;color:#1c1412}
+.pp .t{font-size:12px;font-weight:600}
+.pp p{margin:4px 0;color:#333}
+.pp .m{font-size:12px;color:#6e625e}
+.pp .a{display:flex;gap:6px;margin-top:6px}
+.pp .a a,.pp .a button{flex:1;text-align:center;padding:8px 6px;border-radius:8px;font:600 13px Inter;text-decoration:none;border:1px solid #ddd;background:#fff;color:#1c1412}
+.pp .a a{background:#a8322a;color:#fff!important;border-color:#a8322a}
+</style>
+</head>
+<body>
+<header><h1>Храна в Рим</h1><button id="gps">📍 Къде съм</button></header>
+<div id="mapwrap"><div id="map"></div></div>
+<div class="bar">
+  <div class="chips" id="chips"></div>
+  <div class="row"><input type="search" id="q" placeholder="Търси: карбонара, суши…" enterkeyhint="search"><label class="tog"><input type="checkbox" id="open">Отворено</label></div>
+  <div class="msg" id="msg" hidden></div>
+</div>
+<div id="list"></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script>
+{
+const HOTEL=[41.90338,12.50446];
+const CATS={buf:{n:'Бюфет',c:'#d9482b'},meat:{n:'Месо',c:'#7a1f1a'},pasta:{n:'Паста',c:'#e3a72f'},pizza:{n:'Пица',c:'#2f7d4f'},sand:{n:'Сандвичи',c:'#c2557a'},cheap:{n:'Евтино',c:'#3a6ea5'}};
+const P=[["All'Antico Vinaio (Термини)", "sand", 41.90037, 12.50184, "ChIJL2oNFHdhLxMRi_1MfZXyQg0", "Огромна фокача с мортадела, крем от шамфъстък и страчатела. Обектът е на горния етаж на гарата.", "€10–13", "Всеки ден 10–22", [[0, 1, 2, 3, 4, 5, 6], [[10, 22]]]], ["All'Antico Vinaio (Пантеона)", "sand", 41.89996, 12.47648, "ChIJTTwMZSNhLxMRORxHeuLXN-A", "Главният обект с опашките. Опитай Tricolore или La Paradiso.", "€10–13", "Всеки ден 10:30–22, иди преди 12:30", [[0, 1, 2, 3, 4, 5, 6], [[10.5, 22]]]], ["Saporizzo", "sand", 41.89434, 12.48094, "ChIJ2anHNllhLxMRZFHwpU_k5zc", "Големи фокачи до Пиаца Венеция, мортадела с шамфъстък. Една стига за двама.", "~€10", "Всеки ден 10–17", [[0, 1, 2, 3, 4, 5, 6], [[10, 17]]]], ["Porcadella", "sand", 41.90971, 12.46701, "ChIJ5TN3MOZhLxMRSMx0RVnnCIs", "Порчета и сандвичи по твой избор, в Прати до Ватикана.", "~€7.50 с напитка", "Пн, ср–сб 11–16:30", [[1, 3, 4, 5, 6], [[11, 16.5]]]], ["Senza Fondo", "buf", 41.89911, 12.47141, "ChIJbcJ3A2JhLxMRvAQw9d-NmLQ", "Римски all-you-can-eat до Навона: карбонара, аматричана, супли, пица.", "~€20/човек", "Всеки ден 12–22:30, напитки отделно", [[0, 1, 2, 3, 4, 5, 6], [[12, 22.5]]]], ["Dar Bottarolo", "buf", 41.91101, 12.53607, "ChIJ3a5uUl9hLxMRWGS41WvdTLo", "Домашна паста без лимит плюс предястие и основно. Няма меню, затова питай какво е включено.", "€20–25 с вино", "Всеки ден 12–15, 19–23", [[0, 1, 2, 3, 4, 5, 6], [[12, 15], [19, 23]]]], ["La Dogana Food", "buf", 41.87225, 12.47584, "ChIJC9D6BilgLxMR6XwCEoSO700", "Огромен азиатско-италиански бюфет: суши, грил, морски дарове, хотпот.", "€20–30", "Всеки ден 12:30–15:30, 19:30–23:30, напитки отделно", [[0, 1, 2, 3, 4, 5, 6], [[12.5, 15.5], [19.5, 23.5]]]], ["Sapori dal Mondo", "buf", 41.87486, 12.43293, "ChIJPQFc0fhfLxMRqQ6XGUM_zBM", "Кухни от цял свят, като напитките и виното са включени. Далеч е от центъра.", "~€40", "Ср–сб вечер, нд обяд, резервирай рано", [[0, 3, 4, 5, 6], [[19.5, 23]]]], ["Hokkaido", "buf", 41.9012, 12.50456, "ChIJdUIEhqFhLxMRgcs144h_4eo", "All-you-can-eat суши с много свежа риба, на 2 мин от хотела.", "~€28", "Всеки ден 11–15, 18–23:30", [[0, 1, 2, 3, 4, 5, 6], [[11, 15], [18, 23.5]]]], ["Er Buchetto", "meat", 41.90104, 12.49725, "ChIJ2d-T16VhLxMRhTwCMy80y4I", "Семейна бутка за порчета от 6 поколения. Сандвич и чаша вино.", "€5–8", "Пн–сб от 10, нд затворено", [[1, 2, 3, 4, 5, 6], [[10, 15], [17, 21]]]], ["Pommidoro dal 1890", "meat", 41.89848, 12.51663, "ChIJKY7baJthLxMRo-1GEX19pEc", "Историческа траттория в Сан Лоренцо: шкембе по римски, скара, карбонара.", "€30–40/човек", "Вечер пн–сб, нд затворено", [[1, 2, 3, 4, 5, 6], [[19, 23.5]]]], ["Tram Tram", "meat", 41.89793, 12.51895, "ChIJoYXHt4RhLxMRB3ZYfdackwI", "Кюфтета и паста с агнешко рагу, на семейна кухня.", "~€15/ястие", "Вт–нд 12:30–15, 19:30–23", [[0, 2, 3, 4, 5, 6], [[12.5, 15], [19.5, 23]]]], ["Checchino dal 1887", "meat", 41.8764, 12.47407, "ChIJ3yG3MC9gLxMRVetgW6i5kmg", "Легендата за quinto quarto. Поръчай coda alla vaccinara.", "€50+/човек", "Ср–нд, резервирай", [[0, 3, 4, 5, 6], [[12.5, 15], [20, 23]]]], ["Agustarello a Testaccio", "meat", 41.87955, 12.47358, "ChIJZVR34S9gLxMRXr1Zi8EzglQ", "Агнешки ребра, наденици с боб, вътрешности.", "~€55 за двама с вино", "Пн–сб, нд затворено", [[1, 2, 3, 4, 5, 6], [[12.5, 15], [19.5, 23.5]]]], ["Masto a Testaccio", "meat", 41.87808, 12.47727, "ChIJ82mobC5gLxMRx9h3Oux416k", "Телешка опашка, салтимбока, лазаня и деликатесен магазин.", "€30–40/човек", "Всеки ден", [[0, 1, 2, 3, 4, 5, 6], [[11, 24]]]], ["Trattoria Cecio", "pasta", 41.89843, 12.50122, "ChIJtzACfqNhLxMRszOnde1r1JU", "Аматричана, дзодзона, супли. Уютно, на 10 мин пеша.", "€25–35/човек", "Всеки ден, резервирай", [[0, 1, 2, 3, 4, 5, 6], [[12, 14.5], [18, 22.75]]]], ["Trattoria Da Danilo", "pasta", 41.892, 12.50538, "ChIJT0F5wL1hLxMRDijkmpiXQrk", "Една от най-добрите карбонари. Кашо е пепе в пита пекорино.", "€30–40/човек", "Пн–сб, нд затворено", [[1, 2, 3, 4, 5, 6], [[13, 15], [20, 23]]]], ["Dar Bruttone", "pasta", 41.89662, 12.49015, "ChIJsd1oxk9hLxMRdGJt4B1rFKg", "Бърза и евтина паста в Монти. Поръчваш на гишето, иди рано.", "€10–15/човек", "Всеки ден 12–15, 19–23", [[0, 1, 2, 3, 4, 5, 6], [[12, 15], [19, 23]]]], ["Pippo Tortellino", "pasta", 41.89472, 12.48899, "ChIJV0_3IQBhLxMRXvw2vEVAQic", "Прясна паста, правена пред теб, до Колизеума.", "€9–18", "Пн–сб 8–14:30", [[1, 2, 3, 4, 5, 6], [[8, 14.5]]]], ["Felice a Testaccio", "pasta", 41.87855, 12.47745, "ChIJ1_AwEC5gLxMRLFf8-EiTRm0", "Най-известното кашо е пепе, бъркано на масата.", "€35–45/човек", "Всеки ден, резервирай дни напред", [[0, 1, 2, 3, 4, 5, 6], [[12.5, 15.5], [19, 23.5]]]], ["Roscioli Salumeria", "pasta", 41.89426, 12.47424, "ChIJ4T6-zEhgLxMRSa1VL3N0DyY", "Карбонара, бурата и колбаси на високо ниво.", "€50+/човек", "Всеки ден, резервирай", [[0, 1, 2, 3, 4, 5, 6], [[9, 23.5]]]], ["50 Kalò di Ciro Salvo", "pizza", 41.90602, 12.49575, "ChIJm-izlfFhLxMRPLKypi5mjjg", "Неаполитанска пица от топ ниво, опитай и пържената.", "€10–15/пица", "Всеки ден 12:30–15:30, 18:30–24", [[0, 1, 2, 3, 4, 5, 6], [[12.5, 15.5], [18.5, 24]]]], ["Pizzeria Formula 1", "pizza", 41.89697, 12.51267, "ChIJu5Bmh5lhLxMR_x41Hcxx-tI", "Тънка римска пица, пълно с местни.", "€8–12/пица", "Пн–сб само вечер", [[1, 2, 3, 4, 5, 6], [[18.5, 24.5]]]], ["Pizzeria Remo", "pizza", 41.8809, 12.47546, "ChIJLc4-tTFgLxMRUqDagd_UXqQ", "Класическа римска пицария в Тестачо, шумна и евтина.", "€8–12/пица", "Пн–сб само вечер", [[1, 2, 3, 4, 5, 6], [[19, 25]]]], ["Acqua & Farina", "pizza", 41.89857, 12.50093, "ChIJB_klgaRhLxMRFyYJ7hue28M", "Пица на парче до Термини и супли с кашо е пепе.", "€3–6/парче", "Пн–сб от 9:30", [[1, 2, 3, 4, 5, 6], [[9.5, 22]]]], ["La Prezzemolina", "pizza", 41.89309, 12.48902, "ChIJt89i-rNhLxMRVDz4jhitPhg", "Много хрупкава пица на килограм, до Колизеума.", "€10–15 за двама", "Всеки ден 11–17", [[0, 1, 2, 3, 4, 5, 6], [[11, 17]]]], ["Bonci Pizzarium", "pizza", 41.90668, 12.44667, "ChIJr76feHtgLxMRSpUk8Ed4h24", "Най-известната пица на парче в Рим, до Ватикана.", "€8–15/човек", "Всеки ден 11:15–22, опашка", [[0, 1, 2, 3, 4, 5, 6], [[11.25, 22]]]], ["Tavola Calda (Via Gaeta)", "cheap", 41.90463, 12.50072, "ChIJ1d8gN6dhLxMRMxy7_hBntX4", "Местно меню от 4 ястия, на 3 мин от хотела. Само кеш.", "~€13", "Пн–сб", [[1, 2, 3, 4, 5, 6], [[11, 21]]]], ["Mercato Centrale", "cheap", 41.89881, 12.50345, "ChIJldO9rqNhLxMRTWbASR1MV8Y", "Хранителен пазар в гарата: паста, пица, трапицино.", "€10–20", "Всеки ден до полунощ", [[0, 1, 2, 3, 4, 5, 6], [[7.5, 23.5]]]], ["Il Mattarello d'Oro", "cheap", 41.89627, 12.51338, "ChIJo0diIpphLxMRWFPM-LupNkY", "Домашна пица, пиле и лазаня в Сан Лоренцо.", "Голяма пица ~€5", "До 18:30, сб затворено", [[0, 1, 2, 3, 4, 5], [[8, 18.5]]]], ["'O Famo Strano", "cheap", 41.89321, 12.5158, "ChIJXThXXJBhLxMRf6A9gkdnR2c", "Сандвичи по твой избор. Отворено до късно.", "€6–10", "Вт–сб, вечер до късно", [[2, 3, 4, 5, 6], [[19, 27]]]]].map((a,i)=>({id:i,n:a[0],c:a[1],lat:a[2],lng:a[3],pid:a[4],d:a[5],pr:a[6],h:a[7],o:a[8]}));
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const km=(a,b,c,d)=>{const r=Math.PI/180,x=(d-b)*r*Math.cos((a+c)/2*r),y=(c-a)*r;return Math.sqrt(x*x+y*y)*6371};
+const isOpen=p=>{const t=new Date(),day=t.getDay(),hr=t.getHours()+t.getMinutes()/60,pd=(day+6)%7;
+ if(p.o[0].includes(day)&&p.o[1].some(([f,e])=>hr>=f&&hr<Math.min(e,24)))return true;
+ return p.o[0].includes(pd)&&p.o[1].some(([f,e])=>e>24&&hr<e-24)};
+let st={cat:'all',q:'',open:false,sel:null,me:null};
+try{const s=JSON.parse(localStorage.getItem('rome-food')||'{}');st.cat=s.cat||'all';st.open=!!s.open}catch(e){}
+const save=()=>{try{localStorage.setItem('rome-food',JSON.stringify({cat:st.cat,open:st.open}))}catch(e){}};
+const from=()=>st.me||HOTEL;
+const dirs=p=>`https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(p.n+' Roma')}&destination_place_id=${p.pid}&travelmode=${p.min<=30?'walking':'transit'}`;
+const dist=p=>p.min<=30?`~${p.min} мин пеша`:`${p.km.toFixed(1)} км`;
+const short=s=>{const i=s.indexOf('.');return i>0&&i<90?s.slice(0,i+1):s};
+function calc(){const [a,b]=from();P.forEach(p=>{p.km=km(a,b,p.lat,p.lng);p.min=Math.round(p.km*1.3/4.8*60)})}
+
+const map=L.map('map',{zoomControl:false,tap:true}).setView([41.897,12.49],13);
+L.control.zoom({position:'bottomright'}).addTo(map);
+L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© OpenStreetMap'}).addTo(map);
+L.marker(HOTEL,{icon:L.divIcon({className:'',html:'<div class="hotel">H</div>',iconSize:[24,24],iconAnchor:[12,12]})}).addTo(map).bindPopup('<div class="pp"><b>Хотел</b></div>');
+const popHtml=p=>{const k=CATS[p.c];return `<div class="pp"><b>${esc(p.n)}</b><span class="t" style="color:${k.c}">${k.n}</span> <span class="m">· ${dist(p)}</span><p>${esc(short(p.d))}</p><div class="m">${esc(p.pr)} · ${isOpen(p)?'отворено сега':'затворено сега'}</div><div class="a"><a href="${dirs(p)}" target="_blank" rel="noopener">Маршрут</a><button data-card="${p.id}">Детайли</button></div></div>`};
+P.forEach(p=>{
+ p.m=L.marker([p.lat,p.lng],{icon:L.divIcon({className:'',html:`<div class="pin" style="--c:${CATS[p.c].c}"></div>`,iconSize:[20,20],iconAnchor:[10,10],popupAnchor:[0,-8]})});
+ p.m.bindPopup(()=>popHtml(p),{autoPanPadding:[20,20],maxWidth:260});
+ p.m.on('popupopen',()=>mark(p.id));
+});
+let meM=null,meC=null,watch=null,last=null,first=true;
+const chips=document.getElementById('chips'),list=document.getElementById('list'),q=document.getElementById('q'),open=document.getElementById('open'),gps=document.getElementById('gps'),msg=document.getElementById('msg');
+open.checked=st.open;
+
+function vis(){const s=st.q.trim().toLowerCase();
+ return P.filter(p=>(st.cat==='all'||p.c===st.cat)&&(!st.open||isOpen(p))&&(!s||(p.n+' '+p.d+' '+CATS[p.c].n).toLowerCase().includes(s))).sort((x,y)=>x.km-y.km)}
+function drawChips(){chips.innerHTML=[['all','Всички'],...Object.entries(CATS).map(([k,v])=>[k,v.n,v.c])].map(([k,n,c])=>`<button class="chip" data-k="${k}" aria-pressed="${st.cat===k}" ${c?`style="--c:${c}"`:''}>${c?'<i></i>':''}${n}</button>`).join('')}
+function render(){
+ calc();const v=vis(),ids=new Set(v.map(p=>p.id));
+ P.forEach(p=>{const on=map.hasLayer(p.m);if(ids.has(p.id)&&!on)p.m.addTo(map);else if(!ids.has(p.id)&&on)p.m.remove()});
+ list.innerHTML=`<p class="count">${v.length} места · по разстояние от ${st.me?'теб':'хотела'}</p>`+(v.length?v.map(p=>{const k=CATS[p.c];return `<article class="card${st.sel===p.id?' on':''}" id="p${p.id}" style="--c:${k.c}">
+<h3>${esc(p.n)}<b>${dist(p)}</b></h3><span class="tag">${k.n}</span><p>${esc(p.d)}</p>
+<div class="meta"><span class="pr">${esc(p.pr)}</span><span>${esc(p.h)}</span>${isOpen(p)?'<span>Отворено сега</span>':'<span class="closed">Затворено сега</span>'}</div>
+<div class="acts"><a class="go" href="${dirs(p)}" target="_blank" rel="noopener">Маршрут</a><button data-show="${p.id}">На картата</button></div></article>`}).join(''):'<p class="count">Нищо не отговаря на филтрите.</p>');
+}
+function mark(id){st.sel=id;document.querySelectorAll('.card.on').forEach(c=>c.classList.remove('on'));const el=document.getElementById('p'+id);if(el)el.classList.add('on')}
+function showOnMap(id){const p=P[id];window.scrollTo({top:0});map.setView([p.lat,p.lng],16,{animate:false});p.m.openPopup()}
+
+chips.addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;st.cat=b.dataset.k;save();drawChips();render();map.closePopup()});
+list.addEventListener('click',e=>{const b=e.target.closest('[data-show]');if(b)showOnMap(+b.dataset.show)});
+document.getElementById('map').addEventListener('click',e=>{const b=e.target.closest('[data-card]');if(!b)return;const el=document.getElementById('p'+b.dataset.card);if(el)el.scrollIntoView({block:'start'})});
+let qt;q.addEventListener('input',()=>{clearTimeout(qt);qt=setTimeout(()=>{st.q=q.value;render()},200)});
+open.addEventListener('change',()=>{st.open=open.checked;save();render()});
+gps.addEventListener('click',()=>{
+ if(!navigator.geolocation){msg.hidden=false;msg.textContent='Телефонът не поддържа местоположение.';return}
+ if(watch!==null&&st.me){map.setView(st.me,16);return}
+ gps.textContent='📍 Търся…';
+ watch=navigator.geolocation.watchPosition(pos=>{
+  const ll=[pos.coords.latitude,pos.coords.longitude];st.me=ll;msg.hidden=true;gps.textContent='📍 Центрирай';gps.classList.add('on');
+  if(!meM){meM=L.marker(ll,{icon:L.divIcon({className:'',html:'<div class="me"></div>',iconSize:[18,18],iconAnchor:[9,9]}),zIndexOffset:1000,interactive:false}).addTo(map);meC=L.circle(ll,{radius:pos.coords.accuracy,color:'#1a73e8',weight:1,fillOpacity:.1,interactive:false}).addTo(map)}
+  else{meM.setLatLng(ll);meC.setLatLng(ll).setRadius(pos.coords.accuracy)}
+  if(first){map.setView(ll,15);first=false}
+  if(!last||km(last[0],last[1],ll[0],ll[1])>0.05){last=ll;render()}
+ },err=>{if(watch!==null)navigator.geolocation.clearWatch(watch);watch=null;gps.textContent='📍 Къде съм';msg.hidden=false;msg.textContent=err.code===1?'Разреши достъп до местоположението в настройките на браузъра.':'Не успях да намеря местоположението.'},{enableHighAccuracy:true,maximumAge:10000,timeout:20000});
+});
+drawChips();render();setInterval(render,300000);
+}
+</script>
+</body>
+</html>
