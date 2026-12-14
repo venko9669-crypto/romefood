@@ -966,5 +966,13 @@
 "lng": 12.5585,
 "wiki": "Parco_degli_Acquedotti",
 "query": "Parco degli Acquedotti"
+},
+{
+"name": "Ops! (веган бюфет)",
+"kind": "food",
+"lat": 41.9112256,
+"lng": 12.5008485,
+"query": "Ops vegan Roma",
+"dish": "Vegan buffet"
 }
 ]
