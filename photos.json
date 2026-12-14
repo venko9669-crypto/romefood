@@ -540,7 +540,6 @@
    "s": "https://commons.wikimedia.org/wiki/File:Galleria_Alberto_Sordi-058091286-WLM.jpg"
   }
  ],
- "All'Antico Vinaio (Термини)": [],
  "Er Buchetto": [
   {
    "f": "img/cca0a998d0-1.jpg",
@@ -564,21 +563,12 @@
    "d": 1
   }
  ],
- "50 Kalò di Ciro Salvo": [],
- "Pizzeria Formula 1": [],
  "Acqua & Farina": [
   {
    "f": "img/06fe503eeb-1.jpg",
    "a": "Missvain",
    "l": "CC0",
    "s": "https://commons.wikimedia.org/wiki/File:Acre_Pizza_-_December_2024_-_Sarah_Stierch_02.jpg",
-   "d": 1
-  },
-  {
-   "f": "img/06fe503eeb-2.jpg",
-   "a": "Missvain",
-   "l": "CC0",
-   "s": "https://commons.wikimedia.org/wiki/File:Acre_Pizza_-_December_2024_-_Sarah_Stierch_01.jpg",
    "d": 1
   },
   {
@@ -603,13 +593,6 @@
    "l": "CC BY-SA 2.0",
    "s": "https://commons.wikimedia.org/wiki/File:Bucatini_(amatriciana_rossa).jpg",
    "d": 1
-  },
-  {
-   "f": "img/d87c0b4bcb-3.jpg",
-   "a": "GeoO",
-   "l": "CC BY-SA 4.0",
-   "s": "https://commons.wikimedia.org/wiki/File:Amatriciana_ingredients.png",
-   "d": 1
   }
  ],
  "Mercato Centrale": [
@@ -620,7 +603,5 @@
    "s": "https://commons.wikimedia.org/wiki/File:Trapizzino_-_Pollo_alla_Cacciatora.jpg",
    "d": 1
   }
- ],
- "Il Mattarello d'Oro": [],
- "'O Famo Strano": []
+ ]
 }

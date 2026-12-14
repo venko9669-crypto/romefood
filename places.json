@@ -5,7 +5,7 @@
 "lat": 41.90037,
 "lng": 12.50184,
 "query": "All'Antico Vinaio Roma",
-"dish": "Schiacciata sandwich"
+"dish": "Schiacciata"
 },
 {
 "name": "All'Antico Vinaio (Пантеона)",
@@ -154,7 +154,7 @@
 "lat": 41.90602,
 "lng": 12.49575,
 "query": "50 Kalò di Ciro Salvo Roma",
-"dish": "Pizza napoletana Margherita"
+"dish": "Neapolitan pizza"
 },
 {
 "name": "Pizzeria Formula 1",
@@ -162,7 +162,7 @@
 "lat": 41.89697,
 "lng": 12.51267,
 "query": "Pizzeria Formula 1 Roma",
-"dish": "Pizza romana Margherita"
+"dish": "Pizza Margherita"
 },
 {
 "name": "Pizzeria Remo",
@@ -215,7 +215,7 @@
 "lat": 41.89627,
 "lng": 12.51338,
 "query": "Il Mattarello d'Oro Roma",
-"dish": "Pizza romana teglia"
+"dish": "Pizza Roma"
 },
 {
 "name": "'O Famo Strano",
@@ -223,7 +223,7 @@
 "lat": 41.89321,
 "lng": 12.5158,
 "query": "'O Famo Strano Roma",
-"dish": "Panino italiano"
+"dish": "Panino"
 },
 {
 "name": "'O Scugnizzo da Federico",
