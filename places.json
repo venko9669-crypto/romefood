@@ -1,0 +1,585 @@
+[
+{
+"name": "All'Antico Vinaio (Термини)",
+"kind": "food",
+"lat": 41.90037,
+"lng": 12.50184,
+"query": "All'Antico Vinaio Roma"
+},
+{
+"name": "All'Antico Vinaio (Пантеона)",
+"kind": "food",
+"lat": 41.89996,
+"lng": 12.47648,
+"query": "All'Antico Vinaio Roma"
+},
+{
+"name": "Saporizzo",
+"kind": "food",
+"lat": 41.89434,
+"lng": 12.48094,
+"query": "Saporizzo Roma"
+},
+{
+"name": "Porcadella",
+"kind": "food",
+"lat": 41.90971,
+"lng": 12.46701,
+"query": "Porcadella Roma"
+},
+{
+"name": "Senza Fondo",
+"kind": "food",
+"lat": 41.89911,
+"lng": 12.47141,
+"query": "Senza Fondo Roma"
+},
+{
+"name": "Dar Bottarolo",
+"kind": "food",
+"lat": 41.91101,
+"lng": 12.53607,
+"query": "Dar Bottarolo Roma"
+},
+{
+"name": "La Dogana Food",
+"kind": "food",
+"lat": 41.87225,
+"lng": 12.47584,
+"query": "La Dogana Food Roma"
+},
+{
+"name": "Sapori dal Mondo",
+"kind": "food",
+"lat": 41.87486,
+"lng": 12.43293,
+"query": "Sapori dal Mondo Roma"
+},
+{
+"name": "Hokkaido",
+"kind": "food",
+"lat": 41.9012,
+"lng": 12.50456,
+"query": "Hokkaido Roma"
+},
+{
+"name": "Er Buchetto",
+"kind": "food",
+"lat": 41.90104,
+"lng": 12.49725,
+"query": "Er Buchetto Roma"
+},
+{
+"name": "Pommidoro dal 1890",
+"kind": "food",
+"lat": 41.89848,
+"lng": 12.51663,
+"query": "Pommidoro dal 1890 Roma"
+},
+{
+"name": "Tram Tram",
+"kind": "food",
+"lat": 41.89793,
+"lng": 12.51895,
+"query": "Tram Tram Roma"
+},
+{
+"name": "Checchino dal 1887",
+"kind": "food",
+"lat": 41.8764,
+"lng": 12.47407,
+"query": "Checchino dal 1887 Roma"
+},
+{
+"name": "Agustarello a Testaccio",
+"kind": "food",
+"lat": 41.87955,
+"lng": 12.47358,
+"query": "Agustarello a Testaccio Roma"
+},
+{
+"name": "Masto a Testaccio",
+"kind": "food",
+"lat": 41.87808,
+"lng": 12.47727,
+"query": "Masto a Testaccio Roma"
+},
+{
+"name": "Trattoria Cecio",
+"kind": "food",
+"lat": 41.89843,
+"lng": 12.50122,
+"query": "Trattoria Cecio Roma"
+},
+{
+"name": "Trattoria Da Danilo",
+"kind": "food",
+"lat": 41.892,
+"lng": 12.50538,
+"query": "Trattoria Da Danilo Roma"
+},
+{
+"name": "Dar Bruttone",
+"kind": "food",
+"lat": 41.89662,
+"lng": 12.49015,
+"query": "Dar Bruttone Roma"
+},
+{
+"name": "Pippo Tortellino",
+"kind": "food",
+"lat": 41.89472,
+"lng": 12.48899,
+"query": "Pippo Tortellino Roma"
+},
+{
+"name": "Felice a Testaccio",
+"kind": "food",
+"lat": 41.87855,
+"lng": 12.47745,
+"query": "Felice a Testaccio Roma"
+},
+{
+"name": "Roscioli Salumeria",
+"kind": "food",
+"lat": 41.89426,
+"lng": 12.47424,
+"query": "Roscioli Salumeria Roma"
+},
+{
+"name": "50 Kalò di Ciro Salvo",
+"kind": "food",
+"lat": 41.90602,
+"lng": 12.49575,
+"query": "50 Kalò di Ciro Salvo Roma"
+},
+{
+"name": "Pizzeria Formula 1",
+"kind": "food",
+"lat": 41.89697,
+"lng": 12.51267,
+"query": "Pizzeria Formula 1 Roma"
+},
+{
+"name": "Pizzeria Remo",
+"kind": "food",
+"lat": 41.8809,
+"lng": 12.47546,
+"query": "Pizzeria Remo Roma"
+},
+{
+"name": "Acqua & Farina",
+"kind": "food",
+"lat": 41.89857,
+"lng": 12.50093,
+"query": "Acqua & Farina Roma"
+},
+{
+"name": "La Prezzemolina",
+"kind": "food",
+"lat": 41.89309,
+"lng": 12.48902,
+"query": "La Prezzemolina Roma"
+},
+{
+"name": "Bonci Pizzarium",
+"kind": "food",
+"lat": 41.90668,
+"lng": 12.44667,
+"query": "Bonci Pizzarium Roma"
+},
+{
+"name": "Tavola Calda (Via Gaeta)",
+"kind": "food",
+"lat": 41.90463,
+"lng": 12.50072,
+"query": "Tavola Calda Roma"
+},
+{
+"name": "Mercato Centrale",
+"kind": "food",
+"lat": 41.89881,
+"lng": 12.50345,
+"query": "Mercato Centrale Roma"
+},
+{
+"name": "Il Mattarello d'Oro",
+"kind": "food",
+"lat": 41.89627,
+"lng": 12.51338,
+"query": "Il Mattarello d'Oro Roma"
+},
+{
+"name": "'O Famo Strano",
+"kind": "food",
+"lat": 41.89321,
+"lng": 12.5158,
+"query": "'O Famo Strano Roma"
+},
+{
+"name": "'O Scugnizzo da Federico",
+"kind": "food",
+"lat": 41.880684,
+"lng": 12.50452,
+"query": "'O Scugnizzo da Federico Roma"
+},
+{
+"name": "Parenti",
+"kind": "food",
+"lat": 41.907225,
+"lng": 12.45773,
+"query": "Parenti Roma"
+},
+{
+"name": "Колизеум",
+"kind": "sight",
+"lat": 41.89021,
+"lng": 12.492231,
+"wiki": "Colosseum",
+"query": "Colosseum Rome"
+},
+{
+"name": "Римски форум",
+"kind": "sight",
+"lat": 41.892091,
+"lng": 12.486438,
+"wiki": "Roman_Forum",
+"query": "Roman Forum Rome"
+},
+{
+"name": "Палатин",
+"kind": "sight",
+"lat": 41.888656,
+"lng": 12.487548,
+"wiki": "Palatine_Hill",
+"query": "Palatine Hill Rome"
+},
+{
+"name": "Пантеон",
+"kind": "sight",
+"lat": 41.898611,
+"lng": 12.476873,
+"wiki": "Pantheon,_Rome",
+"query": "Pantheon, Rome"
+},
+{
+"name": "Ларго ди Торе Арджентина",
+"kind": "sight",
+"lat": 41.895409,
+"lng": 12.476849,
+"wiki": "Largo_di_Torre_Argentina",
+"query": "Largo di Torre Argentina Rome"
+},
+{
+"name": "Театър на Марцел",
+"kind": "sight",
+"lat": 41.891931,
+"lng": 12.479908,
+"wiki": "Theatre_of_Marcellus",
+"query": "Theatre of Marcellus Rome"
+},
+{
+"name": "Пирамида на Цестий",
+"kind": "sight",
+"lat": 41.876502,
+"lng": 12.480848,
+"wiki": "Pyramid_of_Cestius",
+"query": "Pyramid of Cestius Rome"
+},
+{
+"name": "Колосална статуя на Константин",
+"kind": "sight",
+"lat": 41.892009,
+"lng": 12.481598,
+"wiki": "Colossus_of_Constantine",
+"query": "Colossus of Constantine Rome"
+},
+{
+"name": "Кастел Сант'Анджело",
+"kind": "sight",
+"lat": 41.903063,
+"lng": 12.466276,
+"wiki": "Castel_Sant'Angelo",
+"query": "Castel Sant'Angelo Rome"
+},
+{
+"name": "Паметник на Виктор Емануил II",
+"kind": "sight",
+"lat": 41.894598,
+"lng": 12.483127,
+"wiki": "Victor_Emmanuel_II_Monument",
+"query": "Victor Emmanuel II Monument Rome"
+},
+{
+"name": "Уста на истината",
+"kind": "sight",
+"lat": 41.888238,
+"lng": 12.481444,
+"wiki": "Bocca_della_Verità",
+"query": "Bocca della Verità Rome"
+},
+{
+"name": "Храм на Ескулап",
+"kind": "sight",
+"lat": 41.914955,
+"lng": 12.482762,
+"wiki": "Temple_of_Aesculapius_(Villa_Borghese)",
+"query": "Temple of Aesculapius Rome"
+},
+{
+"name": "Площад Св. Петър",
+"kind": "sight",
+"lat": 41.902236,
+"lng": 12.456816,
+"wiki": "St._Peter's_Square",
+"query": "St. Peter's Square Rome"
+},
+{
+"name": "Сикстинска капела",
+"kind": "sight",
+"lat": 41.902947,
+"lng": 12.454484,
+"wiki": "Sistine_Chapel",
+"query": "Sistine Chapel Rome"
+},
+{
+"name": "Санта Мария сопра Минерва",
+"kind": "sight",
+"lat": 41.898031,
+"lng": 12.477799,
+"wiki": "Santa_Maria_sopra_Minerva",
+"query": "Santa Maria sopra Minerva Rome"
+},
+{
+"name": "Сант'Иняцио ди Лойола",
+"kind": "sight",
+"lat": 41.899163,
+"lng": 12.479708,
+"wiki": "Sant'Ignazio,_Rome",
+"query": "Sant'Ignazio, Rome"
+},
+{
+"name": "Църква Джезу",
+"kind": "sight",
+"lat": 41.895907,
+"lng": 12.479364,
+"wiki": "Church_of_the_Gesù",
+"query": "Church of the Gesù Rome"
+},
+{
+"name": "Сант'Андреа дела Вале",
+"kind": "sight",
+"lat": 41.896399,
+"lng": 12.474336,
+"wiki": "Sant'Andrea_della_Valle",
+"query": "Sant'Andrea della Valle Rome"
+},
+{
+"name": "Сант'Иво ала Сапиенца",
+"kind": "sight",
+"lat": 41.898254,
+"lng": 12.474724,
+"wiki": "Sant'Ivo_alla_Sapienza",
+"query": "Sant'Ivo alla Sapienza Rome"
+},
+{
+"name": "Санта Катерина да Сиена (Via Giulia)",
+"kind": "sight",
+"lat": 41.895531,
+"lng": 12.46892,
+"wiki": "Santa_Caterina_da_Siena_a_Via_Giulia",
+"query": "Santa Caterina da Siena a Via Giulia Rome"
+},
+{
+"name": "Фонтан ди Треви",
+"kind": "sight",
+"lat": 41.900933,
+"lng": 12.483313,
+"wiki": "Trevi_Fountain",
+"query": "Trevi Fountain Rome"
+},
+{
+"name": "Пиаца Навона",
+"kind": "sight",
+"lat": 41.899163,
+"lng": 12.473074,
+"wiki": "Piazza_Navona",
+"query": "Piazza Navona Rome"
+},
+{
+"name": "Испански стълби",
+"kind": "sight",
+"lat": 41.90599,
+"lng": 12.482775,
+"wiki": "Spanish_Steps",
+"query": "Spanish Steps Rome"
+},
+{
+"name": "Кампо деи Фиори",
+"kind": "sight",
+"lat": 41.895604,
+"lng": 12.472176,
+"wiki": "Campo_de'_Fiori",
+"query": "Campo de' Fiori Rome"
+},
+{
+"name": "Пиаца дел Пополо",
+"kind": "sight",
+"lat": 41.910704,
+"lng": 12.476358,
+"wiki": "Piazza_del_Popolo",
+"query": "Piazza del Popolo Rome"
+},
+{
+"name": "Фонтан на Санта Мария ин Трастевере",
+"kind": "sight",
+"lat": 41.889523,
+"lng": 12.470287,
+"wiki": "Santa_Maria_in_Trastevere",
+"query": "Santa Maria in Trastevere Rome"
+},
+{
+"name": "Тераса Пинчо",
+"kind": "sight",
+"lat": 41.911121,
+"lng": 12.477939,
+"wiki": "Pincian_Hill",
+"query": "Pincian Hill Rome"
+},
+{
+"name": "Пиацале Кафарели",
+"kind": "sight",
+"lat": 41.892674,
+"lng": 12.481512,
+"wiki": "Capitoline_Hill",
+"query": "Capitoline Hill Rome"
+},
+{
+"name": "Тераса на Квадригите (Виториано)",
+"kind": "sight",
+"lat": 41.894347,
+"lng": 12.483197,
+"wiki": "Victor_Emmanuel_II_Monument",
+"query": "Victor Emmanuel II Monument Rome"
+},
+{
+"name": "Ключалката на Малтийския орден",
+"kind": "sight",
+"lat": 41.882983,
+"lng": 12.478475,
+"wiki": "Villa_del_Priorato_di_Malta",
+"query": "Villa del Priorato di Malta Rome"
+},
+{
+"name": "Дворец Квиринал",
+"kind": "sight",
+"lat": 41.900244,
+"lng": 12.486468,
+"wiki": "Quirinal_Palace",
+"query": "Quirinal Palace Rome"
+},
+{
+"name": "Галерия Дория Памфили",
+"kind": "sight",
+"lat": 41.897978,
+"lng": 12.481574,
+"wiki": "Doria_Pamphilj_Gallery",
+"query": "Doria Pamphilj Gallery Rome"
+},
+{
+"name": "Палацо Алтемпс",
+"kind": "sight",
+"lat": 41.901094,
+"lng": 12.47315,
+"wiki": "Palazzo_Altemps",
+"query": "Palazzo Altemps Rome"
+},
+{
+"name": "Клоистърът на Браманте",
+"kind": "sight",
+"lat": 41.900009,
+"lng": 12.471591,
+"wiki": "Santa_Maria_della_Pace",
+"query": "Santa Maria della Pace Rome"
+},
+{
+"name": "Палацето Цукари",
+"kind": "sight",
+"lat": 41.905533,
+"lng": 12.48401,
+"wiki": "Palazzetto_Zuccari",
+"query": "Palazzetto Zuccari Rome"
+},
+{
+"name": "Галерия Шара",
+"kind": "sight",
+"lat": 41.89994,
+"lng": 12.482055,
+"wiki": "Palazzo_Sciarra_Colonna",
+"query": "Palazzo Sciarra Colonna Rome"
+},
+{
+"name": "Дворец на правосъдието",
+"kind": "sight",
+"lat": 41.904762,
+"lng": 12.470094,
+"wiki": "Palace_of_Justice,_Rome",
+"query": "Palace of Justice, Rome"
+},
+{
+"name": "Вила Боргезе",
+"kind": "sight",
+"lat": 41.913878,
+"lng": 12.485382,
+"wiki": "Villa_Borghese_gardens",
+"query": "Villa Borghese gardens Rome"
+},
+{
+"name": "Вила Алдобрандини",
+"kind": "sight",
+"lat": 41.896572,
+"lng": 12.487747,
+"wiki": "Villa_Aldobrandini_(Rome)",
+"query": "Villa Aldobrandini"
+},
+{
+"name": "Градините на Палацо Венеция",
+"kind": "sight",
+"lat": 41.895928,
+"lng": 12.481527,
+"wiki": "Palazzo_Venezia",
+"query": "Palazzo Venezia Rome"
+},
+{
+"name": "Изола Тиберина",
+"kind": "sight",
+"lat": 41.890452,
+"lng": 12.47774,
+"wiki": "Tiber_Island",
+"query": "Tiber Island Rome"
+},
+{
+"name": "Via del Corso",
+"kind": "sight",
+"lat": 41.903214,
+"lng": 12.479497,
+"wiki": "Via_del_Corso",
+"query": "Via del Corso Rome"
+},
+{
+"name": "Via dei Condotti",
+"kind": "sight",
+"lat": 41.905158,
+"lng": 12.48051,
+"wiki": "Via_dei_Condotti",
+"query": "Via dei Condotti Rome"
+},
+{
+"name": "Галерия Алберто Сорди",
+"kind": "sight",
+"lat": 41.901049,
+"lng": 12.48057,
+"wiki": "Galleria_Alberto_Sordi",
+"query": "Galleria Alberto Sordi Rome"
+}
+]

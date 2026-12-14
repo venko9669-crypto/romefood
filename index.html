@@ -149,18 +149,13 @@ const photos=p=>p.pid?`https://www.google.com/maps/search/?api=1&query=${encodeU
 const IMG={};
 function wimg(p){if(!p.w)return Promise.resolve(null);if(!IMG[p.w])IMG[p.w]=fetch('https://en.wikipedia.org/api/rest_v1/page/summary/'+encodeURIComponent(p.w)).then(r=>r.ok?r.json():null).then(j=>j&&j.thumbnail?{src:j.thumbnail.source,url:j.content_urls&&j.content_urls.mobile.page}:null).catch(()=>null);return IMG[p.w]}
 function fillImgs(root,cb){root.querySelectorAll('img[data-w]').forEach(im=>{const p=P[+im.dataset.w];wimg(p).then(x=>{if(!x)return;im.src=x.src;im.hidden=false;const c=im.nextElementSibling;if(c&&c.classList.contains('cr')){c.href=x.url;c.hidden=false}if(cb)im.onload=cb})})}
-const GAL={};
-function gal(p){if(GAL[p.id])return GAL[p.id];
- const r=p.k==='sight'?80:30;
- const cu=`https://commons.wikimedia.org/w/api.php?action=query&generator=geosearch&ggscoord=${p.lat}|${p.lng}&ggsradius=${r}&ggslimit=12&ggsnamespace=6&prop=imageinfo&iiprop=url|mime&iiurlwidth=900&format=json&origin=*`;
- const c=fetch(cu).then(x=>x.ok?x.json():null).then(j=>{if(!j||!j.query)return[];return Object.values(j.query.pages).filter(g=>g.imageinfo&&/jpeg|png|webp/.test(g.imageinfo[0].mime)).sort((a,b)=>(a.index||0)-(b.index||0)).map(g=>({src:g.imageinfo[0].thumburl,page:g.imageinfo[0].descriptionurl,cr:'Wikimedia Commons'}))}).catch(()=>[]);
- GAL[p.id]=Promise.all([wimg(p),c]).then(([w,cs])=>{const out=[];if(w)out.push({src:w.src.replace(/\/\d+px-/,'/900px-'),page:w.url,cr:'Wikipedia',thumb:w.src});cs.forEach(x=>{if(!out.some(o=>o.src.split('/').pop().replace(/^\d+px-/,'')===x.src.split('/').pop().replace(/^\d+px-/,'')))out.push(x)});return out.slice(0,6)});
- return GAL[p.id]}
+const PHP=fetch('photos.json',{cache:'no-cache'}).then(r=>r.ok?r.json():{}).catch(()=>({}));
+function gal(p){return PHP.then(ph=>(ph[p.n]||[]).map(x=>({src:x.f,cr:`© ${x.a} · ${x.l} · Wikimedia Commons`})))}
 function fillStrip(el,p,cb){gal(p).then(a=>{if(!a.length){el.remove();cb&&cb();return}el.innerHTML=a.slice(0,4).map((x,i)=>`<img src="${esc(x.thumb||x.src)}" data-lb="${p.id}" data-i="${i}" alt="">`).join('');let n=0;el.querySelectorAll('img').forEach(im=>im.onload=()=>{if(++n===1&&cb)cb()})})}
 const lb=document.getElementById('lb'),lbs=document.getElementById('lbs');
 function openLb(id,i){const p=P[id];document.getElementById('lbt').textContent=p.n;document.getElementById('lbg').href=photos(p);lbs.innerHTML='<div id="lbe">Зареждам…</div>';lb.classList.add('on');
- gal(p).then(a=>{if(!a.length){lbs.innerHTML='<div id="lbe">Няма свободни снимки за това място. Пробвай „Още снимки в Google Maps“.</div>';document.getElementById('lbn').textContent='';return}
-  lbs.innerHTML=a.map(x=>`<figure><img src="${esc(x.src)}" alt=""><figcaption><a href="${esc(x.page)}" target="_blank" rel="noopener">${x.cr}</a></figcaption></figure>`).join('');
+ gal(p).then(a=>{if(!a.length){lbs.innerHTML='<div id="lbe">Няма свободни снимки за това място.</div>';document.getElementById('lbn').textContent='';return}
+  lbs.innerHTML=a.map(x=>`<figure><img src="${esc(x.src)}" alt=""><figcaption>${esc(x.cr)}</figcaption></figure>`).join('');
   document.getElementById('lbn').textContent=a.length+' снимки';requestAnimationFrame(()=>{lbs.scrollLeft=(i||0)*lbs.clientWidth})})}
 document.getElementById('lbx').addEventListener('click',()=>lb.classList.remove('on'));
 document.addEventListener('keydown',e=>{if(e.key==='Escape')lb.classList.remove('on')});
