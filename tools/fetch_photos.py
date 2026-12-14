@@ -87,6 +87,7 @@ def candidates(pl):
             seen.add(t)
             uniq.append(t)
     res = info(uniq)
+    print(f"  {pl['name']}: {len(uniq)} titles, {len(res)} usable; first: {uniq[:3]}")
     for r in res:
         r["dish"] = r["title"] in dish and r["title"] not in order
     return res
