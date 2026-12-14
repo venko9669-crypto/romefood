@@ -1,0 +1,18 @@
+name: Geocode
+on:
+  push:
+    paths: [tools/geo_queries.json, tools/geocode.py]
+permissions:
+  contents: write
+jobs:
+  geo:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python tools/geocode.py
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898699+github-actions[bot]@users.noreply.github.com"
+          git add geo_results.json
+          git diff --cached --quiet || git commit -m "Координати от OpenStreetMap"
+          git pull --rebase && git push
