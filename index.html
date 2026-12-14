@@ -74,6 +74,18 @@ body.fs #mapwrap{position:fixed;inset:0;z-index:2000;height:auto;border:0}
 .acts a.go{background:var(--red);color:#fff;border-color:var(--red)}
 .pin{width:20px;height:20px;border-radius:50%;background:var(--c);border:2.5px solid #fff;box-shadow:0 1px 4px #0006}
 .pin.s{border-radius:4px;transform:rotate(45deg);width:18px;height:18px}
+.pin.v{opacity:.45;filter:grayscale(.6)}
+.pin.v::after{content:'✓';position:absolute;inset:0;display:grid;place-items:center;color:#fff;font:800 11px Inter;transform:none}
+.pin.s.v::after{transform:rotate(-45deg)}
+.pin{position:relative}
+.vis{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 12px;border-radius:10px;border:1.5px solid var(--line);font-weight:600;font-size:14px;cursor:pointer}
+.vis input{width:20px;height:20px;accent-color:#2f7d4f}
+.card.done{opacity:.7}
+.card.done h3{text-decoration:line-through;text-decoration-thickness:1.5px}
+.pp .vb{width:100%;margin-top:6px;padding:8px;border-radius:8px;border:1px solid #2f7d4f;background:#fff;color:#2f7d4f;font:600 13px Inter}
+.pp .vb.on{background:#2f7d4f;color:#fff}
+.bk{display:flex;gap:6px;flex-wrap:wrap;margin-top:4px}
+.bk button{min-height:30px;padding:0 10px;border-radius:8px;border:1px solid var(--line);background:none;color:var(--mut);font-size:12px}
 .hotel{width:24px;height:24px;border-radius:6px;background:#1c1412;color:#fff;font:800 13px/20px Inter;text-align:center;border:2px solid #fff}
 .me{width:18px;height:18px;border-radius:50%;background:#1a73e8;border:3px solid #fff;box-shadow:0 0 0 6px #1a73e855}
 .msg{font-size:13px;color:var(--red)}
@@ -116,7 +128,7 @@ body.fs #mapwrap{position:fixed;inset:0;z-index:2000;height:auto;border:0}
 <div class="bar">
   <div class="seg" id="seg"><button data-m="all">Всичко</button><button data-m="food">Храна</button><button data-m="sight">Забележителности</button></div>
   <div class="chips" id="chips"></div>
-  <div class="row"><input type="search" id="q" placeholder="Търси: карбонара, фонтан, църква…" enterkeyhint="search"><label class="tog"><input type="checkbox" id="open">Отворено</label></div>
+  <div class="row"><input type="search" id="q" placeholder="Търси: карбонара, фонтан, църква…" enterkeyhint="search"><label class="tog"><input type="checkbox" id="open">Отворено</label><label class="tog"><input type="checkbox" id="hidev">Скрий ✓</label></div>
   <div class="msg" id="msg" hidden></div>
 </div>
 <div id="list"></div>
@@ -139,8 +151,14 @@ const isOpen=p=>{if(!p.o)return null;const t=new Date(),day=t.getDay(),hr=t.getH
  return p.o[0].includes(pd)&&p.o[1].some(([f,e])=>e>24&&hr<e-24)};
 const openTxt=p=>{const o=isOpen(p);return o===null?'':o?'<span>Отворено сега</span>':'<span class="closed">Затворено сега</span>'};
 let st={mode:'all',cat:'all',q:'',open:false,sel:null,me:null,base:'hotel'};
-try{const s=JSON.parse(localStorage.getItem('rome-food')||'{}');st.mode=s.mode||'all';st.cat=s.cat&&CATS[s.cat]?s.cat:'all';st.open=!!s.open}catch(e){}
-const save=()=>{try{localStorage.setItem('rome-food',JSON.stringify({mode:st.mode,cat:st.cat,open:st.open}))}catch(e){}};
+try{const s=JSON.parse(localStorage.getItem('rome-food')||'{}');st.mode=s.mode||'all';st.cat=s.cat&&CATS[s.cat]?s.cat:'all';st.open=!!s.open;st.hidev=!!s.hidev}catch(e){}
+let VIS={};try{VIS=JSON.parse(localStorage.getItem('rome-visited')||'{}')||{}}catch(e){}
+try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
+const isV=p=>!!VIS[p.n];
+function setV(p,on){if(on)VIS[p.n]=new Date().toISOString().slice(0,10);else delete VIS[p.n];try{localStorage.setItem('rome-visited',JSON.stringify(VIS))}catch(e){alert('Не успях да запазя. Провери дали браузърът не е в Private режим.')}
+ p.m.setIcon(icon(p));render()}
+const icon=p=>L.divIcon({className:'',html:`<div class="pin${p.k==='sight'?' s':''}${isV(p)?' v':''}" style="--c:${CATS[p.c].c}"></div>`,iconSize:[20,20],iconAnchor:[10,10],popupAnchor:[0,-8]});
+const save=()=>{try{localStorage.setItem('rome-food',JSON.stringify({mode:st.mode,cat:st.cat,open:st.open,hidev:st.hidev}))}catch(e){}};
 const from=()=>st.base==='me'&&st.me?st.me:HOTEL;
 const HOTEL_NAME='Хотел Palma Residence',HOTEL_ADDR='Via Varese 5, до гара Термини';
 const dirs=p=>`https://www.google.com/maps/dir/?api=1&destination=${p.pid?encodeURIComponent(p.n+' Roma')+'&destination_place_id='+p.pid:p.lat+','+p.lng}&travelmode=${p.min<=30?'walking':'transit'}`;
@@ -168,9 +186,9 @@ const map=L.map('map',{zoomControl:false}).setView([41.898,12.483],14);
 L.control.zoom({position:'bottomright'}).addTo(map);
 L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© OpenStreetMap'}).addTo(map);
 const hotelM=L.marker(HOTEL,{zIndexOffset:900,icon:L.divIcon({className:'',html:'<div class="hotel">H</div>',iconSize:[24,24],iconAnchor:[12,12]})}).addTo(map).bindPopup(`<div class="pp"><b>${HOTEL_NAME}</b><span class="t" style="color:#a8322a">Начална точка</span><p>${HOTEL_ADDR}. Разстоянията в списъка се мерят оттук.</p><div class="a"><a href="https://www.google.com/maps/dir/?api=1&destination=${HOTEL[0]},${HOTEL[1]}&travelmode=walking" target="_blank" rel="noopener">Обратно към хотела</a></div></div>`);
-const popHtml=p=>{const k=CATS[p.c];return `<div class="pp"><b>${esc(p.n)}</b><div class="strip" data-strip="${p.id}"></div><span class="t" style="color:${k.c}">${k.n}</span> <span class="m">· ${dist(p)}</span><p>${esc(short(p.d))}</p>${p.note?`<div class="n">📝 ${esc(p.note)}</div>`:''}<div class="m">${esc(p.pr)}${isOpen(p)===null?'':isOpen(p)?' · отворено сега':' · затворено сега'}</div><div class="a"><a href="${dirs(p)}" target="_blank" rel="noopener">Маршрут</a><button class="ph2" data-lb="${p.id}">📷 Снимки</button></div><div class="a"><button data-card="${p.id}">Детайли</button></div></div>`};
+const popHtml=p=>{const k=CATS[p.c];return `<div class="pp"><b>${esc(p.n)}</b><div class="strip" data-strip="${p.id}"></div><span class="t" style="color:${k.c}">${k.n}</span> <span class="m">· ${dist(p)}</span><p>${esc(short(p.d))}</p>${p.note?`<div class="n">📝 ${esc(p.note)}</div>`:''}<div class="m">${esc(p.pr)}${isOpen(p)===null?'':isOpen(p)?' · отворено сега':' · затворено сега'}</div><div class="a"><a href="${dirs(p)}" target="_blank" rel="noopener">Маршрут</a><button class="ph2" data-lb="${p.id}">📷 Снимки</button></div><div class="a"><button data-card="${p.id}">Детайли</button></div><button class="vb${isV(p)?' on':''}" data-v="${p.id}">${isV(p)?'✓ Посетено':'Отбележи като посетено'}</button></div>`};
 P.forEach(p=>{
- p.m=L.marker([p.lat,p.lng],{icon:L.divIcon({className:'',html:`<div class="pin${p.k==='sight'?' s':''}" style="--c:${CATS[p.c].c}"></div>`,iconSize:[20,20],iconAnchor:[10,10],popupAnchor:[0,-8]})});
+ p.m=L.marker([p.lat,p.lng],{icon:icon(p)});
  p.m.bindPopup(()=>popHtml(p),{autoPanPadding:[20,20],maxWidth:260});
  p.m.on('popupopen',e=>{mark(p.id);const el=e.popup.getElement();const s=el&&el.querySelector('[data-strip]');if(s)fillStrip(s,p,()=>e.popup.update())});
 });
@@ -179,7 +197,7 @@ const seg=document.getElementById('seg'),chips=document.getElementById('chips'),
 open.checked=st.open;
 
 function vis(){const s=st.q.trim().toLowerCase();
- return P.filter(p=>(st.mode==='all'||p.k===st.mode)&&(st.cat==='all'||p.c===st.cat)&&(!st.open||isOpen(p)!==false)&&(!s||(p.n+' '+p.d+' '+p.note+' '+CATS[p.c].n).toLowerCase().includes(s))).sort((x,y)=>x.km-y.km)}
+ return P.filter(p=>(st.mode==='all'||p.k===st.mode)&&(st.cat==='all'||p.c===st.cat)&&(!st.open||isOpen(p)!==false)&&(!st.hidev||!isV(p))&&(!s||(p.n+' '+p.d+' '+p.note+' '+CATS[p.c].n).toLowerCase().includes(s))).sort((x,y)=>x.km-y.km)}
 function drawBar(){
  seg.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===st.mode));
  const cs=Object.entries(CATS).filter(([,v])=>st.mode==='all'||v.k===st.mode);
@@ -188,10 +206,10 @@ function drawBar(){
 function render(){
  calc();const v=vis(),ids=new Set(v.map(p=>p.id));
  P.forEach(p=>{const on=map.hasLayer(p.m);if(ids.has(p.id)&&!on)p.m.addTo(map);else if(!ids.has(p.id)&&on)p.m.remove()});
- list.innerHTML=`<div class="base"><span>${v.length} места · разстояние от:</span><button data-base="hotel" aria-pressed="${st.base==='hotel'}">🏨 Хотела</button><button data-base="me" aria-pressed="${st.base==='me'}">📍 Мен</button></div>`+(v.length?v.map(p=>{const k=CATS[p.c];return `<article class="card${st.sel===p.id?' on':''}" id="p${p.id}" style="--c:${k.c}">
+ list.innerHTML=`<div class="base"><span>${v.length} места · разстояние от:</span><button data-base="hotel" aria-pressed="${st.base==='hotel'}">🏨 Хотела</button><button data-base="me" aria-pressed="${st.base==='me'}">📍 Мен</button><span>· посетени ${P.filter(isV).length}/${P.length}</span></div><div class="bk"><button data-bk="out">Копирай посетените (резервно копие)</button><button data-bk="in">Възстанови от копие</button></div>`+(v.length?v.map(p=>{const k=CATS[p.c];return `<article class="card${st.sel===p.id?' on':''}${isV(p)?' done':''}" id="p${p.id}" style="--c:${k.c}">
 <h3>${esc(p.n)}<b>${dist(p)}</b></h3><img class="cimg" data-g="${p.id}" data-lb="${p.id}" alt="" hidden><span class="tag">${k.n}</span><p>${esc(p.d)}</p>${p.note?`<div class="note">📝 ${esc(p.note)}</div>`:''}
 <div class="meta"><span class="pr">${esc(p.pr)}</span>${p.h?`<span>${esc(p.h)}</span>`:''}${openTxt(p)}</div>
-<div class="acts"><a class="go" href="${dirs(p)}" target="_blank" rel="noopener">Маршрут</a><button data-show="${p.id}">На картата</button><button data-lb="${p.id}">📷 Снимки</button></div></article>`}).join(''):'<p class="count">Нищо не отговаря на филтрите.</p>');
+<div class="acts"><a class="go" href="${dirs(p)}" target="_blank" rel="noopener">Маршрут</a><button data-show="${p.id}">На картата</button><button data-lb="${p.id}">📷 Снимки</button><label class="vis"><input type="checkbox" data-v="${p.id}" ${isV(p)?'checked':''}>Посетено${isV(p)?' '+VIS[p.n].slice(8,10)+'.'+VIS[p.n].slice(5,7):''}</label></div></article>`}).join(''):'<p class="count">Нищо не отговаря на филтрите.</p>');
  list.querySelectorAll('.card').forEach(c=>io?io.observe(c):fillCard(c));
 }
 const io='IntersectionObserver' in window?new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){io.unobserve(e.target);fillCard(e.target)}}),{rootMargin:'200px'}):null;
@@ -204,6 +222,12 @@ list.addEventListener('click',e=>{const b=e.target.closest('[data-show]');if(b)s
 document.getElementById('map').addEventListener('click',e=>{const b=e.target.closest('[data-card]');if(!b)return;const el=document.getElementById('p'+b.dataset.card);if(el)el.scrollIntoView({block:'start'})});
 let qt;q.addEventListener('input',()=>{clearTimeout(qt);qt=setTimeout(()=>{st.q=q.value;render()},200)});
 open.addEventListener('change',()=>{st.open=open.checked;save();render()});
+const hidev=document.getElementById('hidev');hidev.checked=st.hidev;hidev.addEventListener('change',()=>{st.hidev=hidev.checked;save();render()});
+document.addEventListener('change',e=>{const c=e.target.closest('input[data-v]');if(c)setV(P[+c.dataset.v],c.checked)});
+document.addEventListener('click',e=>{const b=e.target.closest('button[data-v]');if(b){const p=P[+b.dataset.v];setV(p,!isV(p));if(p.m.isPopupOpen()){p.m.closePopup();p.m.openPopup()}return}
+ const k=e.target.closest('[data-bk]');if(!k)return;
+ if(k.dataset.bk==='out'){const s=JSON.stringify(VIS);(navigator.clipboard?navigator.clipboard.writeText(s):Promise.reject()).then(()=>{k.textContent='Копирано ✓ Запази го в бележка'},()=>prompt('Копирай този текст:',s))}
+ else{const s=prompt('Постави копието тук:');if(!s)return;try{const o=JSON.parse(s);if(o&&typeof o==='object'){Object.assign(VIS,o);localStorage.setItem('rome-visited',JSON.stringify(VIS));P.forEach(p=>p.m.setIcon(icon(p)));render()}}catch(err){alert('Невалидно копие.')}}});
 const fsb=document.getElementById('fsb'),loc=document.getElementById('loc');
 let follow=false;
 function setFollow(on){follow=on;loc.classList.toggle('on',on);if(on&&st.me)map.setView(st.me,Math.max(map.getZoom(),16))}

@@ -1,217 +1,47 @@
 {
- "All'Antico Vinaio (Термини)": [],
+ "All'Antico Vinaio (Термини)": [
+  {
+   "f": "img/ef3e4c93dd-1.jpg",
+   "a": "Wilfredo Rodríguez (Wilfredor)",
+   "l": "CC0",
+   "s": "https://commons.wikimedia.org/wiki/File:All%27Antico_Vinaio_sandwich_shop_with_customers,_Rome.jpg"
+  }
+ ],
  "All'Antico Vinaio (Пантеона)": [
   {
    "f": "img/ef3e4c93dd-1.jpg",
    "a": "Wilfredo Rodríguez (Wilfredor)",
    "l": "CC0",
    "s": "https://commons.wikimedia.org/wiki/File:All%27Antico_Vinaio_sandwich_shop_with_customers,_Rome.jpg"
-  },
-  {
-   "f": "img/ef3e4c93dd-2.jpg",
-   "a": "Colin W",
-   "l": "CC BY-SA 3.0",
-   "s": "https://commons.wikimedia.org/wiki/File:Rome_-_panoramio.jpg"
   }
  ],
- "Saporizzo": [
-  {
-   "f": "img/b7fd00d41f-1.jpg",
-   "a": "Rudolfo Kithera",
-   "l": "CC0",
-   "s": "https://commons.wikimedia.org/wiki/File:Kapitol_-_3a_-_Vittoriano_und_Santa_Maria_in_Aracoeli.jpg"
-  },
-  {
-   "f": "img/b7fd00d41f-2.jpg",
-   "a": "Piroetta",
-   "l": "CC BY-SA 4.0",
-   "s": "https://commons.wikimedia.org/wiki/File:Roma_-_fontana_Piazza_Aracoeli.jpg"
-  }
- ],
- "Porcadella": [
-  {
-   "f": "img/cf82973b43-1.jpg",
-   "a": "Kaga tau",
-   "l": "CC BY-SA 4.0",
-   "s": "https://commons.wikimedia.org/wiki/File:ATAC_Iveco_Bus_Urbanway_(566)_-_interiors_-_01.jpg"
-  },
-  {
-   "f": "img/cf82973b43-2.jpg",
-   "a": "cyclonebill from Copenhagen, Denmark",
-   "l": "CC BY-SA 2.0",
-   "s": "https://commons.wikimedia.org/wiki/File:Saltimbocca_alla_romana_(7123618999).jpg"
-  }
- ],
- "Senza Fondo": [
-  {
-   "f": "img/0e023d1b93-1.jpg",
-   "a": "Patrick Nouhailler's…",
-   "l": "CC BY-SA 3.0",
-   "s": "https://commons.wikimedia.org/wiki/File:Rione_VI_Parione,_00186_Roma,_Italy_-_panoramio_(2).jpg"
-  },
-  {
-   "f": "img/0e023d1b93-2.jpg",
-   "a": "Patrick Nouhailler's…",
-   "l": "CC BY-SA 3.0",
-   "s": "https://commons.wikimedia.org/wiki/File:Via_di_Tor_Millina_-_panoramio.jpg"
-  }
- ],
+ "Saporizzo": [],
+ "Porcadella": [],
+ "Senza Fondo": [],
  "Dar Bottarolo": [],
- "La Dogana Food": [
-  {
-   "f": "img/1a724bbcb5-1.jpg",
-   "a": "Nicholas Gemini",
-   "l": "CC BY-SA 4.0",
-   "s": "https://commons.wikimedia.org/wiki/File:Graffiti_nel_quartiere_Ostiense_02.JPG"
-  }
- ],
- "Sapori dal Mondo": [
-  {
-   "f": "img/a835db09ec-1.jpg",
-   "a": "CAPTAIN RAJU",
-   "l": "CC BY-SA 4.0",
-   "s": "https://commons.wikimedia.org/wiki/File:Porsche.05.jpg"
-  },
-  {
-   "f": "img/a835db09ec-2.jpg",
-   "a": "CAPTAIN RAJU",
-   "l": "CC BY-SA 4.0",
-   "s": "https://commons.wikimedia.org/wiki/File:Q8_Conference_at_A.Roma_Lifestyle_Hotel_in_2019.08.jpg"
-  }
- ],
- "Hokkaido": [
-  {
-   "f": "img/eed3160741-1.jpg",
-   "a": "zzy002yzz@163.com",
-   "l": "CC BY 3.0",
-   "s": "https://commons.wikimedia.org/wiki/File:Rione_XV_Esquilino,_Roma,_Italy_-_panoramio_(5).jpg"
-  }
- ],
+ "La Dogana Food": [],
+ "Sapori dal Mondo": [],
+ "Hokkaido": [],
  "Er Buchetto": [],
- "Pommidoro dal 1890": [
-  {
-   "f": "img/97a6ffe0b1-1.jpg",
-   "a": "Felice Zingarelli",
-   "l": "CC0",
-   "s": "https://commons.wikimedia.org/wiki/File:Bianca_giovannini_%27la_Jorona%27_2.jpg"
-  },
-  {
-   "f": "img/97a6ffe0b1-2.jpg",
-   "a": "Angelo Larocca",
-   "l": "CC0",
-   "s": "https://commons.wikimedia.org/wiki/File:BandaJorona01.jpg"
-  }
- ],
- "Tram Tram": [
-  {
-   "f": "img/7a5edf28c0-1.jpg",
-   "a": "Mariordo (Mario Roberto Durán Ortiz)",
-   "l": "CC BY-SA 4.0",
-   "s": "https://commons.wikimedia.org/wiki/File:Actv_tram_Venezia_leaving_Piazzale_Roma_2017.jpg"
-  },
-  {
-   "f": "img/7a5edf28c0-2.jpg",
-   "a": "Peter Clarke",
-   "l": "CC BY-SA 3.0",
-   "s": "https://commons.wikimedia.org/wiki/File:Tram_for_Argentina.JPG"
-  }
- ],
- "Checchino dal 1887": [
-  {
-   "f": "img/ecc674d57c-1.jpg",
-   "a": "IK's World Trip",
-   "l": "CC BY 2.0",
-   "s": "https://commons.wikimedia.org/wiki/File:Testaccio_(3353549480).jpg"
-  },
-  {
-   "f": "img/ecc674d57c-2.jpg",
-   "a": "Dieterdreist",
-   "l": "CC BY-SA 4.0",
-   "s": "https://commons.wikimedia.org/wiki/File:Nasone_Piazza_O_Giustiniani,_Roma,_Italia_Feb_25,_2021_10-47-33_AM.jpeg"
-  }
- ],
+ "Pommidoro dal 1890": [],
+ "Tram Tram": [],
+ "Checchino dal 1887": [],
  "Agustarello a Testaccio": [],
  "Masto a Testaccio": [],
  "Trattoria Cecio": [],
  "Trattoria Da Danilo": [],
- "Dar Bruttone": [
-  {
-   "f": "img/9870aca172-1.jpg",
-   "a": "Another Believer",
-   "l": "CC BY-SA 4.0",
-   "s": "https://commons.wikimedia.org/wiki/File:Rome,_Italy_(2025)_-_101_(cropped).jpg"
-  },
-  {
-   "f": "img/9870aca172-2.jpg",
-   "a": "Another Believer",
-   "l": "CC BY-SA 4.0",
-   "s": "https://commons.wikimedia.org/wiki/File:Rome,_Italy_(2025)_-_101.jpg"
-  }
- ],
+ "Dar Bruttone": [],
  "Pippo Tortellino": [],
  "Felice a Testaccio": [],
  "Roscioli Salumeria": [],
  "50 Kalò di Ciro Salvo": [],
- "Pizzeria Formula 1": [
-  {
-   "f": "img/ce994af27b-1.jpg",
-   "a": "Udine2812",
-   "l": "CC BY-SA 4.0",
-   "s": "https://commons.wikimedia.org/wiki/File:Bloc_d%27alun.jpg"
-  }
- ],
+ "Pizzeria Formula 1": [],
  "Pizzeria Remo": [],
- "Acqua & Farina": [
-  {
-   "f": "img/06fe503eeb-1.jpg",
-   "a": "Jean Yves Oufrani",
-   "l": "CC BY-SA 4.0",
-   "s": "https://commons.wikimedia.org/wiki/File:Tombe_des_princes_irlandais_o_neill.jpg"
-  },
-  {
-   "f": "img/06fe503eeb-2.jpg",
-   "a": "CAPTAIN RAJU",
-   "l": "CC BY-SA 4.0",
-   "s": "https://commons.wikimedia.org/wiki/File:Wizz_Air_Cadet_Program_Career_Day_in_Rome.01.jpg"
-  }
- ],
+ "Acqua & Farina": [],
  "La Prezzemolina": [],
- "Bonci Pizzarium": [
-  {
-   "f": "img/ffad94f1d3-1.jpg",
-   "a": "CAPTAIN RAJU",
-   "l": "CC BY-SA 4.0",
-   "s": "https://commons.wikimedia.org/wiki/File:Cipro_Metro_A_Station_in_2020.02.jpg"
-  },
-  {
-   "f": "img/ffad94f1d3-2.jpg",
-   "a": "CAPTAIN RAJU",
-   "l": "CC BY-SA 4.0",
-   "s": "https://commons.wikimedia.org/wiki/File:Cipro_Metro_A_Station_in_2020.01.jpg"
-  }
- ],
- "Tavola Calda (Via Gaeta)": [
-  {
-   "f": "img/d87c0b4bcb-1.jpg",
-   "a": "Ricardalovesmonuments",
-   "l": "CC BY-SA 4.0",
-   "s": "https://commons.wikimedia.org/wiki/File:Geb%C3%A4ude_in_Castro_Pretorio_1.1.jpg"
-  }
- ],
- "Mercato Centrale": [
-  {
-   "f": "img/7d411bac7d-1.jpg",
-   "a": "Álvaro de la Paz Franco",
-   "l": "CC0",
-   "s": "https://commons.wikimedia.org/wiki/File:Vati-Cestia-Termini_41.jpg"
-  },
-  {
-   "f": "img/7d411bac7d-2.jpg",
-   "a": "Álvaro de la Paz Franco",
-   "l": "CC0",
-   "s": "https://commons.wikimedia.org/wiki/File:Vati-Cestia-Termini_40.jpg"
-  }
- ],
+ "Bonci Pizzarium": [],
+ "Tavola Calda (Via Gaeta)": [],
+ "Mercato Centrale": [],
  "Il Mattarello d'Oro": [],
  "'O Famo Strano": [],
  "'O Scugnizzo da Federico": [],
@@ -236,12 +66,6 @@
    "a": "Krzysztof Golik",
    "l": "CC BY-SA 4.0",
    "s": "https://commons.wikimedia.org/wiki/File:Forum_Romanum_(5).jpg"
-  },
-  {
-   "f": "img/c23ad483df-2.jpg",
-   "a": "Roman SUZUKI",
-   "l": "CC BY 3.0",
-   "s": "https://commons.wikimedia.org/wiki/File:Rome_-_panoramio_-_Roman_SUZUKI_(1).jpg"
   }
  ],
  "Палатин": [
@@ -314,20 +138,7 @@
    "s": "https://commons.wikimedia.org/wiki/File:Rome_2015_133_(21167152056).jpg"
   }
  ],
- "Колосална статуя на Константин": [
-  {
-   "f": "img/987978d192-1.jpg",
-   "a": "Américo Toledano",
-   "l": "CC BY-SA 4.0",
-   "s": "https://commons.wikimedia.org/wiki/File:Monumento_a_V%C3%ADctor_Manuel_II_-_Interior_-_Roma_010.jpg"
-  },
-  {
-   "f": "img/987978d192-2.jpg",
-   "a": "NateBergin",
-   "l": "CC BY 4.0",
-   "s": "https://commons.wikimedia.org/wiki/File:02_Santa_Maria_in_Cosmedin_Apse.jpg"
-  }
- ],
+ "Колосална статуя на Константин": [],
  "Кастел Сант'Анджело": [
   {
    "f": "img/a013c2b058-1.jpg",
@@ -343,12 +154,6 @@
   }
  ],
  "Паметник на Виктор Емануил II": [
-  {
-   "f": "img/c878e1b3dd-1.jpg",
-   "a": "Didier Descouens",
-   "l": "CC BY-SA 4.0",
-   "s": "https://commons.wikimedia.org/wiki/File:Monument_to_Victor_Emmanuel_II_(Venice).jpg"
-  },
   {
    "f": "img/c878e1b3dd-2.jpg",
    "a": "Jebulon",
@@ -390,12 +195,6 @@
    "a": "mcfr",
    "l": "CC BY 3.0",
    "s": "https://commons.wikimedia.org/wiki/File:Le_Vatican_de_nuit_-_panoramio.jpg"
-  },
-  {
-   "f": "img/62da0adb95-2.jpg",
-   "a": "HazteOir.org",
-   "l": "CC BY-SA 2.0",
-   "s": "https://commons.wikimedia.org/wiki/File:Papa_Francisco_recibe_a_la_familia_de_Asia_Bibi_-2.jpg"
   }
  ],
  "Сикстинска капела": [
@@ -404,12 +203,6 @@
    "a": "Jörg Bittner Unna",
    "l": "CC BY 3.0",
    "s": "https://commons.wikimedia.org/wiki/File:%27Sistine_Chapel_ceiling%27_by_Michelangelo_JBU21.JPG"
-  },
-  {
-   "f": "img/d1fcb896b7-2.jpg",
-   "a": "John Constable",
-   "l": "Public domain",
-   "s": "https://commons.wikimedia.org/wiki/File:John_Constable_(1776-1837)_-_Academic_Study_of_a_Male_Nude_in_the_Same_Pose_as_a_Figure_in_Michelangelo%E2%80%99s_%E2%80%98Last_Judgement%E2%80%99_in_the_Sistine_Chapel,_Rome_-_515699_-_National_Trust.jpg"
   }
  ],
  "Санта Мария сопра Минерва": [
@@ -482,20 +275,7 @@
    "s": "https://commons.wikimedia.org/wiki/File:10_2023_Sant%27Ivo_alla_Sapienza,_Piazza_di_Sant%27Eustachio,_Roma,_Lazio,_00186,_Italia_(cupola_lanterna_facciata,_dorico_ionico_corinzio,_spirale)_-_Francesco_Borromini_-_Arte_Barocca_-_Photo_Paolo_FO232068_ombre_gimp.jpg"
   }
  ],
- "Санта Катерина да Сиена (Via Giulia)": [
-  {
-   "f": "img/cb1bfca612-1.jpg",
-   "a": "Rita batacchi",
-   "l": "CC BY-SA 4.0",
-   "s": "https://commons.wikimedia.org/wiki/File:Roma_-_Chiesa_dello_Spirito_Santo_dei_Napoletani_-_2025-09-01_15-11-56_001.jpg"
-  },
-  {
-   "f": "img/cb1bfca612-2.jpg",
-   "a": "Dguendel",
-   "l": "CC BY 3.0",
-   "s": "https://commons.wikimedia.org/wiki/File:Rome,_the_church_Santa_Maria_di_Monserrato,_chapel.JPG"
-  }
- ],
+ "Санта Катерина да Сиена (Via Giulia)": [],
  "Фонтан ди Треви": [
   {
    "f": "img/42057ae57e-1.jpg",
@@ -544,12 +324,6 @@
    "a": "Piroetta",
    "l": "CC BY-SA 4.0",
    "s": "https://commons.wikimedia.org/wiki/File:Campo_de_Fiori_-_monumento_a_Giordano_Bruno.jpg"
-  },
-  {
-   "f": "img/c95818135d-2.jpg",
-   "a": "Justinawind",
-   "l": "CC BY-SA 4.0",
-   "s": "https://commons.wikimedia.org/wiki/File:Arso_vivo.jpg"
   }
  ],
  "Пиаца дел Пополо": [
@@ -610,12 +384,6 @@
  ],
  "Тераса на Квадригите (Виториано)": [
   {
-   "f": "img/46d46f2db6-1.jpg",
-   "a": "Emanuele Meschini",
-   "l": "CC BY-SA 3.0",
-   "s": "https://commons.wikimedia.org/wiki/File:Horse_(61069016).jpeg"
-  },
-  {
    "f": "img/46d46f2db6-2.jpg",
    "a": "karel291",
    "l": "CC BY 3.0",
@@ -628,12 +396,6 @@
    "a": "Husky",
    "l": "CC BY 4.0",
    "s": "https://commons.wikimedia.org/wiki/File:Villa_del_Priorato_di_Malta_-_keyhole_queue.jpg"
-  },
-  {
-   "f": "img/200c3761a4-2.jpg",
-   "a": "Dguendel",
-   "l": "CC BY 3.0",
-   "s": "https://commons.wikimedia.org/wiki/File:Rom,_die_Kirche_Sant%27Anselmo_all%27Aventino.JPG"
   }
  ],
  "Дворец Квиринал": [
@@ -762,32 +524,13 @@
    "s": "https://commons.wikimedia.org/wiki/File:Villa_Aldobrandini_-_panoramio_(1).jpg"
   }
  ],
- "Градините на Палацо Венеция": [
-  {
-   "f": "img/1869c55cd4-1.jpg",
-   "a": "Carlo Raso",
-   "l": "Public domain",
-   "s": "https://commons.wikimedia.org/wiki/File:Saints_Marcus_pope,_Agapito_and_Agnes_(827-844)_-_San_Marco_Church.jpg"
-  },
-  {
-   "f": "img/1869c55cd4-2.jpg",
-   "a": "Carlo Raso",
-   "l": "Public domain",
-   "s": "https://commons.wikimedia.org/wiki/File:Saints_Agnes_Mosaic_(827-844)_-_San_Marco_Church.jpg"
-  }
- ],
+ "Градините на Палацо Венеция": [],
  "Изола Тиберина": [
   {
    "f": "img/2fca4fa1c4-1.jpg",
    "a": "Schölla Schwarz",
    "l": "CC BY 3.0",
    "s": "https://commons.wikimedia.org/wiki/File:San_Bartolomeo_all%27_isola_-_panoramio.jpg"
-  },
-  {
-   "f": "img/2fca4fa1c4-2.jpg",
-   "a": "Chabe01",
-   "l": "CC BY-SA 4.0",
-   "s": "https://commons.wikimedia.org/wiki/File:Monument_Quatre_Saints_-_Rome_(IT62)_-_2021-08-25_-_3.jpg"
   }
  ],
  "Via del Corso": [

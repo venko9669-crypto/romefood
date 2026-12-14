@@ -35,7 +35,7 @@ def info(titles):
     if not titles:
         return []
     j = api(action="query", titles="|".join(titles[:40]), prop="imageinfo",
-            iiprop="url|mime|size|extmetadata", iiurlwidth="1000")
+            iiprop="url|mime|size|extmetadata", iiurlwidth="900")
     pages = {p["title"]: p for p in j.get("query", {}).get("pages", [])}
     norm = {n["from"]: n["to"] for n in j.get("query", {}).get("normalized", [])}
     out = []
@@ -73,10 +73,10 @@ def candidates(pl):
     srch = [g["title"] for g in j.get("query", {}).get("search", [])]
     if pl["kind"] == "sight":
         order = titles + srch + geo
-    else:  # a restaurant's own name is the best match, then photos taken at its door
-        order = srch + geo
-        words = [w.lower() for w in re.findall(r"[A-Za-zÀ-ÿ']{4,}", pl["name"])]
-        order = [t for t in srch if any(w in t.lower() for w in words)] + geo
+    else:  # restaurants: only files whose title names the place (nearby photos were off-topic)
+        stop = {"roma", "rome", "pizzeria", "trattoria", "tavola", "calda", "food", "dal", "via", "gaeta", "termini", "tram"}
+        words = [w.lower() for w in re.findall(r"[A-Za-zÀ-ÿ']{4,}", pl["name"]) if w.lower() not in stop]
+        order = [t for t in srch if words and any(w in t.lower() for w in words)]
     seen, uniq = set(), []
     for t in order:
         if t not in seen:
