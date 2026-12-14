@@ -19,6 +19,13 @@ header h1{font:800 21px/1.1 Archivo,sans-serif;margin:0;flex:1}
 #gps.on{background:var(--och);color:#1c1412}
 #mapwrap{position:sticky;top:0;z-index:10;height:var(--mapH);border-bottom:2px solid var(--line);background:#ddd}
 #map{position:absolute;inset:0}
+body.fs{overflow:hidden}
+body.fs #mapwrap{position:fixed;inset:0;z-index:2000;height:auto;border:0}
+.mbtn{position:absolute;right:10px;z-index:1000;width:44px;height:44px;border-radius:10px;border:0;background:#fff;color:#1c1412;font-size:20px;box-shadow:0 1px 5px #0005;display:grid;place-items:center}
+#fsb{top:calc(10px + env(safe-area-inset-top))}
+#loc{top:calc(62px + env(safe-area-inset-top))}
+#loc.on{background:#1a73e8;color:#fff}
+#loc.wait{opacity:.6}
 .bar{position:sticky;top:var(--mapH);z-index:9;background:var(--bg);padding:8px 10px;border-bottom:1px solid var(--line);display:flex;flex-direction:column;gap:6px}
 .seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:1.5px solid var(--line);border-radius:10px;overflow:hidden}
 .seg button{min-height:36px;border:0;background:var(--card);color:var(--ink);font-weight:600;font-size:14px}
@@ -71,7 +78,7 @@ header h1{font:800 21px/1.1 Archivo,sans-serif;margin:0;flex:1}
 </head>
 <body>
 <header><h1>Рим</h1><button id="gps">📍 Къде съм</button></header>
-<div id="mapwrap"><div id="map"></div></div>
+<div id="mapwrap"><div id="map"></div><button class="mbtn" id="fsb" aria-label="Цял екран">⛶</button><button class="mbtn" id="loc" aria-label="Следвай ме">◎</button></div>
 <div class="bar">
   <div class="seg" id="seg"><button data-m="all">Всичко</button><button data-m="food">Храна</button><button data-m="sight">Забележителности</button></div>
   <div class="chips" id="chips"></div>
@@ -143,18 +150,27 @@ list.addEventListener('click',e=>{const b=e.target.closest('[data-show]');if(b)s
 document.getElementById('map').addEventListener('click',e=>{const b=e.target.closest('[data-card]');if(!b)return;const el=document.getElementById('p'+b.dataset.card);if(el)el.scrollIntoView({block:'start'})});
 let qt;q.addEventListener('input',()=>{clearTimeout(qt);qt=setTimeout(()=>{st.q=q.value;render()},200)});
 open.addEventListener('change',()=>{st.open=open.checked;save();render()});
-gps.addEventListener('click',()=>{
+const fsb=document.getElementById('fsb'),loc=document.getElementById('loc');
+let follow=false;
+function setFollow(on){follow=on;loc.classList.toggle('on',on);if(on&&st.me)map.setView(st.me,Math.max(map.getZoom(),16))}
+map.on('dragstart',()=>{if(follow)setFollow(false)});
+function startGps(){
  if(!navigator.geolocation){msg.hidden=false;msg.textContent='Телефонът не поддържа местоположение.';return}
- if(watch!==null&&st.me){map.setView(st.me,16);return}
- gps.textContent='📍 Търся…';
+ if(watch!==null){setFollow(true);return}
+ gps.textContent='📍 Търся…';loc.classList.add('wait');follow=true;
  watch=navigator.geolocation.watchPosition(pos=>{
-  const ll=[pos.coords.latitude,pos.coords.longitude];st.me=ll;msg.hidden=true;gps.textContent='📍 Центрирай';gps.classList.add('on');
+  const ll=[pos.coords.latitude,pos.coords.longitude];st.me=ll;msg.hidden=true;gps.textContent='📍 Центрирай';gps.classList.add('on');loc.classList.remove('wait');
   if(!meM){meM=L.marker(ll,{icon:L.divIcon({className:'',html:'<div class="me"></div>',iconSize:[18,18],iconAnchor:[9,9]}),zIndexOffset:1000,interactive:false}).addTo(map);meC=L.circle(ll,{radius:pos.coords.accuracy,color:'#1a73e8',weight:1,fillOpacity:.1,interactive:false}).addTo(map)}
   else{meM.setLatLng(ll);meC.setLatLng(ll).setRadius(pos.coords.accuracy)}
-  if(first){map.setView(ll,15);first=false}
+  if(first){first=false;setFollow(true)}else if(follow)map.panTo(ll,{animate:true});
   if(!last||km(last[0],last[1],ll[0],ll[1])>0.05){last=ll;render()}
- },err=>{if(watch!==null)navigator.geolocation.clearWatch(watch);watch=null;gps.textContent='📍 Къде съм';msg.hidden=false;msg.textContent=err.code===1?'Разреши достъп до местоположението в настройките на браузъра.':'Не успях да намеря местоположението.'},{enableHighAccuracy:true,maximumAge:10000,timeout:20000});
-});
+ },err=>{if(watch!==null)navigator.geolocation.clearWatch(watch);watch=null;setFollow(false);loc.classList.remove('wait');gps.textContent='📍 Къде съм';msg.hidden=false;msg.textContent=err.code===1?'Разреши достъп до местоположението в настройките на браузъра.':'Не успях да намеря местоположението.'},{enableHighAccuracy:true,maximumAge:5000,timeout:20000});
+}
+gps.addEventListener('click',startGps);
+loc.addEventListener('click',()=>{if(watch!==null&&follow)setFollow(false);else startGps()});
+fsb.addEventListener('click',()=>{const on=!document.body.classList.contains('fs');document.body.classList.toggle('fs',on);fsb.textContent=on?'✕':'⛶';fsb.setAttribute('aria-label',on?'Затвори цял екран':'Цял екран');setTimeout(()=>map.invalidateSize(),50)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&document.body.classList.contains('fs'))fsb.click()});
+document.getElementById('map').addEventListener('click',e=>{const b=e.target.closest('[data-card]');if(b&&document.body.classList.contains('fs'))fsb.click()},true);
 drawBar();render();setInterval(render,300000);
 }
 </script>
