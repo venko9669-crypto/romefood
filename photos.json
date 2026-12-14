@@ -138,7 +138,20 @@
    "s": "https://commons.wikimedia.org/wiki/File:Rome_2015_133_(21167152056).jpg"
   }
  ],
- "Колосална статуя на Константин": [],
+ "Колосална статуя на Константин": [
+  {
+   "f": "img/987978d192-1.jpg",
+   "a": "Américo Toledano",
+   "l": "CC BY-SA 4.0",
+   "s": "https://commons.wikimedia.org/wiki/File:Monumento_a_V%C3%ADctor_Manuel_II_-_Interior_-_Roma_010.jpg"
+  },
+  {
+   "f": "img/987978d192-2.jpg",
+   "a": "NateBergin",
+   "l": "CC BY 4.0",
+   "s": "https://commons.wikimedia.org/wiki/File:02_Santa_Maria_in_Cosmedin_Apse.jpg"
+  }
+ ],
  "Кастел Сант'Анджело": [
   {
    "f": "img/a013c2b058-1.jpg",
@@ -275,7 +288,20 @@
    "s": "https://commons.wikimedia.org/wiki/File:10_2023_Sant%27Ivo_alla_Sapienza,_Piazza_di_Sant%27Eustachio,_Roma,_Lazio,_00186,_Italia_(cupola_lanterna_facciata,_dorico_ionico_corinzio,_spirale)_-_Francesco_Borromini_-_Arte_Barocca_-_Photo_Paolo_FO232068_ombre_gimp.jpg"
   }
  ],
- "Санта Катерина да Сиена (Via Giulia)": [],
+ "Санта Катерина да Сиена (Via Giulia)": [
+  {
+   "f": "img/cb1bfca612-1.jpg",
+   "a": "Rita batacchi",
+   "l": "CC BY-SA 4.0",
+   "s": "https://commons.wikimedia.org/wiki/File:Roma_-_Chiesa_dello_Spirito_Santo_dei_Napoletani_-_2025-09-01_15-11-56_001.jpg"
+  },
+  {
+   "f": "img/cb1bfca612-2.jpg",
+   "a": "Dguendel",
+   "l": "CC BY 3.0",
+   "s": "https://commons.wikimedia.org/wiki/File:Rome,_the_church_Santa_Maria_di_Monserrato,_chapel.JPG"
+  }
+ ],
  "Фонтан ди Треви": [
   {
    "f": "img/42057ae57e-1.jpg",
@@ -524,7 +550,20 @@
    "s": "https://commons.wikimedia.org/wiki/File:Villa_Aldobrandini_-_panoramio_(1).jpg"
   }
  ],
- "Градините на Палацо Венеция": [],
+ "Градините на Палацо Венеция": [
+  {
+   "f": "img/1869c55cd4-1.jpg",
+   "a": "Carlo Raso",
+   "l": "Public domain",
+   "s": "https://commons.wikimedia.org/wiki/File:Saints_Marcus_pope,_Agapito_and_Agnes_(827-844)_-_San_Marco_Church.jpg"
+  },
+  {
+   "f": "img/1869c55cd4-2.jpg",
+   "a": "Carlo Raso",
+   "l": "Public domain",
+   "s": "https://commons.wikimedia.org/wiki/File:Saints_Agnes_Mosaic_(827-844)_-_San_Marco_Church.jpg"
+  }
+ ],
  "Изола Тиберина": [
   {
    "f": "img/2fca4fa1c4-1.jpg",
