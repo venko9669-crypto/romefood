@@ -590,5 +590,381 @@
 "lng": 12.48057,
 "wiki": "Galleria_Alberto_Sordi",
 "query": "Galleria Alberto Sordi Rome"
+},
+{
+"name": "Вила Памфили: Езерото Белведере",
+"kind": "sight",
+"lat": 41.88502,
+"lng": 12.44488,
+"wiki": "Villa_Doria_Pamphili",
+"query": "Villa Doria Pamphili Rome"
+},
+{
+"name": "Борго Пио",
+"kind": "sight",
+"lat": 41.9046,
+"lng": 12.4595,
+"wiki": "Borgo_Pio",
+"query": "Borgo Pio Rome"
+},
+{
+"name": "Кордоната Капитолина",
+"kind": "sight",
+"lat": 41.8935,
+"lng": 12.4823,
+"wiki": "Cordonata_Capitolina",
+"query": "Cordonata Capitolina Rome"
+},
+{
+"name": "Домус Севериана",
+"kind": "sight",
+"lat": 41.88669,
+"lng": 12.4873,
+"wiki": "Domus_Severiana",
+"query": "Domus Severiana Rome"
+},
+{
+"name": "Мадоната на Арките (Madonna dell'Archetto)",
+"kind": "sight",
+"lat": 41.8998,
+"lng": 12.483,
+"wiki": "Madonna_dell'Archetto",
+"query": "Madonna dell'Archetto Rome"
+},
+{
+"name": "Слонът с обелиска",
+"kind": "sight",
+"lat": 41.8981,
+"lng": 12.4779,
+"wiki": "Elephant_and_Obelisk",
+"query": "Elephant and Obelisk Rome"
+},
+{
+"name": "Палацо Балдока-Мучоли",
+"kind": "sight",
+"lat": 41.89524,
+"lng": 12.46941,
+"wiki": "Via_Giulia",
+"query": "Via Giulia Rome"
+},
+{
+"name": "Палацо Барберини",
+"kind": "sight",
+"lat": 41.9034,
+"lng": 12.4903,
+"wiki": "Palazzo_Barberini",
+"query": "Palazzo Barberini Rome"
+},
+{
+"name": "Палацо Киджи",
+"kind": "sight",
+"lat": 41.9011,
+"lng": 12.48,
+"wiki": "Palazzo_Chigi",
+"query": "Palazzo Chigi Rome"
+},
+{
+"name": "Палацо Фалкониери",
+"kind": "sight",
+"lat": 41.8946,
+"lng": 12.4697,
+"wiki": "Palazzo_Falconieri",
+"query": "Palazzo Falconieri Rome"
+},
+{
+"name": "Палацо Ведекинд",
+"kind": "sight",
+"lat": 41.9008,
+"lng": 12.47936,
+"wiki": "Palazzo_Wedekind",
+"query": "Palazzo Wedekind Rome"
+},
+{
+"name": "Пиаца Колона и колоната на Марк Аврелий",
+"kind": "sight",
+"lat": 41.901,
+"lng": 12.4804,
+"wiki": "Column_of_Marcus_Aurelius",
+"query": "Column of Marcus Aurelius Rome"
+},
+{
+"name": "Фонтанът пред Пантеона",
+"kind": "sight",
+"lat": 41.8992,
+"lng": 12.4768,
+"wiki": "Fontana_del_Pantheon",
+"query": "Fontana del Pantheon Rome"
+},
+{
+"name": "Фонтанът на Тритон",
+"kind": "sight",
+"lat": 41.9036,
+"lng": 12.4885,
+"wiki": "Triton_Fountain",
+"query": "Triton Fountain Rome"
+},
+{
+"name": "Фонтана дел'Аква Паола (Il Fontanone)",
+"kind": "sight",
+"lat": 41.8885,
+"lng": 12.4644,
+"wiki": "Acqua_Paola_Fountain",
+"query": "Acqua Paola Fountain Rome"
+},
+{
+"name": "Фонтанът на Наядите",
+"kind": "sight",
+"lat": 41.9029,
+"lng": 12.4964,
+"wiki": "Fountain_of_the_Naiads",
+"query": "Fountain of the Naiads Rome"
+},
+{
+"name": "Градината на Пиаца Виторио",
+"kind": "sight",
+"lat": 41.8948,
+"lng": 12.5048,
+"wiki": "Piazza_Vittorio_Emanuele_II_(Rome)",
+"query": "Piazza Vittorio Emanuele II Rome"
+},
+{
+"name": "Четирите фонтана",
+"kind": "sight",
+"lat": 41.9013,
+"lng": 12.4913,
+"wiki": "Quattro_Fontane",
+"query": "Quattro Fontane Rome"
+},
+{
+"name": "Обелискът на Монтечиторио",
+"kind": "sight",
+"lat": 41.9007,
+"lng": 12.4788,
+"wiki": "Obelisk_of_Montecitorio",
+"query": "Obelisk of Montecitorio Rome"
+},
+{
+"name": "Пиаца Фарнезе",
+"kind": "sight",
+"lat": 41.8949,
+"lng": 12.4711,
+"wiki": "Piazza_Farnese",
+"query": "Piazza Farnese Rome"
+},
+{
+"name": "Пиаца Трилуса",
+"kind": "sight",
+"lat": 41.8915,
+"lng": 12.4701,
+"wiki": "Piazza_Trilussa",
+"query": "Piazza Trilussa Rome"
+},
+{
+"name": "Яникул (Пиацале Гарибалди)",
+"kind": "sight",
+"lat": 41.8916,
+"lng": 12.4614,
+"wiki": "Janiculum",
+"query": "Janiculum Rome"
+},
+{
+"name": "Порта Сан Панкрацио",
+"kind": "sight",
+"lat": 41.8846,
+"lng": 12.4625,
+"wiki": "Porta_San_Pancrazio",
+"query": "Porta San Pancrazio Rome"
+},
+{
+"name": "Стълбите на Арачели",
+"kind": "sight",
+"lat": 41.894,
+"lng": 12.4824,
+"wiki": "Santa_Maria_in_Aracoeli",
+"query": "Santa Maria in Aracoeli Rome"
+},
+{
+"name": "Сенаторският дворец",
+"kind": "sight",
+"lat": 41.8933,
+"lng": 12.4827,
+"wiki": "Palazzo_Senatorio",
+"query": "Palazzo Senatorio Rome"
+},
+{
+"name": "Римската опера",
+"kind": "sight",
+"lat": 41.9004,
+"lng": 12.4955,
+"wiki": "Teatro_dell'Opera_di_Roma",
+"query": "Teatro dell'Opera di Roma Rome"
+},
+{
+"name": "Via Giulia",
+"kind": "sight",
+"lat": 41.896,
+"lng": 12.468,
+"wiki": "Via_Giulia",
+"query": "Via Giulia Rome"
+},
+{
+"name": "Via Margutta",
+"kind": "sight",
+"lat": 41.9081,
+"lng": 12.4801,
+"wiki": "Via_Margutta",
+"query": "Via Margutta Rome"
+},
+{
+"name": "Via del Babuino",
+"kind": "sight",
+"lat": 41.9077,
+"lng": 12.4797,
+"wiki": "Via_del_Babuino",
+"query": "Via del Babuino Rome"
+},
+{
+"name": "Арката на Тит",
+"kind": "sight",
+"lat": 41.8907,
+"lng": 12.4886,
+"wiki": "Arch_of_Titus",
+"query": "Arch of Titus Rome"
+},
+{
+"name": "Базилика Юлия",
+"kind": "sight",
+"lat": 41.8922,
+"lng": 12.4847,
+"wiki": "Basilica_Julia",
+"query": "Basilica Julia Rome"
+},
+{
+"name": "Санта Мария ин Арачели",
+"kind": "sight",
+"lat": 41.8937,
+"lng": 12.4832,
+"wiki": "Santa_Maria_in_Aracoeli",
+"query": "Santa Maria in Aracoeli Rome"
+},
+{
+"name": "Св. Павел извън стените",
+"kind": "sight",
+"lat": 41.8587,
+"lng": 12.4768,
+"wiki": "Basilica_of_Saint_Paul_Outside_the_Walls",
+"query": "Basilica of Saint Paul Outside the Walls Rome"
+},
+{
+"name": "Via Sacra",
+"kind": "sight",
+"lat": 41.8916,
+"lng": 12.4868,
+"wiki": "Via_Sacra",
+"query": "Via Sacra Rome"
+},
+{
+"name": "Вила Медичи",
+"kind": "sight",
+"lat": 41.9083,
+"lng": 12.4831,
+"wiki": "Villa_Medici",
+"query": "Villa Medici Rome"
+},
+{
+"name": "Палацо деле Еспозициони",
+"kind": "sight",
+"lat": 41.8997,
+"lng": 12.49,
+"wiki": "Palazzo_delle_Esposizioni",
+"query": "Palazzo delle Esposizioni Rome"
+},
+{
+"name": "Площад Капитолий (Кампидолио)",
+"kind": "sight",
+"lat": 41.8934,
+"lng": 12.4828,
+"wiki": "Piazza_del_Campidoglio",
+"query": "Piazza del Campidoglio Rome"
+},
+{
+"name": "Константиновата арка",
+"kind": "sight",
+"lat": 41.8898,
+"lng": 12.4906,
+"wiki": "Arch_of_Constantine",
+"query": "Arch of Constantine Rome"
+},
+{
+"name": "Ара Пацис и Мавзолеят на Август",
+"kind": "sight",
+"lat": 41.9063,
+"lng": 12.4755,
+"wiki": "Ara_Pacis",
+"query": "Ara Pacis Rome"
+},
+{
+"name": "Палацо Боргезе",
+"kind": "sight",
+"lat": 41.9035,
+"lng": 12.4767,
+"wiki": "Palazzo_Borghese",
+"query": "Palazzo Borghese Rome"
+},
+{
+"name": "Пасето ди Борго",
+"kind": "sight",
+"lat": 41.903,
+"lng": 12.461,
+"wiki": "Passetto_di_Borgo",
+"query": "Passetto di Borgo Rome"
+},
+{
+"name": "Порта Маджоре",
+"kind": "sight",
+"lat": 41.8915,
+"lng": 12.5156,
+"wiki": "Porta_Maggiore",
+"query": "Porta Maggiore Rome"
+},
+{
+"name": "Сан Джовани ин Латерано",
+"kind": "sight",
+"lat": 41.8859,
+"lng": 12.5057,
+"wiki": "Archbasilica_of_Saint_John_Lateran",
+"query": "Archbasilica of Saint John Lateran Rome"
+},
+{
+"name": "Санта Мария Маджоре",
+"kind": "sight",
+"lat": 41.8976,
+"lng": 12.4984,
+"wiki": "Santa_Maria_Maggiore",
+"query": "Santa Maria Maggiore Rome"
+},
+{
+"name": "Санта Мария дели Анджели",
+"kind": "sight",
+"lat": 41.903,
+"lng": 12.4967,
+"wiki": "Santa_Maria_degli_Angeli_e_dei_Martiri",
+"query": "Santa Maria degli Angeli e dei Martiri Rome"
+},
+{
+"name": "Храмът на Венера и Рома",
+"kind": "sight",
+"lat": 41.891,
+"lng": 12.4897,
+"wiki": "Temple_of_Venus_and_Roma",
+"query": "Temple of Venus and Roma Rome"
+},
+{
+"name": "Храмът на Адриан",
+"kind": "sight",
+"lat": 41.8995,
+"lng": 12.4796,
+"wiki": "Temple_of_Hadrian",
+"query": "Temple of Hadrian Rome"
 }
 ]
