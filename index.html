@@ -32,6 +32,10 @@ body.fs #mapwrap{position:fixed;inset:0;z-index:2000;height:auto;border:0}
 .mbtn{position:absolute;right:10px;z-index:1000;width:44px;height:44px;border-radius:10px;border:0;background:#fff;color:#1c1412;font-size:20px;box-shadow:0 1px 5px #0005;display:grid;place-items:center}
 #fsb{top:calc(10px + env(safe-area-inset-top))}
 #loc{top:calc(62px + env(safe-area-inset-top))}
+#hb{top:calc(114px + env(safe-area-inset-top));font:800 16px Inter}
+.base{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:13px;color:var(--mut)}
+.base button{min-height:32px;padding:0 10px;border-radius:16px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font-weight:600;font-size:13px}
+.base button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 #loc.on{background:#1a73e8;color:#fff}
 #loc.wait{opacity:.6}
 .bar{position:sticky;top:var(--mapH);z-index:9;background:var(--bg);padding:8px 10px;border-bottom:1px solid var(--line);display:flex;flex-direction:column;gap:6px}
@@ -91,8 +95,8 @@ body.fs #mapwrap{position:fixed;inset:0;z-index:2000;height:auto;border:0}
 </style>
 </head>
 <body>
-<header><h1>Рим</h1><button id="gps">📍 Къде съм</button></header>
-<div id="mapwrap"><div id="map"></div><button class="mbtn" id="fsb" aria-label="Цял екран">⛶</button><button class="mbtn" id="loc" aria-label="Следвай ме">◎</button></div>
+<header><h1>Рим <small style="font:600 13px Inter;opacity:.85">· от хотел Palma</small></h1><button id="gps">📍 Къде съм</button></header>
+<div id="mapwrap"><div id="map"></div><button class="mbtn" id="fsb" aria-label="Цял екран">⛶</button><button class="mbtn" id="loc" aria-label="Следвай ме">◎</button><button class="mbtn" id="hb" aria-label="Към хотела">H</button></div>
 <div class="bar">
   <div class="seg" id="seg"><button data-m="all">Всичко</button><button data-m="food">Храна</button><button data-m="sight">Забележителности</button></div>
   <div class="chips" id="chips"></div>
@@ -117,10 +121,11 @@ const isOpen=p=>{if(!p.o)return null;const t=new Date(),day=t.getDay(),hr=t.getH
  if(p.o[0].includes(day)&&p.o[1].some(([f,e])=>hr>=f&&hr<Math.min(e,24)))return true;
  return p.o[0].includes(pd)&&p.o[1].some(([f,e])=>e>24&&hr<e-24)};
 const openTxt=p=>{const o=isOpen(p);return o===null?'':o?'<span>Отворено сега</span>':'<span class="closed">Затворено сега</span>'};
-let st={mode:'all',cat:'all',q:'',open:false,sel:null,me:null};
+let st={mode:'all',cat:'all',q:'',open:false,sel:null,me:null,base:'hotel'};
 try{const s=JSON.parse(localStorage.getItem('rome-food')||'{}');st.mode=s.mode||'all';st.cat=s.cat&&CATS[s.cat]?s.cat:'all';st.open=!!s.open}catch(e){}
 const save=()=>{try{localStorage.setItem('rome-food',JSON.stringify({mode:st.mode,cat:st.cat,open:st.open}))}catch(e){}};
-const from=()=>st.me||HOTEL;
+const from=()=>st.base==='me'&&st.me?st.me:HOTEL;
+const HOTEL_NAME='Хотел Palma Residence',HOTEL_ADDR='Via Varese 5, до гара Термини';
 const dirs=p=>`https://www.google.com/maps/dir/?api=1&destination=${p.pid?encodeURIComponent(p.n+' Roma')+'&destination_place_id='+p.pid:p.lat+','+p.lng}&travelmode=${p.min<=30?'walking':'transit'}`;
 const dist=p=>p.min<=30?`~${p.min} мин пеша`:`${p.km.toFixed(1)} км`;
 const photos=p=>p.pid?`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(p.n+' Roma')}&query_place_id=${p.pid}`:`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(p.n+' Roma')}`;
@@ -133,7 +138,7 @@ function calc(){const [a,b]=from();P.forEach(p=>{p.km=km(a,b,p.lat,p.lng);p.min=
 const map=L.map('map',{zoomControl:false}).setView([41.898,12.483],14);
 L.control.zoom({position:'bottomright'}).addTo(map);
 L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© OpenStreetMap'}).addTo(map);
-L.marker(HOTEL,{icon:L.divIcon({className:'',html:'<div class="hotel">H</div>',iconSize:[24,24],iconAnchor:[12,12]})}).addTo(map).bindPopup('<div class="pp"><b>Хотел</b></div>');
+const hotelM=L.marker(HOTEL,{zIndexOffset:900,icon:L.divIcon({className:'',html:'<div class="hotel">H</div>',iconSize:[24,24],iconAnchor:[12,12]})}).addTo(map).bindPopup(`<div class="pp"><b>${HOTEL_NAME}</b><span class="t" style="color:#a8322a">Начална точка</span><p>${HOTEL_ADDR}. Разстоянията в списъка се мерят оттук.</p><div class="a"><a href="https://www.google.com/maps/dir/?api=1&destination=${HOTEL[0]},${HOTEL[1]}&travelmode=walking" target="_blank" rel="noopener">Обратно към хотела</a></div></div>`);
 const popHtml=p=>{const k=CATS[p.c];return `<div class="pp"><b>${esc(p.n)}</b>${p.w?`<img class="ph" data-w="${p.id}" alt="" hidden><a class="cr" target="_blank" rel="noopener" hidden>Снимка: Wikipedia</a><br>`:''}<span class="t" style="color:${k.c}">${k.n}</span> <span class="m">· ${dist(p)}</span><p>${esc(short(p.d))}</p>${p.note?`<div class="n">📝 ${esc(p.note)}</div>`:''}<div class="m">${esc(p.pr)}${isOpen(p)===null?'':isOpen(p)?' · отворено сега':' · затворено сега'}</div><div class="a"><a href="${dirs(p)}" target="_blank" rel="noopener">Маршрут</a><a class="ph2" href="${photos(p)}" target="_blank" rel="noopener">📷 Снимки</a></div><div class="a"><button data-card="${p.id}">Детайли</button></div></div>`};
 P.forEach(p=>{
  p.m=L.marker([p.lat,p.lng],{icon:L.divIcon({className:'',html:`<div class="pin${p.k==='sight'?' s':''}" style="--c:${CATS[p.c].c}"></div>`,iconSize:[20,20],iconAnchor:[10,10],popupAnchor:[0,-8]})});
@@ -154,7 +159,7 @@ function drawBar(){
 function render(){
  calc();const v=vis(),ids=new Set(v.map(p=>p.id));
  P.forEach(p=>{const on=map.hasLayer(p.m);if(ids.has(p.id)&&!on)p.m.addTo(map);else if(!ids.has(p.id)&&on)p.m.remove()});
- list.innerHTML=`<p class="count">${v.length} места · по разстояние от ${st.me?'теб':'хотела'}</p>`+(v.length?v.map(p=>{const k=CATS[p.c];return `<article class="card${st.sel===p.id?' on':''}" id="p${p.id}" style="--c:${k.c}">
+ list.innerHTML=`<div class="base"><span>${v.length} места · разстояние от:</span><button data-base="hotel" aria-pressed="${st.base==='hotel'}">🏨 Хотела</button><button data-base="me" aria-pressed="${st.base==='me'}">📍 Мен</button></div>`+(v.length?v.map(p=>{const k=CATS[p.c];return `<article class="card${st.sel===p.id?' on':''}" id="p${p.id}" style="--c:${k.c}">
 <h3>${esc(p.n)}<b>${dist(p)}</b></h3>${p.w?`<img class="cimg" data-w="${p.id}" alt="" loading="lazy" hidden>`:''}<span class="tag">${k.n}</span><p>${esc(p.d)}</p>${p.note?`<div class="note">📝 ${esc(p.note)}</div>`:''}
 <div class="meta"><span class="pr">${esc(p.pr)}</span>${p.h?`<span>${esc(p.h)}</span>`:''}${openTxt(p)}</div>
 <div class="acts"><a class="go" href="${dirs(p)}" target="_blank" rel="noopener">Маршрут</a><button data-show="${p.id}">На картата</button><a href="${photos(p)}" target="_blank" rel="noopener">📷 Снимки</a></div></article>`}).join(''):'<p class="count">Нищо не отговаря на филтрите.</p>');
@@ -166,7 +171,7 @@ function showOnMap(id){const p=P[id];window.scrollTo({top:0});map.setView([p.lat
 
 seg.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;st.mode=b.dataset.m;st.cat='all';save();drawBar();render();map.closePopup()});
 chips.addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;st.cat=b.dataset.k;save();drawBar();render();map.closePopup()});
-list.addEventListener('click',e=>{const b=e.target.closest('[data-show]');if(b)showOnMap(+b.dataset.show)});
+list.addEventListener('click',e=>{const b=e.target.closest('[data-show]');if(b)showOnMap(+b.dataset.show);const s=e.target.closest('[data-base]');if(s){st.base=s.dataset.base;if(st.base==='me'&&!st.me){startGps();return}render()}});
 document.getElementById('map').addEventListener('click',e=>{const b=e.target.closest('[data-card]');if(!b)return;const el=document.getElementById('p'+b.dataset.card);if(el)el.scrollIntoView({block:'start'})});
 let qt;q.addEventListener('input',()=>{clearTimeout(qt);qt=setTimeout(()=>{st.q=q.value;render()},200)});
 open.addEventListener('change',()=>{st.open=open.checked;save();render()});
@@ -183,11 +188,12 @@ function startGps(){
   if(!meM){meM=L.marker(ll,{icon:L.divIcon({className:'',html:'<div class="me"></div>',iconSize:[18,18],iconAnchor:[9,9]}),zIndexOffset:1000,interactive:false}).addTo(map);meC=L.circle(ll,{radius:pos.coords.accuracy,color:'#1a73e8',weight:1,fillOpacity:.1,interactive:false}).addTo(map)}
   else{meM.setLatLng(ll);meC.setLatLng(ll).setRadius(pos.coords.accuracy)}
   if(first){first=false;setFollow(true)}else if(follow)map.panTo(ll,{animate:true});
-  if(!last||km(last[0],last[1],ll[0],ll[1])>0.05){last=ll;render()}
+  if(first===false&&!last){last=ll;render()}else if(!last||km(last[0],last[1],ll[0],ll[1])>0.05){last=ll;if(st.base==='me')render()}
  },err=>{if(watch!==null)navigator.geolocation.clearWatch(watch);watch=null;setFollow(false);loc.classList.remove('wait');gps.textContent='📍 Къде съм';msg.hidden=false;msg.textContent=err.code===1?'Разреши достъп до местоположението в настройките на браузъра.':'Не успях да намеря местоположението.'},{enableHighAccuracy:true,maximumAge:5000,timeout:20000});
 }
 gps.addEventListener('click',startGps);
 loc.addEventListener('click',()=>{if(watch!==null&&follow)setFollow(false);else startGps()});
+document.getElementById('hb').addEventListener('click',()=>{setFollow(false);map.setView(HOTEL,16);hotelM.openPopup()});
 fsb.addEventListener('click',()=>{const on=!document.body.classList.contains('fs');document.body.classList.toggle('fs',on);fsb.textContent=on?'✕':'⛶';fsb.setAttribute('aria-label',on?'Затвори цял екран':'Цял екран');setTimeout(()=>map.invalidateSize(),50)});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&document.body.classList.contains('fs'))fsb.click()});
 document.getElementById('map').addEventListener('click',e=>{const b=e.target.closest('[data-card]');if(b&&document.body.classList.contains('fs'))fsb.click()},true);
