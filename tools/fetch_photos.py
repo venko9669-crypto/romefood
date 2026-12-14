@@ -93,7 +93,7 @@ def main():
     except FileNotFoundError:
         photos = {}
     for pl in places:
-        if photos.get(pl["name"]):
+        if pl["name"] in photos:  # already checked; delete its entry to fetch again
             continue
         key = hashlib.md5(pl["name"].encode()).hexdigest()[:10]
         got = []
