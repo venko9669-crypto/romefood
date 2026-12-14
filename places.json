@@ -958,5 +958,13 @@
 "lat": 41.8995,
 "lng": 12.4796,
 "query": "Tempio di Adriano Piazza di Pietra"
+},
+{
+"name": "Парк на акведуктите",
+"kind": "sight",
+"lat": 41.8535,
+"lng": 12.5585,
+"wiki": "Parco_degli_Acquedotti",
+"query": "Parco degli Acquedotti"
 }
 ]
