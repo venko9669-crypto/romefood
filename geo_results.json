@@ -1,0 +1,29 @@
+{
+ "Palazzo Baldoca-Muccioli": {
+  "q": "Palazzo Baldoca Muccioli, Roma",
+  "lat": 41.8952429,
+  "lng": 12.469411,
+  "label": "Palazzo Baldoca Muccioli, Via in Caterina, Regola, Municipio Roma I, Roma, Roma Capitale, Lazio, 00186, Italia"
+ },
+ "Ninfeo della nascita di Venere": null,
+ "Mirador al Vaticano": null,
+ "Belvedere Lake": {
+  "q": "Lago del Belvedere, Roma",
+  "lat": 41.8850247,
+  "lng": 12.444883,
+  "label": "Belvedere del Lago del Giglio, Monteverde, Municipio Roma XII, Roma, Roma Capitale, Lazio, 00152, Italia"
+ },
+ "Edicola della Madonna dell'Archetto": null,
+ "Palazzo Wedekind": {
+  "q": "Palazzo Wedekind, Roma",
+  "lat": 41.9007975,
+  "lng": 12.4793593,
+  "label": "Palazzo Wedekind, Piazza Colonna, Colonna, Municipio Roma I, Roma, Roma Capitale, Lazio, 00187, Italia"
+ },
+ "Domus Severiana": {
+  "q": "Domus Severiana, Roma",
+  "lat": 41.8866926,
+  "lng": 12.4872999,
+  "label": "Domus Severiana, Via dei Cerchi, Campitelli, Municipio Roma I, Roma, Roma Capitale, Lazio, 00153, Italia"
+ }
+}
