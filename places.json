@@ -4,7 +4,8 @@
 "kind": "food",
 "lat": 41.90037,
 "lng": 12.50184,
-"query": "All'Antico Vinaio Roma"
+"query": "All'Antico Vinaio Roma",
+"dish": "Schiacciata sandwich"
 },
 {
 "name": "All'Antico Vinaio (Пантеона)",
@@ -67,7 +68,8 @@
 "kind": "food",
 "lat": 41.90104,
 "lng": 12.49725,
-"query": "Er Buchetto Roma"
+"query": "Er Buchetto Roma",
+"dish": "Porchetta panino"
 },
 {
 "name": "Pommidoro dal 1890",
@@ -151,14 +153,16 @@
 "kind": "food",
 "lat": 41.90602,
 "lng": 12.49575,
-"query": "50 Kalò di Ciro Salvo Roma"
+"query": "50 Kalò di Ciro Salvo Roma",
+"dish": "Pizza napoletana Margherita"
 },
 {
 "name": "Pizzeria Formula 1",
 "kind": "food",
 "lat": 41.89697,
 "lng": 12.51267,
-"query": "Pizzeria Formula 1 Roma"
+"query": "Pizzeria Formula 1 Roma",
+"dish": "Pizza romana Margherita"
 },
 {
 "name": "Pizzeria Remo",
@@ -172,7 +176,8 @@
 "kind": "food",
 "lat": 41.89857,
 "lng": 12.50093,
-"query": "Acqua & Farina Roma"
+"query": "Acqua & Farina Roma",
+"dish": "Pizza al taglio"
 },
 {
 "name": "La Prezzemolina",
@@ -193,28 +198,32 @@
 "kind": "food",
 "lat": 41.90463,
 "lng": 12.50072,
-"query": "Tavola Calda Roma"
+"query": "Tavola Calda Roma",
+"dish": "Pasta amatriciana"
 },
 {
 "name": "Mercato Centrale",
 "kind": "food",
 "lat": 41.89881,
 "lng": 12.50345,
-"query": "Mercato Centrale Roma"
+"query": "Mercato Centrale Roma",
+"dish": "Trapizzino"
 },
 {
 "name": "Il Mattarello d'Oro",
 "kind": "food",
 "lat": 41.89627,
 "lng": 12.51338,
-"query": "Il Mattarello d'Oro Roma"
+"query": "Il Mattarello d'Oro Roma",
+"dish": "Pizza romana teglia"
 },
 {
 "name": "'O Famo Strano",
 "kind": "food",
 "lat": 41.89321,
 "lng": 12.5158,
-"query": "'O Famo Strano Roma"
+"query": "'O Famo Strano Roma",
+"dish": "Panino italiano"
 },
 {
 "name": "'O Scugnizzo da Federico",

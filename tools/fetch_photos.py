@@ -8,7 +8,7 @@ import hashlib, html, json, os, re, time, urllib.parse, urllib.request
 UA = "romefood-photo-fetcher/1.0 (https://github.com/venko9669-crypto/romefood)"
 API = "https://commons.wikimedia.org/w/api.php"
 OK_LIC = re.compile(r"^(cc0|cc[- ]by|public domain|pd)", re.I)
-PER_PLACE = 2
+PER_PLACE = 3
 
 
 def get(url, raw=False):
@@ -77,12 +77,19 @@ def candidates(pl):
         stop = {"roma", "rome", "pizzeria", "trattoria", "tavola", "calda", "food", "dal", "via", "gaeta", "termini", "tram"}
         words = [w.lower() for w in re.findall(r"[A-Za-zÀ-ÿ']{4,}", pl["name"]) if w.lower() not in stop]
         order = [t for t in srch if words and any(w in t.lower() for w in words)]
+    dish = []
+    if pl.get("dish"):  # a typical dish of the place, shown as an example
+        j = api(action="query", list="search", srsearch=pl["dish"] + " filetype:bitmap", srnamespace=6, srlimit=10)
+        dish = [g["title"] for g in j.get("query", {}).get("search", [])]
     seen, uniq = set(), []
-    for t in order:
+    for t in (order[:2] if dish else order) + dish:
         if t not in seen:
             seen.add(t)
             uniq.append(t)
-    return info(uniq)
+    res = info(uniq)
+    for r in res:
+        r["dish"] = r["title"] in dish and r["title"] not in order
+    return res
 
 
 def main():
@@ -105,7 +112,7 @@ def main():
                 continue
             fn = f"img/{key}-{len(got) + 1}.jpg"
             open(fn, "wb").write(data)
-            got.append({"f": fn, "a": c["author"], "l": c["license"], "s": c["page"]})
+            got.append({"f": fn, "a": c["author"], "l": c["license"], "s": c["page"], **({"d": 1} if c.get("dish") else {})})
             time.sleep(0.5)
         photos[pl["name"]] = got
         print(f'{len(got)} photo(s): {pl["name"]}')

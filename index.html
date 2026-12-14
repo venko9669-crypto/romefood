@@ -168,7 +168,7 @@ const IMG={};
 function wimg(p){if(!p.w)return Promise.resolve(null);if(!IMG[p.w])IMG[p.w]=fetch('https://en.wikipedia.org/api/rest_v1/page/summary/'+encodeURIComponent(p.w)).then(r=>r.ok?r.json():null).then(j=>j&&j.thumbnail?{src:j.thumbnail.source,url:j.content_urls&&j.content_urls.mobile.page}:null).catch(()=>null);return IMG[p.w]}
 function fillImgs(root,cb){root.querySelectorAll('img[data-w]').forEach(im=>{const p=P[+im.dataset.w];wimg(p).then(x=>{if(!x)return;im.src=x.src;im.hidden=false;const c=im.nextElementSibling;if(c&&c.classList.contains('cr')){c.href=x.url;c.hidden=false}if(cb)im.onload=cb})})}
 const PHP=fetch('photos.json',{cache:'no-cache'}).then(r=>r.ok?r.json():{}).catch(()=>({}));
-function gal(p){return PHP.then(ph=>(ph[p.n]||[]).map(x=>({src:x.f,cr:`© ${x.a} · ${x.l} · Wikimedia Commons`})))}
+function gal(p){return PHP.then(ph=>(ph[p.n]||[]).map(x=>({src:x.f,cr:`${x.d?'Примерно ястие, не от самото място · ':''}© ${x.a} · ${x.l} · Wikimedia Commons`})))}
 function fillStrip(el,p,cb){gal(p).then(a=>{if(!a.length){el.remove();cb&&cb();return}el.innerHTML=a.slice(0,4).map((x,i)=>`<img src="${esc(x.thumb||x.src)}" data-lb="${p.id}" data-i="${i}" alt="">`).join('');let n=0;el.querySelectorAll('img').forEach(im=>im.onload=()=>{if(++n===1&&cb)cb()})})}
 const lb=document.getElementById('lb'),lbs=document.getElementById('lbs');
 function openLb(id,i){const p=P[id];document.getElementById('lbt').textContent=p.n;document.getElementById('lbg').href=photos(p);lbs.innerHTML='<div id="lbe">Зареждам…</div>';lb.classList.add('on');
