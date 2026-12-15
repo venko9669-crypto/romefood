@@ -1431,22 +1431,23 @@
    "d": 1
   }
  ],
- "Bar Caffetteria Ola": [],
+ "Bar Caffetteria Ola": [
+  {
+   "f": "img/4844f1f726-3.jpg",
+   "a": "Gaurav Dhwaj Khadka",
+   "l": "CC BY-SA 4.0",
+   "s": "https://commons.wikimedia.org/wiki/File:Cappuccino_7.jpg",
+   "d": 1
+  },
+  {
+   "f": "img/44774f51f7-2.jpg",
+   "a": "Jubair1985",
+   "l": "CC0",
+   "s": "https://commons.wikimedia.org/wiki/File:Espresso_Coffee_01.jpg",
+   "d": 1
+  }
+ ],
  "Caffè Viktoriya": [
-  {
-   "f": "img/c169232cb3-1.jpg",
-   "a": "Photographed for the Metropolitan Museum of Art",
-   "l": "CC0",
-   "s": "https://commons.wikimedia.org/wiki/File:Ivory_Cornetto_in_A,_mouthpiece.jpg",
-   "d": 1
-  },
-  {
-   "f": "img/c169232cb3-2.jpg",
-   "a": "Photographed for the Metropolitan Museum of Art",
-   "l": "CC0",
-   "s": "https://commons.wikimedia.org/wiki/File:Ivory_Cornetto_in_A,_at_the_Metropolitan_Museum_of_Art.jpg",
-   "d": 1
-  },
   {
    "f": "img/c169232cb3-3.jpg",
    "a": "Stella",
@@ -1507,13 +1508,6 @@
    "a": "Anna.Massini",
    "l": "CC BY 4.0",
    "s": "https://commons.wikimedia.org/wiki/File:Dolce_Tiramis%C3%B9_monoporzione.jpg",
-   "d": 1
-  },
-  {
-   "f": "img/7a420c0592-2.jpg",
-   "a": "Adrian Tync",
-   "l": "CC BY-SA 4.0",
-   "s": "https://commons.wikimedia.org/wiki/File:Katowice_Silesia_Business_Park_2021.jpg",
    "d": 1
   },
   {
