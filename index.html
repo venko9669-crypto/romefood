@@ -120,7 +120,7 @@ body.fs #mapwrap{position:fixed;inset:0;z-index:2000;height:auto;border:0}
 .pp .a .ph2{background:#fff;color:#1c1412!important;border-color:#ddd}
 .pp .a a,.pp .a button{flex:1;text-align:center;padding:8px 6px;border-radius:8px;font:600 13px Inter;text-decoration:none;border:1px solid #ddd;background:#fff;color:#1c1412}
 .pp .a a{background:#a8322a;color:#fff!important;border-color:#a8322a}
-.days{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.days{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
 .days button{min-height:36px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font-weight:600;font-size:13px;padding:0 4px}
 .days button[aria-pressed=true]{background:var(--dc,var(--ink));border-color:var(--dc,var(--ink));color:#fff}
 .num{width:26px;height:26px;border-radius:50%;background:var(--c);color:#fff;font:800 12px/22px Inter;text-align:center;border:2px solid #fff;box-shadow:0 1px 4px #0006}
@@ -138,6 +138,12 @@ body.fs #mapwrap{position:fixed;inset:0;z-index:2000;height:auto;border:0}
 .fee{display:inline-block;font:700 12px Inter,sans-serif;padding:1px 7px;border-radius:9px;margin-right:4px}
 .fee.f{background:#dff3e4;color:#1d6b38}
 .fee.p{background:#fde8d6;color:#8a3b12}
+.arow{display:grid;grid-template-columns:44px 24px minmax(0,1fr) auto;gap:8px;align-items:center;padding:4px 2px;border-bottom:1px solid var(--line)}
+.arow .at{font:700 13px Inter;color:var(--mut)}
+.arow i{width:22px;height:22px;border-radius:50%;color:#fff;font:800 11px/22px Inter;text-align:center;font-style:normal}
+.arow .an{all:unset;cursor:pointer;font-weight:600;font-size:15px;min-height:36px;display:flex;align-items:center}
+.arow.done .an{text-decoration:line-through;opacity:.6}
+.vis.sm{min-height:34px;padding:0 8px}
 </style>
 </head>
 <body>
@@ -224,7 +230,7 @@ function drawBar(){
  chips.innerHTML=[['all','Всички'],...cs.map(([k,v])=>[k,v.n,v.c,v.k])].map(([k,n,c,kind])=>`<button class="chip" data-k="${k}" aria-pressed="${st.cat===k}" ${c?`style="--c:${c}"`:''}>${c?`<i${kind==='sight'?' class="sq"':''}></i>`:''}${n}</button>`).join('');
 }
 function render(){
- calc();drawDays();if(st.day!==null){renderDay();return}dayL.clearLayers();routeL.clearLayers();routeFor=null;
+ calc();drawDays();if(st.day==='all'){renderAll();return}if(st.day!==null){renderDay();return}dayL.clearLayers();routeL.clearLayers();routeFor=null;
  const v=vis(),ids=new Set(v.map(p=>p.id));
  P.forEach(p=>{const on=map.hasLayer(p.m);if(ids.has(p.id)&&!on)p.m.addTo(map);else if(!ids.has(p.id)&&on)p.m.remove()});
  list.innerHTML=`<div class="base"><span>${v.length} места · разстояние от:</span><button data-base="hotel" aria-pressed="${st.base==='hotel'}">🏨 Хотела</button><button data-base="me" aria-pressed="${st.base==='me'}">📍 Мен</button><span>· посетени ${P.filter(isV).length}/${P.length}</span></div><div class="bk"><button data-bk="out">Копирай посетените (резервно копие)</button><button data-bk="in">Възстанови от копие</button></div>`+(v.length?v.map(p=>{const k=CATS[p.c];return `<article class="card${st.sel===p.id?' on':''}${isV(p)?' done':''}" id="p${p.id}" style="--c:${k.c}">
@@ -240,9 +246,9 @@ const HOT={n:'Хотел',lat:HOTEL[0],lng:HOTEL[1],hotel:true};
 const dayL=L.layerGroup().addTo(map),routeL=L.layerGroup().addTo(map);
 const daysEl=document.getElementById('days');
 if(st.day===undefined)st.day=null;
-try{const s=JSON.parse(localStorage.getItem('rome-day')||'null');if(s!==null&&DAYS[s])st.day=s}catch(e){}
-function drawDays(){daysEl.innerHTML=`<button data-d="-1" aria-pressed="${st.day===null}">Без маршрут</button>`+DAYS.map((d,i)=>`<button data-d="${i}" style="--dc:${d[2]}" aria-pressed="${st.day===i}">Ден ${i+1}</button>`).join('')}
-daysEl.addEventListener('click',e=>{const b=e.target.closest('[data-d]');if(!b)return;const d=+b.dataset.d;st.day=d<0?null:d;try{localStorage.setItem('rome-day',JSON.stringify(st.day))}catch(e){}map.closePopup();render();if(st.day!==null)fitDay()});
+try{const s=JSON.parse(localStorage.getItem('rome-day')||'null');if(s==='all'||(s!==null&&DAYS[s]))st.day=s}catch(e){}
+function drawDays(){daysEl.innerHTML=`<button data-d="-1" aria-pressed="${st.day===null}">Без маршрут</button>`+DAYS.map((d,i)=>`<button data-d="${i}" style="--dc:${d[2]}" aria-pressed="${st.day===i}">Ден ${i+1}</button>`).join('')+`<button data-d="all" aria-pressed="${st.day==='all'}">Всички</button>`}
+daysEl.addEventListener('click',e=>{const b=e.target.closest('[data-d]');if(!b)return;const d=b.dataset.d==='all'?'all':+b.dataset.d;st.day=d==='all'?'all':d<0?null:d;try{localStorage.setItem('rome-day',JSON.stringify(st.day))}catch(e){}map.closePopup();render();if(st.day==='all')fitAll();else if(st.day!==null)fitDay()});
 const stops=d=>DAYS[d][3].map(s=>({p:s[0]==='HOTEL'?HOT:BYN[s[0]],time:s[1],tip:s[2]}));
 function fitDay(){const ss=stops(st.day);map.fitBounds(L.latLngBounds(ss.map(s=>[s.p.lat,s.p.lng])),{padding:[30,30]})}
 async function route(d){
@@ -285,6 +291,23 @@ function renderDay(){
  list.querySelectorAll('.card').forEach(c=>io?io.observe(c):fillCard(c));
 }
 list.addEventListener('click',e=>{const b=e.target.closest('[data-dshow]');if(!b)return;const s=stops(st.day)[+b.dataset.dshow];window.scrollTo({top:0});map.setView([s.p.lat,s.p.lng],17,{animate:false});s.p.dm&&s.p.dm.openPopup()});
+
+function fitAll(){const pts=DAYS.flatMap((D,d)=>stops(d).map(s=>[s.p.lat,s.p.lng]));map.fitBounds(L.latLngBounds(pts),{padding:[20,20]})}
+function renderAll(){
+ P.forEach(p=>{if(map.hasLayer(p.m))p.m.remove()});
+ dayL.clearLayers();
+ DAYS.forEach((D,d)=>stops(d).forEach((s,i)=>{if(s.p.hotel)return;
+  const m=L.marker([s.p.lat,s.p.lng],{zIndexOffset:500,icon:L.divIcon({className:'',html:`<div class="num${isV(s.p)?' v':''}" style="--c:${D[2]}">${i}</div>`,iconSize:[26,26],iconAnchor:[13,13],popupAnchor:[0,-10]})});
+  m.bindPopup(()=>popHtml(s.p).replace('<b>',`<b>Ден ${d+1} · ${i}. ${esc(s.time)} · `),{autoPanPadding:[20,20],maxWidth:260});
+  m.on('popupopen',e=>{const el=e.popup.getElement();const sp=el&&el.querySelector('[data-strip]');if(sp)fillStrip(sp,s.p,()=>e.popup.update())});
+  s.p['am'+d]=m;m.addTo(dayL)}));
+ if(routeFor!=='all'){routeFor='all';routeL.clearLayers();DAYS.forEach((D,d)=>route(d).then(r=>{if(st.day!=='all')return;
+  r.segs.forEach(s=>L.polyline(s.line,{color:D[2],weight:s.walk?4:3,opacity:.8,dashArray:s.walk?(s.approx?'2 8':null):'8 8'}).addTo(routeL))}))}
+ list.innerHTML=`<div class="dh" style="--dc:#1c1412;background:#1c1412"><h2>Всички дни</h2><p>${DAYS.map((D,d)=>`<span style="color:${D[2]};filter:brightness(1.6)">●</span> Ден ${d+1}`).join(' &nbsp; ')}</p></div>`+DAYS.map((D,d)=>{const ss=stops(d);const done=ss.filter(s=>!s.p.hotel&&isV(s.p)).length,tot=ss.filter(s=>!s.p.hotel).length;
+  return `<div class="dh" style="--dc:${D[2]};background:${D[2]}"><h2>${esc(D[0])}</h2><p>${esc(D[1])} · ${done}/${tot} посетени</p></div>`+ss.map((s,i)=>s.p.hotel?`<div class="arow"><span class="at">${esc(s.time)}</span><span>🏨 Хотел</span></div>`:
+  `<div class="arow${isV(s.p)?' done':''}"><span class="at">${esc(s.time)}</span><i style="background:${D[2]}">${i}</i><button class="an" data-ashow="${d},${i}">${esc(s.p.n)}</button><label class="vis sm"><input type="checkbox" data-v="${s.p.id}" ${isV(s.p)?'checked':''}>✓</label></div>`).join('')}).join('');
+}
+list.addEventListener('click',e=>{const b=e.target.closest('[data-ashow]');if(!b)return;const [d,i]=b.dataset.ashow.split(',').map(Number);const s=stops(d)[i];window.scrollTo({top:0});map.setView([s.p.lat,s.p.lng],17,{animate:false});const m=s.p['am'+d];m&&m.openPopup()});
 function mark(id){st.sel=id;document.querySelectorAll('.card.on').forEach(c=>c.classList.remove('on'));const el=document.getElementById('p'+id);if(el)el.classList.add('on')}
 function showOnMap(id){const p=P[id];window.scrollTo({top:0});map.setView([p.lat,p.lng],16,{animate:false});p.m.openPopup()}
 
