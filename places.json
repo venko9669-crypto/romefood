@@ -1070,5 +1070,13 @@
 "lng": 12.4795,
 "wiki": "Giardino_degli_Aranci",
 "query": "Giardino degli Aranci Roma"
+},
+{
+"name": "Базилика Св. Петър",
+"kind": "sight",
+"lat": 41.90216,
+"lng": 12.45392,
+"wiki": "St._Peter's_Basilica",
+"query": "St. Peter's Basilica interior"
 }
 ]
