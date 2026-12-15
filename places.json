@@ -974,5 +974,53 @@
 "lng": 12.5008485,
 "query": "Ops vegan Roma",
 "dish": "Vegan buffet"
+},
+{
+"name": "Bar Caffetteria Ola",
+"kind": "food",
+"lat": 41.9026017,
+"lng": 12.5051777,
+"query": "Bar Caffetteria Ola Roma",
+"dish": "Cappuccino cornetto"
+},
+{
+"name": "Caffè Viktoriya",
+"kind": "food",
+"lat": 41.9021884,
+"lng": 12.5053863,
+"query": "Caffè Viktoriya Roma",
+"dish": "Cappuccino cornetto"
+},
+{
+"name": "Alei Caffetteria (Bar Nicaragua)",
+"kind": "food",
+"lat": 41.9019755,
+"lng": 12.5055897,
+"query": "Alei Caffetteria (Bar Nicaragua) Roma",
+"dish": "Cappuccino cornetto"
+},
+{
+"name": "Danesi Caffè",
+"kind": "food",
+"lat": 41.9049628,
+"lng": 12.4992453,
+"query": "Danesi Caffè Roma",
+"dish": "Cornetto pistacchio"
+},
+{
+"name": "Caffè Farini",
+"kind": "food",
+"lat": 41.8989118,
+"lng": 12.4988145,
+"query": "Caffè Farini Roma",
+"dish": "Maritozzo"
+},
+{
+"name": "Bar Cottini",
+"kind": "food",
+"lat": 41.8966668,
+"lng": 12.4991372,
+"query": "Bar Cottini Roma",
+"dish": "Espresso Italian bar"
 }
 ]
