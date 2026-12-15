@@ -1022,5 +1022,21 @@
 "lng": 12.4991372,
 "query": "Bar Cottini Roma",
 "dish": "Tiramisu"
+},
+{
+"name": "Библиотека Анджелика",
+"kind": "sight",
+"lat": 41.9011,
+"lng": 12.47445,
+"wiki": "Biblioteca_Angelica",
+"query": "Biblioteca Angelica"
+},
+{
+"name": "Библиотека Валичелиана",
+"kind": "sight",
+"lat": 41.8987,
+"lng": 12.4696,
+"wiki": "Biblioteca_Vallicelliana",
+"query": "Biblioteca Vallicelliana"
 }
 ]
