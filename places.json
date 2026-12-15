@@ -1038,5 +1038,29 @@
 "lng": 12.4696,
 "wiki": "Biblioteca_Vallicelliana",
 "query": "Biblioteca Vallicelliana"
+},
+{
+"name": "Фонтанът на книгите",
+"kind": "sight",
+"lat": 41.89846,
+"lng": 12.47452,
+"wiki": "Fontana_dei_Libri",
+"query": "Fontana dei Libri"
+},
+{
+"name": "Капуцинската крипта (костите)",
+"kind": "sight",
+"lat": 41.90436,
+"lng": 12.48862,
+"wiki": "Capuchin_Crypt",
+"query": "Capuchin Crypt"
+},
+{
+"name": "Санта Мария дел'Орационе е Морте",
+"kind": "sight",
+"lat": 41.8954,
+"lng": 12.46975,
+"wiki": "Santa_Maria_dell'Orazione_e_Morte",
+"query": "Santa Maria dell'Orazione e Morte"
 }
 ]
