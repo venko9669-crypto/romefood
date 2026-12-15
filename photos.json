@@ -1415,10 +1415,6 @@
    "d": 1
   }
  ],
- "Bar Caffetteria Ola": [],
- "Caffè Viktoriya": [],
- "Alei Caffetteria (Bar Nicaragua)": [],
- "Danesi Caffè": [],
  "Caffè Farini": [
   {
    "f": "img/323918acee-1.jpg",
@@ -1432,36 +1428,6 @@
    "a": "Gerjantd",
    "l": "CC BY-SA 4.0",
    "s": "https://commons.wikimedia.org/wiki/File:Freshly_baked_Roman_maritozzo.jpg",
-   "d": 1
-  },
-  {
-   "f": "img/323918acee-3.jpg",
-   "a": "Andy Li",
-   "l": "CC0",
-   "s": "https://commons.wikimedia.org/wiki/File:Italian_Cream_Bun_%27Maritozzo%27_-_Caff%C3%A8_Nero_2025-01-05.jpg",
-   "d": 1
-  }
- ],
- "Bar Cottini": [
-  {
-   "f": "img/7a420c0592-1.jpg",
-   "a": "Wideangle",
-   "l": "CC BY-SA 3.0",
-   "s": "https://commons.wikimedia.org/wiki/File:Segafredo_ZANETTI_Shinjuku.jpg",
-   "d": 1
-  },
-  {
-   "f": "img/7a420c0592-2.jpg",
-   "a": "Wideangle",
-   "l": "CC BY-SA 3.0",
-   "s": "https://commons.wikimedia.org/wiki/File:Segafredo_ZANETTI_Shibuya.jpg",
-   "d": 1
-  },
-  {
-   "f": "img/7a420c0592-3.jpg",
-   "a": "江戸村のとくぞう",
-   "l": "CC BY-SA 4.0",
-   "s": "https://commons.wikimedia.org/wiki/File:Segafredo-1.jpg",
    "d": 1
   }
  ]
