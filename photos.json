@@ -1517,5 +1517,45 @@
    "s": "https://commons.wikimedia.org/wiki/File:Classic_Italian_Tiramisu-3_(29989504485).jpg",
    "d": 1
   }
+ ],
+ "Библиотека Анджелика": [
+  {
+   "f": "img/2224c43f8f-1.jpg",
+   "a": "NateBergin",
+   "l": "CC BY 4.0",
+   "s": "https://commons.wikimedia.org/wiki/File:Sant%27Agostino_Nave_Vault.jpg"
+  },
+  {
+   "f": "img/2224c43f8f-2.jpg",
+   "a": "Luistxo",
+   "l": "CC BY-SA 4.0",
+   "s": "https://commons.wikimedia.org/wiki/File:Chiesa_di_Sant%27Agostino_(detail).jpg"
+  },
+  {
+   "f": "img/2224c43f8f-3.jpg",
+   "a": "Luistxo",
+   "l": "CC BY-SA 4.0",
+   "s": "https://commons.wikimedia.org/wiki/File:Chiesa_di_Sant%27Agostino_(sabaia).jpg"
+  }
+ ],
+ "Библиотека Валичелиана": [
+  {
+   "f": "img/9a2df59828-1.jpg",
+   "a": "Pere prlpz",
+   "l": "CC BY-SA 3.0",
+   "s": "https://commons.wikimedia.org/wiki/File:Via_del_Governo_vecchio_(Rome).jpg"
+  },
+  {
+   "f": "img/9a2df59828-2.jpg",
+   "a": "Spudgun67",
+   "l": "CC0",
+   "s": "https://commons.wikimedia.org/wiki/File:Vicolo_del_Governo_Vecchio_1_00186_Roma_RM_Italy.jpg"
+  },
+  {
+   "f": "img/9a2df59828-3.jpg",
+   "a": "Fritz Jörn",
+   "l": "Public domain",
+   "s": "https://commons.wikimedia.org/wiki/File:ScherenschleiferinRom.jpg"
+  }
  ]
 }
