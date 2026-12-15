@@ -1548,5 +1548,25 @@
    "s": "https://commons.wikimedia.org/wiki/File:Wiki_media_2020_001.jpg"
   }
  ],
- "Санта Мария дел'Орационе е Морте": []
+ "Санта Мария дел'Орационе е Морте": [],
+ "Градината на портокалите": [
+  {
+   "f": "img/b630c6383c-1.jpg",
+   "a": "user:Lalupa",
+   "l": "Public domain",
+   "s": "https://commons.wikimedia.org/wiki/File:Ripa_-_giardino_degli_aranci_01.JPG"
+  },
+  {
+   "f": "img/b630c6383c-2.jpg",
+   "a": "user:Lalupa",
+   "l": "Public domain",
+   "s": "https://commons.wikimedia.org/wiki/File:Ripa_-_giardino_degli_aranci_04.JPG"
+  },
+  {
+   "f": "img/b630c6383c-3.jpg",
+   "a": "Lasagnolo9",
+   "l": "CC BY-SA 4.0",
+   "s": "https://commons.wikimedia.org/wiki/File:Giardino_degli_Aranci.JPG"
+  }
+ ]
 }
