@@ -188,7 +188,7 @@ const save=()=>{try{localStorage.setItem('rome-food',JSON.stringify({mode:st.mod
 const from=()=>st.base==='me'&&st.me?st.me:HOTEL;
 const HOTEL_NAME='Хотел Palma Residences',HOTEL_ADDR='Viale Castro Pretorio 25, до гара Термини';
 const dirs=p=>`https://www.google.com/maps/dir/?api=1&destination=${p.pid?encodeURIComponent(p.n+' Roma')+'&destination_place_id='+p.pid:p.lat+','+p.lng}&travelmode=${p.min<=30?'walking':'transit'}`;
-const dist=p=>p.min<=30?`~${p.min} мин пеша`:`${p.km.toFixed(1)} км`;
+const dist=p=>{const d=p.km<1?`${Math.round(p.km*1000/10)*10} м`:`${p.km.toFixed(1)} км`;return p.min<=45?`${d} · ~${p.min} мин`:d};
 const photos=p=>p.pid?`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(p.n+' Roma')}&query_place_id=${p.pid}`:`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(p.n+' Roma')}`;
 const IMG={};
 function wimg(p){if(!p.w)return Promise.resolve(null);if(!IMG[p.w])IMG[p.w]=fetch('https://en.wikipedia.org/api/rest_v1/page/summary/'+encodeURIComponent(p.w)).then(r=>r.ok?r.json():null).then(j=>j&&j.thumbnail?{src:j.thumbnail.source,url:j.content_urls&&j.content_urls.mobile.page}:null).catch(()=>null);return IMG[p.w]}
