@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>__TITLE__</title>
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-192.png">
+<meta name="theme-color" content="#a8322a">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="__SHORT__">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@800&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#140c0b);--ink:light-dark(#1c1412,#f6eeea);--mut:light-dark(#6e625e,#b9aaa4);--red:#a8322a;--och:#e3a72f;--card:light-dark(#f7f2ef,#221614);--line:light-dark(#e6dcd7,#3a2824);--mapH:42vh}
+@supports(height:1dvh){:root{--mapH:42dvh}}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:hidden}
+button,input{font:inherit}
+header{background:var(--red);color:#fff;padding:calc(env(safe-area-inset-top) + 8px) 12px 8px;display:flex;align-items:center;gap:10px}
+header h1{font:800 21px/1.1 Archivo,sans-serif;margin:0;flex:1}
+#gps{min-height:40px;padding:0 14px;border-radius:20px;border:0;background:#fff;color:var(--red);font-weight:600;font-size:15px}
+#gps.on{background:var(--och);color:#1c1412}
+#mapwrap{position:sticky;top:0;z-index:10;height:var(--mapH);border-bottom:2px solid var(--line);background:#ddd}
+#map{position:absolute;inset:0}
+body.fs{overflow:hidden}
+body.fs #mapwrap{position:fixed;inset:0;z-index:2000;height:auto;border:0}
+.mbtn{position:absolute;right:10px;z-index:1000;width:44px;height:44px;border-radius:10px;border:0;background:#fff;color:#1c1412;font-size:20px;box-shadow:0 1px 5px #0005;display:grid;place-items:center}
+#fsb{top:calc(10px + env(safe-area-inset-top))}
+#loc{top:calc(62px + env(safe-area-inset-top))}
+#hb{top:calc(114px + env(safe-area-inset-top));font:800 16px Inter}
+.base{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:13px;color:var(--mut)}
+.base button{min-height:32px;padding:0 10px;border-radius:16px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font-weight:600;font-size:13px}
+.base button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+#loc.on{background:#1a73e8;color:#fff}
+#loc.wait{opacity:.6}
+.bar{position:sticky;top:var(--mapH);z-index:9;background:var(--bg);padding:8px 10px;border-bottom:1px solid var(--line);display:flex;flex-direction:column;gap:6px}
+.seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:1.5px solid var(--line);border-radius:10px;overflow:hidden}
+.seg button{min-height:36px;border:0;background:var(--card);color:var(--ink);font-weight:600;font-size:14px}
+.seg button+button{border-left:1.5px solid var(--line)}
+.seg button[aria-pressed=true]{background:var(--red);color:#fff}
+.chips{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;min-height:34px;padding:0 12px;border-radius:17px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font-weight:600;font-size:14px}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chip i{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--c);margin-right:6px}
+.chip i.sq{border-radius:2px;transform:rotate(45deg)}
+.row{display:flex;gap:6px}
+.row input[type=search]{flex:1;min-height:38px;font-size:16px;padding:0 10px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);color:var(--ink)}
+.tog{display:flex;align-items:center;gap:6px;padding:0 10px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);font-size:14px;white-space:nowrap}
+.tog input{width:18px;height:18px;accent-color:var(--red)}
+#list{padding:10px 10px calc(env(safe-area-inset-bottom) + 24px);display:grid;gap:10px}
+@media(min-width:900px){
+ body{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);grid-template-rows:auto auto 1fr;height:100vh;overflow:hidden}
+ header{grid-column:1/3}#mapwrap{grid-row:2/4;height:auto;position:relative}
+ .bar{position:static}#list{overflow-y:auto}
+}
+.count{color:var(--mut);font-size:13px;margin:0}
+.card{background:var(--card);border:1px solid var(--line);border-left:6px solid var(--c);border-radius:12px;padding:12px 14px;scroll-margin-top:calc(var(--mapH) + 140px)}
+.card.on{box-shadow:0 0 0 3px var(--och)}
+.card h3{font:800 17px/1.15 Archivo,sans-serif;margin:0;display:flex;justify-content:space-between;gap:8px}
+.card h3 b{font:600 13px Inter,sans-serif;color:var(--mut);white-space:nowrap}
+.tag{font-size:13px;font-weight:600;color:var(--c)}
+.card p{margin:4px 0}
+.note{font-size:14px;background:light-dark(#fff6df,#2e2414);border-radius:8px;padding:4px 8px;margin:6px 0}
+.meta{display:flex;flex-wrap:wrap;gap:2px 12px;font-size:13px;color:var(--mut)}
+.meta .pr{color:var(--ink);font-weight:600}.closed{color:var(--red);font-weight:600}
+.acts{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}
+.acts a,.acts button{display:inline-flex;align-items:center;min-height:40px;padding:0 14px;border-radius:10px;font-weight:600;text-decoration:none;font-size:14px;border:1.5px solid var(--line);background:none;color:var(--ink)}
+.acts a.go{background:var(--red);color:#fff;border-color:var(--red)}
+.pin{width:20px;height:20px;border-radius:50%;background:var(--c);border:2.5px solid #fff;box-shadow:0 1px 4px #0006}
+.pin.s{border-radius:4px;transform:rotate(45deg);width:18px;height:18px}
+.pin.v{opacity:.45;filter:grayscale(.6)}
+.pin.v::after{content:'✓';position:absolute;inset:0;display:grid;place-items:center;color:#fff;font:800 11px Inter;transform:none}
+.pin.s.v::after{transform:rotate(-45deg)}
+.pin{position:relative}
+.vis{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 12px;border-radius:10px;border:1.5px solid var(--line);font-weight:600;font-size:14px;cursor:pointer}
+.vis input{width:20px;height:20px;accent-color:#2f7d4f}
+.card.done{opacity:.7}
+.card.done h3{text-decoration:line-through;text-decoration-thickness:1.5px}
+.pp .vb{width:100%;margin-top:6px;padding:8px;border-radius:8px;border:1px solid #2f7d4f;background:#fff;color:#2f7d4f;font:600 13px Inter}
+.pp .vb.on{background:#2f7d4f;color:#fff}
+.bk{display:flex;gap:6px;flex-wrap:wrap;margin-top:4px}
+.bk button{min-height:30px;padding:0 10px;border-radius:8px;border:1px solid var(--line);background:none;color:var(--mut);font-size:12px}
+.hotel{width:24px;height:24px;border-radius:6px;background:#1c1412;color:#fff;font:800 13px/20px Inter;text-align:center;border:2px solid #fff}
+.me{width:18px;height:18px;border-radius:50%;background:#1a73e8;border:3px solid #fff;box-shadow:0 0 0 6px #1a73e855}
+.msg{font-size:13px;color:var(--red)}
+.leaflet-popup-content{margin:10px 12px;font:14px/1.4 Inter,sans-serif;min-width:180px}
+.pp b{display:block;font:800 15px/1.2 Archivo,sans-serif;color:#1c1412}
+.pp .t{font-size:12px;font-weight:600}
+.pp p{margin:4px 0;color:#333}
+.pp .m{font-size:12px;color:#6e625e}
+.pp .n{font-size:12px;background:#fff6df;border-radius:6px;padding:3px 6px;margin:4px 0;color:#3a2a00}
+.pp .a{display:flex;gap:6px;margin-top:6px}
+.ph{display:block;width:100%;height:120px;object-fit:cover;border-radius:8px;background:#eee;margin:6px 0 2px}
+.ph[hidden]{display:none}
+.cr{font-size:10px;color:#999;text-decoration:none}
+.strip{display:flex;gap:4px;overflow-x:auto;margin:6px 0 2px;scrollbar-width:none;min-height:0}
+.strip img{flex:none;height:84px;width:112px;object-fit:cover;border-radius:6px;background:#eee;cursor:zoom-in}
+.strip:empty{display:none}
+#lb{position:fixed;inset:0;z-index:5000;background:#000e;display:none;flex-direction:column;color:#fff}
+#lb.on{display:flex}
+#lb .top{display:flex;align-items:center;gap:10px;padding:calc(env(safe-area-inset-top) + 8px) 12px 8px}
+#lb .top b{flex:1;font:800 17px Archivo,sans-serif}
+#lb .top button{width:44px;height:44px;border-radius:22px;border:0;background:#fff3;color:#fff;font-size:20px}
+#lbs{flex:1;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;min-height:0}
+#lbs figure{flex:none;width:100%;margin:0;scroll-snap-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:8px}
+#lbs img{max-width:100%;max-height:calc(100% - 28px);object-fit:contain;border-radius:6px}
+#lbs figcaption{font-size:12px;opacity:.75;padding-top:6px;text-align:center}
+#lbs figcaption a{color:#fff}
+#lb .bot{padding:8px 12px calc(env(safe-area-inset-bottom) + 12px);display:flex;gap:8px;justify-content:center;align-items:center;font-size:13px}
+#lb .bot a{color:#fff;opacity:.8}
+#lbe{padding:40px 20px;text-align:center;opacity:.8}
+.cimg{float:right;width:96px;height:72px;object-fit:cover;border-radius:8px;margin:2px 0 6px 10px;background:var(--line)}
+.cimg[hidden]{display:none}
+.pp .a .ph2{background:#fff;color:#1c1412!important;border-color:#ddd}
+.pp .a a,.pp .a button{flex:1;text-align:center;padding:8px 6px;border-radius:8px;font:600 13px Inter;text-decoration:none;border:1px solid #ddd;background:#fff;color:#1c1412}
+.pp .a a{background:#a8322a;color:#fff!important;border-color:#a8322a}
+.days{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.days button{min-height:36px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font-weight:600;font-size:13px;padding:0 4px}
+.days button[aria-pressed=true]{background:var(--dc,var(--ink));border-color:var(--dc,var(--ink));color:#fff}
+.num{width:26px;height:26px;border-radius:50%;background:var(--c);color:#fff;font:800 12px/22px Inter;text-align:center;border:2px solid #fff;box-shadow:0 1px 4px #0006}
+.num.v{opacity:.45}
+.num.nx{box-shadow:0 0 0 4px #e3a72faa,0 1px 4px #0006}
+.dh{background:var(--dc);color:#fff;border-radius:12px;padding:12px 14px}
+.dh h2{font:800 19px/1.15 Archivo,sans-serif;margin:0}
+.dh p{margin:4px 0 0;font-size:14px;opacity:.92}
+.stop{display:grid;grid-template-columns:44px minmax(0,1fr);gap:10px;align-items:start}
+.stop .tm{font:800 14px Inter;color:var(--dc);text-align:center;padding-top:14px}
+.stop .tm i{display:block;margin:4px auto 0;width:24px;height:24px;border-radius:50%;background:var(--dc);color:#fff;font:800 12px/24px Inter;font-style:normal}
+.stop .card{border-left-color:var(--dc)}
+.tip{font-size:14px;font-weight:600;margin:4px 0}
+.leg{font-size:12px;color:var(--mut);margin:-4px 0 0 54px}
+.fee{display:inline-block;font:700 12px Inter,sans-serif;padding:1px 7px;border-radius:9px;margin-right:4px}
+.fee.f{background:#dff3e4;color:#1d6b38}
+.fee.p{background:#fde8d6;color:#8a3b12}
+.arow{display:grid;grid-template-columns:44px 24px minmax(0,1fr) auto;gap:8px;align-items:center;padding:4px 2px;border-bottom:1px solid var(--line)}
+.arow .at{font:700 13px Inter;color:var(--mut)}
+.arow i{width:22px;height:22px;border-radius:50%;color:#fff;font:800 11px/22px Inter;text-align:center;font-style:normal}
+.arow .an{all:unset;cursor:pointer;font-weight:600;font-size:15px;min-height:36px;display:flex;align-items:center}
+.arow.done .an{text-decoration:line-through;opacity:.6}
+.vis.sm{min-height:34px;padding:0 8px}
+.jn{width:100%;min-height:70px;font:15px/1.4 Inter,sans-serif;padding:8px 10px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);resize:vertical}
+.jrow{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px;align-items:center;padding:6px 2px;border-bottom:1px solid var(--line);cursor:pointer}
+.jrow .cimg{float:none;width:64px;height:48px;margin:0}
+.jrow b{display:block;font-size:15px}
+</style>
+</head>
+<body>
+<header><h1>__TITLE__ <small style="font:600 13px Inter;opacity:.85">· __SUBTITLE__</small></h1><button id="gps">📍 Къде съм</button></header>
+<div id="mapwrap"><div id="map"></div><button class="mbtn" id="fsb" aria-label="Цял екран">⛶</button><button class="mbtn" id="loc" aria-label="Следвай ме">◎</button><button class="mbtn" id="hb" aria-label="Към хотела">H</button></div>
+<div class="bar">
+  <div class="seg" id="seg"><button data-m="all">Всичко</button><button data-m="food">Храна</button><button data-m="sight">Забележителности</button></div>
+  <div class="days" id="days"></div>
+  <div class="chips" id="chips"></div>
+  <div class="row"><input type="search" id="q" placeholder="Търси: карбонара, фонтан, църква…" enterkeyhint="search"><label class="tog"><input type="checkbox" id="open">Отворено</label><label class="tog"><input type="checkbox" id="hidev">Скрий ✓</label></div>
+  <div class="msg" id="msg" hidden></div>
+</div>
+<div id="list"></div>
+<div id="lb" role="dialog" aria-label="Снимки"><div class="top"><b id="lbt"></b><button id="lbx" aria-label="Затвори">✕</button></div><div id="lbs"></div><div class="bot"><span id="lbn"></span><a id="lbg" target="_blank" rel="noopener">Още снимки в Google Maps</a></div></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script>
+{
+const HOTEL=__HOTEL_LL__;
+const CATS=__CATS__;
+const FOOD=__FOOD__,SIGHTS=__SIGHTS__,DAYS=__DAYS__,TRANSIT=__TRANSIT__,VBASE=__VBASE__;
+const P=[...FOOD.map(a=>({n:a[0],c:a[1],lat:a[2],lng:a[3],pid:a[4],d:a[5],pr:a[6],h:a[7],o:a[8],note:''})),
+ ...SIGHTS.map(a=>({n:a[0],c:a[1],lat:a[2],lng:a[3],pid:'',d:a[4],pr:a[5],h:'',o:null,note:a[6],w:a[7],fee:a[8]}))].map((p,i)=>Object.assign(p,{id:i,k:CATS[p.c].k}));
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const km=(a,b,c,d)=>{const r=Math.PI/180,x=(d-b)*r*Math.cos((a+c)/2*r),y=(c-a)*r;return Math.sqrt(x*x+y*y)*6371};
+const isOpen=p=>{if(!p.o)return null;const t=new Date(),day=t.getDay(),hr=t.getHours()+t.getMinutes()/60,pd=(day+6)%7;
+ if(p.o[0].includes(day)&&p.o[1].some(([f,e])=>hr>=f&&hr<Math.min(e,24)))return true;
+ return p.o[0].includes(pd)&&p.o[1].some(([f,e])=>e>24&&hr<e-24)};
+const openTxt=p=>{const o=isOpen(p);return o===null?'':o?'<span>Отворено сега</span>':'<span class="closed">Затворено сега</span>'};
+let st={mode:'all',cat:'all',q:'',open:false,sel:null,me:null,base:'me'};
+try{const b=localStorage.getItem('__KEY__-base');if(b==='hotel'||b==='me')st.base=b}catch(e){}
+try{const s=JSON.parse(localStorage.getItem('__KEY__-food')||'{}');st.mode=s.mode||'all';st.cat=s.cat&&CATS[s.cat]?s.cat:'all';st.open=!!s.open;st.hidev=!!s.hidev}catch(e){}
+let VIS={};try{VIS=JSON.parse(localStorage.getItem('__KEY__-visited')||'{}')||{}}catch(e){}
+try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
+const isV=p=>{const v=VIS[p.n];return v===false?false:v?true:(VBASE[p.n]!==undefined)};
+function setV(p,on){if(on){if((VBASE[p.n]!==undefined))delete VIS[p.n];else VIS[p.n]=new Date().toISOString().slice(0,10)}else{if((VBASE[p.n]!==undefined))VIS[p.n]=false;else delete VIS[p.n]}try{localStorage.setItem('__KEY__-visited',JSON.stringify(VIS))}catch(e){alert('Не успях да запазя. Провери дали браузърът не е в Private режим.')}
+ p.m.setIcon(icon(p));render()}
+const icon=p=>L.divIcon({className:'',html:`<div class="pin${p.k==='sight'?' s':''}${isV(p)?' v':''}" style="--c:${CATS[p.c].c}"></div>`,iconSize:[20,20],iconAnchor:[10,10],popupAnchor:[0,-8]});
+const save=()=>{try{localStorage.setItem('__KEY__-food',JSON.stringify({mode:st.mode,cat:st.cat,open:st.open,hidev:st.hidev}))}catch(e){}};
+const from=()=>st.base==='me'&&st.me?st.me:HOTEL;
+const HOTEL_NAME=__HOTEL_NAME__,HOTEL_ADDR=__HOTEL_ADDR__;
+const dirs=p=>`https://www.google.com/maps/dir/?api=1&destination=${p.pid?encodeURIComponent(p.n+' Roma')+'&destination_place_id='+p.pid:p.lat+','+p.lng}&travelmode=${p.min<=30?'walking':'transit'}`;
+const dist=p=>{const d=p.km<1?`${Math.round(p.km*1000/10)*10} м`:`${p.km.toFixed(1)} км`;return p.min<=45?`${d} · ~${p.min} мин`:d};
+const photos=p=>p.pid?`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(p.n+' Roma')}&query_place_id=${p.pid}`:`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(p.n+' Roma')}`;
+const IMG={};
+function wimg(p){if(!p.w)return Promise.resolve(null);if(!IMG[p.w])IMG[p.w]=fetch('https://en.wikipedia.org/api/rest_v1/page/summary/'+encodeURIComponent(p.w)).then(r=>r.ok?r.json():null).then(j=>j&&j.thumbnail?{src:j.thumbnail.source,url:j.content_urls&&j.content_urls.mobile.page}:null).catch(()=>null);return IMG[p.w]}
+function fillImgs(root,cb){root.querySelectorAll('img[data-w]').forEach(im=>{const p=P[+im.dataset.w];wimg(p).then(x=>{if(!x)return;im.src=x.src;im.hidden=false;const c=im.nextElementSibling;if(c&&c.classList.contains('cr')){c.href=x.url;c.hidden=false}if(cb)im.onload=cb})})}
+const PHP=fetch('photos.json',{cache:'no-cache'}).then(r=>r.ok?r.json():{}).catch(()=>({}));
+function gal(p){return PHP.then(ph=>(ph[p.n]||[]).map(x=>({src:x.f,cr:`${x.d?'Примерно ястие, не от самото място · ':''}© ${x.a} · ${x.l} · Wikimedia Commons`})))}
+function fillStrip(el,p,cb){gal(p).then(a=>{if(!a.length){el.remove();cb&&cb();return}el.innerHTML=a.slice(0,4).map((x,i)=>`<img src="${esc(x.thumb||x.src)}" data-lb="${p.id}" data-i="${i}" alt="">`).join('');let n=0;el.querySelectorAll('img').forEach(im=>im.onload=()=>{if(++n===1&&cb)cb()})})}
+const lb=document.getElementById('lb'),lbs=document.getElementById('lbs');
+function openLb(id,i){const p=P[id];document.getElementById('lbt').textContent=p.n;document.getElementById('lbg').href=photos(p);lbs.innerHTML='<div id="lbe">Зареждам…</div>';lb.classList.add('on');
+ gal(p).then(a=>{if(!a.length){lbs.innerHTML='<div id="lbe">Няма свободни снимки за това място.</div>';document.getElementById('lbn').textContent='';return}
+  lbs.innerHTML=a.map(x=>`<figure><img src="${esc(x.src)}" alt=""><figcaption>${esc(x.cr)}</figcaption></figure>`).join('');
+  document.getElementById('lbn').textContent=a.length+' снимки';requestAnimationFrame(()=>{lbs.scrollLeft=(i||0)*lbs.clientWidth})})}
+document.getElementById('lbx').addEventListener('click',()=>lb.classList.remove('on'));
+document.addEventListener('keydown',e=>{if(e.key==='Escape')lb.classList.remove('on')});
+document.addEventListener('click',e=>{const im=e.target.closest('[data-lb]');if(im){e.preventDefault();e.stopPropagation();openLb(+im.dataset.lb,+(im.dataset.i||0))}},true);
+function fillCard(c){const im=c.querySelector('img[data-g]');if(!im)return;gal(P[+im.dataset.g]).then(a=>{if(a.length){im.src=a[0].thumb||a[0].src;im.hidden=false}})}
+const feeH=p=>p.fee?`<b class="fee ${p.fee[0]?'p':'f'}">${p.fee[0]?'💶 Платено':'✓ Безплатно'}</b> ${esc(p.fee[1])}`:`<b class="fee p">💶</b> ${esc(p.pr)}`;
+const short=s=>{const i=s.indexOf('.');return i>0&&i<90?s.slice(0,i+1):s};
+function calc(){const [a,b]=from();P.forEach(p=>{p.km=km(a,b,p.lat,p.lng);p.min=Math.round(p.km*1.3/4.8*60)})}
+
+const map=L.map('map',{zoomControl:false}).setView(__CENTER__,14);
+L.control.zoom({position:'bottomright'}).addTo(map);
+L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© OpenStreetMap'}).addTo(map);
+const hotelM=L.marker(HOTEL,{zIndexOffset:900,icon:L.divIcon({className:'',html:'<div class="hotel">H</div>',iconSize:[24,24],iconAnchor:[12,12]})}).addTo(map).bindPopup(`<div class="pp"><b>${HOTEL_NAME}</b><span class="t" style="color:#a8322a">Начална точка</span><p>${HOTEL_ADDR}. Разстоянията в списъка се мерят оттук.</p><div class="a"><a href="https://www.google.com/maps/dir/?api=1&destination=${HOTEL[0]},${HOTEL[1]}&travelmode=walking" target="_blank" rel="noopener">Обратно към хотела</a></div></div>`);
+const popHtml=p=>{const k=CATS[p.c];return `<div class="pp"><b>${esc(p.n)}</b><div class="strip" data-strip="${p.id}"></div><span class="t" style="color:${k.c}">${k.n}</span> <span class="m">· ${dist(p)}</span><p>${esc(short(p.d))}</p>${p.note?`<div class="n">📝 ${esc(p.note)}</div>`:''}<div class="m">${feeH(p)}${isOpen(p)===null?'':isOpen(p)?' · отворено сега':' · затворено сега'}</div><div class="a"><a href="${dirs(p)}" target="_blank" rel="noopener">Маршрут</a><button class="ph2" data-lb="${p.id}">📷 Снимки</button></div><div class="a"><a class="ph2" href="${photos(p)}" target="_blank" rel="noopener">Google Maps</a><button data-card="${p.id}">Детайли</button></div><button class="vb${isV(p)?' on':''}" data-v="${p.id}">${isV(p)?'✓ Посетено':'Отбележи като посетено'}</button></div>`};
+P.forEach(p=>{
+ p.m=L.marker([p.lat,p.lng],{icon:icon(p)});
+ p.m.bindPopup(()=>popHtml(p),{autoPanPadding:[20,20],maxWidth:260});
+ p.m.on('popupopen',e=>{mark(p.id);const el=e.popup.getElement();const s=el&&el.querySelector('[data-strip]');if(s)fillStrip(s,p,()=>e.popup.update())});
+});
+let meM=null,meC=null,watch=null,last=null,first=true;
+const seg=document.getElementById('seg'),chips=document.getElementById('chips'),list=document.getElementById('list'),q=document.getElementById('q'),open=document.getElementById('open'),gps=document.getElementById('gps'),msg=document.getElementById('msg');
+open.checked=st.open;
+
+function vis(){const s=st.q.trim().toLowerCase();
+ return P.filter(p=>(st.mode==='all'||p.k===st.mode)&&(st.cat==='all'||p.c===st.cat)&&(!st.open||isOpen(p)!==false)&&(!st.hidev||!isV(p))&&(!s||(p.n+' '+p.d+' '+p.note+' '+CATS[p.c].n).toLowerCase().includes(s))).sort((x,y)=>x.km-y.km)}
+function drawBar(){
+ seg.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===st.mode));
+ const cs=Object.entries(CATS).filter(([,v])=>st.mode==='all'||v.k===st.mode);
+ chips.innerHTML=[['all','Всички'],...cs.map(([k,v])=>[k,v.n,v.c,v.k])].map(([k,n,c,kind])=>`<button class="chip" data-k="${k}" aria-pressed="${st.cat===k}" ${c?`style="--c:${c}"`:''}>${c?`<i${kind==='sight'?' class="sq"':''}></i>`:''}${n}</button>`).join('');
+}
+function render(){
+ calc();drawDays();if(st.day==='journal'){renderJournal();return}if(st.day==='all'){renderAll();return}if(st.day!==null){renderDay();return}dayL.clearLayers();routeL.clearLayers();routeFor=null;
+ const v=vis(),ids=new Set(v.map(p=>p.id));
+ P.forEach(p=>{const on=map.hasLayer(p.m);if(ids.has(p.id)&&!on)p.m.addTo(map);else if(!ids.has(p.id)&&on)p.m.remove()});
+ list.innerHTML=`<div class="base"><span>${v.length} места · разстояние от:</span><button data-base="hotel" aria-pressed="${st.base==='hotel'}">🏨 Хотела</button><button data-base="me" aria-pressed="${st.base==='me'}">📍 Мен</button><span>· посетени ${P.filter(isV).length}/${P.length}</span></div><div class="bk"><button data-bk="out">Копирай посетените (резервно копие)</button><button data-bk="in">Възстанови от копие</button></div>`+(v.length?v.map(p=>{const k=CATS[p.c];return `<article class="card${st.sel===p.id?' on':''}${isV(p)?' done':''}" id="p${p.id}" style="--c:${k.c}">
+<h3>${esc(p.n)}<b>${dist(p)}</b></h3><img class="cimg" data-g="${p.id}" data-lb="${p.id}" alt="" hidden><span class="tag">${k.n}</span><p>${esc(p.d)}</p>${p.note?`<div class="note">📝 ${esc(p.note)}</div>`:''}
+<div class="meta"><span class="pr">${feeH(p)}</span>${p.h?`<span>${esc(p.h)}</span>`:''}${openTxt(p)}</div>
+<div class="acts"><a class="go" href="${dirs(p)}" target="_blank" rel="noopener">Маршрут</a><button data-show="${p.id}">На картата</button><button data-lb="${p.id}">📷 Снимки</button><a href="${photos(p)}" target="_blank" rel="noopener">Google Maps</a><label class="vis"><input type="checkbox" data-v="${p.id}" ${isV(p)?'checked':''}>Посетено${isV(p)&&typeof VIS[p.n]==='string'?' '+VIS[p.n].slice(8,10)+'.'+VIS[p.n].slice(5,7):''}</label></div></article>`}).join(''):'<p class="count">Нищо не отговаря на филтрите.</p>');
+ list.querySelectorAll('.card').forEach(c=>io?io.observe(c):fillCard(c));
+}
+const io='IntersectionObserver' in window?new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){io.unobserve(e.target);fillCard(e.target)}}),{rootMargin:'200px'}):null;
+
+const BYN={};P.forEach(p=>BYN[p.n]=p);
+const HOT={n:'Хотел',lat:HOTEL[0],lng:HOTEL[1],hotel:true};
+const dayL=L.layerGroup().addTo(map),routeL=L.layerGroup().addTo(map);
+const daysEl=document.getElementById('days');
+if(st.day===undefined)st.day=null;
+try{const s=JSON.parse(localStorage.getItem('__KEY__-day')||'null');if(s==='all'||s==='journal'||(s!==null&&DAYS[s]))st.day=s}catch(e){}
+function drawDays(){daysEl.innerHTML=`<button data-d="-1" aria-pressed="${st.day===null}">Без маршрут</button>`+DAYS.map((d,i)=>`<button data-d="${i}" style="--dc:${d[2]}" aria-pressed="${st.day===i}">Ден ${i+1}</button>`).join('')+`<button data-d="all" aria-pressed="${st.day==='all'}">Всички</button>`+`<button data-d="journal" aria-pressed="${st.day==='journal'}">📔 Дневник</button>`}
+daysEl.addEventListener('click',e=>{const b=e.target.closest('[data-d]');if(!b)return;const d=(b.dataset.d==='all'||b.dataset.d==='journal')?b.dataset.d:+b.dataset.d;st.day=typeof d==='string'?d:d<0?null:d;try{localStorage.setItem('__KEY__-day',JSON.stringify(st.day))}catch(e){}map.closePopup();render();if(st.day==='all')fitAll();else if(typeof st.day==='number')fitDay()});
+const stops=d=>DAYS[d][3].map(s=>({p:s[0]==='HOTEL'?HOT:BYN[s[0]],time:s[1],tip:s[2]}));
+function fitDay(){const ss=stops(st.day);map.fitBounds(L.latLngBounds(ss.map(s=>[s.p.lat,s.p.lng])),{padding:[30,30]})}
+async function route(d){
+ const key='route-__ROUTEV__-'+d;try{const c=JSON.parse(localStorage.getItem(key)||'null');if(c)return c}catch(e){}
+ const ss=stops(d),tr=TRANSIT[d]||[],segs=[];let cur=[ss[0]];
+ for(let i=1;i<ss.length;i++){if(tr.includes(i)){segs.push({walk:true,pts:cur});segs.push({walk:false,pts:[ss[i-1],ss[i]]});cur=[ss[i]]}else cur.push(ss[i])}
+ segs.push({walk:true,pts:cur});
+ const out=[];let km=0,ok=true;
+ for(const s of segs){if(s.pts.length<2)continue;
+  const straight=s.pts.map(x=>[x.p.lat,x.p.lng]);
+  if(!s.walk){out.push({walk:false,line:straight});continue}
+  try{const u='https://routing.openstreetmap.de/routed-foot/route/v1/driving/'+s.pts.map(x=>x.p.lng+','+x.p.lat).join(';')+'?overview=full&geometries=geojson';
+   const r=await fetch(u);const j=await r.json();if(j.code!=='Ok')throw 0;
+   out.push({walk:true,line:j.routes[0].geometry.coordinates.map(c=>[c[1],c[0]])});km+=j.routes[0].distance/1000}
+  catch(e){ok=false;out.push({walk:true,line:straight,approx:true})}}
+ const res={segs:out,km};if(ok)try{localStorage.setItem(key,JSON.stringify(res))}catch(e){}
+ return res}
+let routeFor=null;
+function renderDay(){
+ const d=st.day,D=DAYS[d],col=D[2],ss=stops(d);
+ P.forEach(p=>{if(map.hasLayer(p.m))p.m.remove()});
+ dayL.clearLayers();
+ const nx=ss.findIndex((s,i)=>i>0&&!s.p.hotel&&!isV(s.p));
+ ss.forEach((s,i)=>{if(s.p.hotel)return;const m=L.marker([s.p.lat,s.p.lng],{zIndexOffset:500,icon:L.divIcon({className:'',html:`<div class="num${isV(s.p)?' v':''}${i===nx?' nx':''}" style="--c:${col}">${i}</div>`,iconSize:[26,26],iconAnchor:[13,13],popupAnchor:[0,-10]})});
+  m.bindPopup(()=>popHtml(s.p).replace('<b>',`<b>${i}. ${esc(s.time)} · `),{autoPanPadding:[20,20],maxWidth:260});
+  m.on('popupopen',e=>{const el=e.popup.getElement();const sp=el&&el.querySelector('[data-strip]');if(sp)fillStrip(sp,s.p,()=>e.popup.update())});
+  s.p.dm=m;m.addTo(dayL)});
+ if(routeFor!==d){routeFor=d;routeL.clearLayers();route(d).then(r=>{if(st.day!==d)return;routeL.clearLayers();
+  r.segs.forEach(s=>L.polyline(s.line,{color:col,weight:s.walk?5:3,opacity:.85,dashArray:s.walk?(s.approx?'2 8':null):'8 8'}).addTo(routeL));
+  const k=document.getElementById('dkm');if(k)k.textContent=r.km?`≈ ${r.km.toFixed(1)} км пеша`:''})}
+ const done=ss.filter(s=>!s.p.hotel&&isV(s.p)).length,tot=ss.filter(s=>!s.p.hotel).length;
+ list.style.setProperty('--dc',col);
+ list.innerHTML=`<div class="dh"><h2>${esc(D[0])}</h2><p>${esc(D[1])}</p><p>${done}/${tot} посетени · <span id="dkm"></span></p></div><div class="base"><span>Разстояние от:</span><button data-base="hotel" aria-pressed="${st.base==='hotel'}">🏨 Хотела</button><button data-base="me" aria-pressed="${st.base==='me'}">📍 Мен${st.base==='me'&&!st.me?' (без GPS)':''}</button></div>`+ss.map((s,i)=>{
+  const p=s.p,k=p.hotel?null:CATS[p.c];
+  if(p.hotel)return `<div class="stop"><div class="tm">${esc(s.time)}</div><div class="card"><h3>🏨 Хотел</h3>${s.tip?`<p class="tip">${esc(s.tip)}</p>`:''}</div></div>`;
+  return `<div class="stop"><div class="tm">${esc(s.time)}<i>${i}</i></div><article class="card${isV(p)?' done':''}${i===nx?' on':''}" id="p${p.id}" style="--c:${col}">
+<h3>${esc(p.n)}<b>${dist(p)}</b></h3><img class="cimg" data-g="${p.id}" data-lb="${p.id}" alt="" hidden><span class="tag" style="color:${k.c}">${k.n}</span>${s.tip?`<p class="tip">💡 ${esc(s.tip)}</p>`:''}<p>${esc(p.d)}</p>${p.note?`<div class="note">📝 ${esc(p.note)}</div>`:''}
+<div class="meta"><span class="pr">${feeH(p)}</span>${p.h?`<span>${esc(p.h)}</span>`:''}</div>
+<div class="acts"><a class="go" href="${dirs(p)}" target="_blank" rel="noopener">Маршрут</a><button data-dshow="${i}">На картата</button><button data-lb="${p.id}">📷</button><label class="vis"><input type="checkbox" data-v="${p.id}" ${isV(p)?'checked':''}>Посетено</label></div></article></div>`}).join('');
+ list.querySelectorAll('.card').forEach(c=>io?io.observe(c):fillCard(c));
+}
+list.addEventListener('click',e=>{const b=e.target.closest('[data-dshow]');if(!b)return;const s=stops(st.day)[+b.dataset.dshow];window.scrollTo({top:0});map.setView([s.p.lat,s.p.lng],17,{animate:false});s.p.dm&&s.p.dm.openPopup()});
+
+function fitAll(){const pts=DAYS.flatMap((D,d)=>stops(d).map(s=>[s.p.lat,s.p.lng]));map.fitBounds(L.latLngBounds(pts),{padding:[20,20]})}
+function renderAll(){
+ P.forEach(p=>{if(map.hasLayer(p.m))p.m.remove()});
+ dayL.clearLayers();
+ DAYS.forEach((D,d)=>stops(d).forEach((s,i)=>{if(s.p.hotel)return;
+  const m=L.marker([s.p.lat,s.p.lng],{zIndexOffset:500,icon:L.divIcon({className:'',html:`<div class="num${isV(s.p)?' v':''}" style="--c:${D[2]}">${i}</div>`,iconSize:[26,26],iconAnchor:[13,13],popupAnchor:[0,-10]})});
+  m.bindPopup(()=>popHtml(s.p).replace('<b>',`<b>Ден ${d+1} · ${i}. ${esc(s.time)} · `),{autoPanPadding:[20,20],maxWidth:260});
+  m.on('popupopen',e=>{const el=e.popup.getElement();const sp=el&&el.querySelector('[data-strip]');if(sp)fillStrip(sp,s.p,()=>e.popup.update())});
+  s.p['am'+d]=m;m.addTo(dayL)}));
+ if(routeFor!=='all'){routeFor='all';routeL.clearLayers();DAYS.forEach((D,d)=>route(d).then(r=>{if(st.day!=='all')return;
+  r.segs.forEach(s=>L.polyline(s.line,{color:D[2],weight:s.walk?4:3,opacity:.8,dashArray:s.walk?(s.approx?'2 8':null):'8 8'}).addTo(routeL))}))}
+ list.innerHTML=`<div class="dh" style="--dc:#1c1412;background:#1c1412"><h2>Всички дни</h2><p>${DAYS.map((D,d)=>`<span style="color:${D[2]};filter:brightness(1.6)">●</span> Ден ${d+1}`).join(' &nbsp; ')}</p></div>`+DAYS.map((D,d)=>{const ss=stops(d);const done=ss.filter(s=>!s.p.hotel&&isV(s.p)).length,tot=ss.filter(s=>!s.p.hotel).length;
+  return `<div class="dh" style="--dc:${D[2]};background:${D[2]}"><h2>${esc(D[0])}</h2><p>${esc(D[1])} · ${done}/${tot} посетени</p></div>`+ss.map((s,i)=>s.p.hotel?`<div class="arow"><span class="at">${esc(s.time)}</span><span>🏨 Хотел</span></div>`:
+  `<div class="arow${isV(s.p)?' done':''}"><span class="at">${esc(s.time)}</span><i style="background:${D[2]}">${i}</i><button class="an" data-ashow="${d},${i}">${esc(s.p.n)}</button><label class="vis sm"><input type="checkbox" data-v="${s.p.id}" ${isV(s.p)?'checked':''}>✓</label></div>`).join('')}).join('');
+}
+list.addEventListener('click',e=>{const b=e.target.closest('[data-ashow]');if(!b)return;const [d,i]=b.dataset.ashow.split(',').map(Number);const s=stops(d)[i];window.scrollTo({top:0});map.setView([s.p.lat,s.p.lng],17,{animate:false});const m=s.p['am'+d];m&&m.openPopup()});
+
+let NOTES={};try{NOTES=JSON.parse(localStorage.getItem('__KEY__-notes')||'{}')||{}}catch(e){}
+const vdate=p=>{const v=VIS[p.n];if(typeof v==='string')return v;if(v===false)return null;return VBASE[p.n]||null};
+const WD=['нд','пн','вт','ср','чт','пт','сб'];
+const fmtD=s=>{const [y,m,d]=s.split('-').map(Number);const dt=new Date(y,m-1,d);return `${WD[dt.getDay()]} ${String(d).padStart(2,'0')}.${String(m).padStart(2,'0')}.${y}`};
+function journalGroups(){const g={};P.forEach(p=>{if(!isV(p))return;const d=vdate(p)||'без дата';(g[d]=g[d]||[]).push(p)});return Object.keys(g).sort().map(d=>[d,g[d]])}
+function renderJournal(){
+ dayL.clearLayers();routeL.clearLayers();routeFor=null;
+ P.forEach(p=>{const on=map.hasLayer(p.m);if(isV(p)&&!on)p.m.addTo(map);else if(!isV(p)&&on)p.m.remove()});
+ const G=journalGroups(),tot=G.reduce((a,g)=>a+g[1].length,0);
+ list.style.setProperty('--dc','#1c1412');
+ list.innerHTML=`<div class="dh" style="--dc:#1c1412;background:#1c1412"><h2>📔 ${esc(document.title)} — дневник</h2><p>${tot} посетени места · ${G.length} дни</p></div>
+<div class="acts" style="margin:0"><button data-jcopy>Копирай дневника като текст</button></div>`+
+ G.map(([d,ps])=>`<div class="dh" style="--dc:#3a2824;background:#3a2824"><h2>${d==='без дата'?'Без дата':fmtD(d)}</h2><p>${ps.length} места</p></div>
+<textarea class="jn" data-note="${esc(d)}" placeholder="Бележки и спомени за деня…">${esc(NOTES[d]||'')}</textarea>`+
+ ps.map(p=>{const k=CATS[p.c];return `<div class="jrow" data-jshow="${p.id}"><img class="cimg" data-g="${p.id}" alt="" hidden><div><b>${esc(p.n)}</b><span class="tag" style="color:${k.c}">${k.n}</span></div></div>`}).join('')).join('')+
+ (tot?'':'<p class="count">Още няма отметнати места. Отбележете „Посетено“ и те ще се появят тук.</p>');
+ list.querySelectorAll('.jrow').forEach(c=>io?io.observe(c):fillCard(c));
+}
+let nt;list.addEventListener('input',e=>{const a=e.target.closest('[data-note]');if(!a)return;NOTES[a.dataset.note]=a.value;clearTimeout(nt);nt=setTimeout(()=>{try{localStorage.setItem('__KEY__-notes',JSON.stringify(NOTES))}catch(err){}},300)});
+list.addEventListener('click',e=>{const r=e.target.closest('[data-jshow]');if(r){const p=P[+r.dataset.jshow];window.scrollTo({top:0});map.setView([p.lat,p.lng],17,{animate:false});p.m.openPopup();return}
+ const c=e.target.closest('[data-jcopy]');if(!c)return;
+ const txt=`${document.title}\n`+journalGroups().map(([d,ps])=>`\n${d==='без дата'?'Без дата':fmtD(d)}\n${NOTES[d]?NOTES[d]+'\n':''}`+ps.map(p=>`• ${p.n}`).join('\n')).join('\n');
+ (navigator.clipboard?navigator.clipboard.writeText(txt):Promise.reject()).then(()=>{c.textContent='Копирано ✓'},()=>prompt('Копирай текста:',txt))});
+function mark(id){st.sel=id;document.querySelectorAll('.card.on').forEach(c=>c.classList.remove('on'));const el=document.getElementById('p'+id);if(el)el.classList.add('on')}
+function showOnMap(id){const p=P[id];window.scrollTo({top:0});map.setView([p.lat,p.lng],16,{animate:false});p.m.openPopup()}
+
+seg.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;st.mode=b.dataset.m;st.cat='all';save();drawBar();render();map.closePopup()});
+chips.addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;st.cat=b.dataset.k;save();drawBar();render();map.closePopup()});
+list.addEventListener('click',e=>{const b=e.target.closest('[data-show]');if(b)showOnMap(+b.dataset.show);const s=e.target.closest('[data-base]');if(s){st.base=s.dataset.base;try{localStorage.setItem('__KEY__-base',st.base)}catch(e){}if(st.base==='me'&&!st.me){startGps();return}render()}});
+document.getElementById('map').addEventListener('click',e=>{const b=e.target.closest('[data-card]');if(!b)return;const el=document.getElementById('p'+b.dataset.card);if(el)el.scrollIntoView({block:'start'})});
+let qt;q.addEventListener('input',()=>{clearTimeout(qt);qt=setTimeout(()=>{st.q=q.value;render()},200)});
+open.addEventListener('change',()=>{st.open=open.checked;save();render()});
+const hidev=document.getElementById('hidev');hidev.checked=st.hidev;hidev.addEventListener('change',()=>{st.hidev=hidev.checked;save();render()});
+document.addEventListener('change',e=>{const c=e.target.closest('input[data-v]');if(c)setV(P[+c.dataset.v],c.checked)});
+document.addEventListener('click',e=>{const b=e.target.closest('button[data-v]');if(b){const p=P[+b.dataset.v];setV(p,!isV(p));if(p.m.isPopupOpen()){p.m.closePopup();p.m.openPopup()}return}
+ const k=e.target.closest('[data-bk]');if(!k)return;
+ if(k.dataset.bk==='out'){const s=JSON.stringify(VIS);(navigator.clipboard?navigator.clipboard.writeText(s):Promise.reject()).then(()=>{k.textContent='Копирано ✓ Запази го в бележка'},()=>prompt('Копирай този текст:',s))}
+ else{const s=prompt('Постави копието тук:');if(!s)return;try{const o=JSON.parse(s);if(o&&typeof o==='object'){Object.assign(VIS,o);localStorage.setItem('__KEY__-visited',JSON.stringify(VIS));P.forEach(p=>p.m.setIcon(icon(p)));render()}}catch(err){alert('Невалидно копие.')}}});
+const fsb=document.getElementById('fsb'),loc=document.getElementById('loc');
+let follow=false;
+function setFollow(on){follow=on;loc.classList.toggle('on',on);if(on&&st.me)map.setView(st.me,Math.max(map.getZoom(),16))}
+map.on('dragstart',()=>{if(follow)setFollow(false)});
+function startGps(auto){
+ if(!navigator.geolocation){if(auto)return;msg.hidden=false;msg.textContent='Телефонът не поддържа местоположение.';return}
+ if(watch!==null){if(!auto)setFollow(true);return}
+ gps.textContent='📍 Търся…';loc.classList.add('wait');follow=!auto;
+ watch=navigator.geolocation.watchPosition(pos=>{
+  const ll=[pos.coords.latitude,pos.coords.longitude];st.me=ll;msg.hidden=true;gps.textContent='📍 Центрирай';gps.classList.add('on');loc.classList.remove('wait');
+  if(!meM){meM=L.marker(ll,{icon:L.divIcon({className:'',html:'<div class="me"></div>',iconSize:[18,18],iconAnchor:[9,9]}),zIndexOffset:1000,interactive:false}).addTo(map);meC=L.circle(ll,{radius:pos.coords.accuracy,color:'#1a73e8',weight:1,fillOpacity:.1,interactive:false}).addTo(map)}
+  else{meM.setLatLng(ll);meC.setLatLng(ll).setRadius(pos.coords.accuracy)}
+  if(first){first=false;if(!auto)setFollow(true)}else if(follow)map.panTo(ll,{animate:true});
+  if(first===false&&!last){last=ll;render()}else if(!last||km(last[0],last[1],ll[0],ll[1])>0.05){last=ll;if(st.base==='me')render()}
+ },err=>{if(watch!==null)navigator.geolocation.clearWatch(watch);watch=null;setFollow(false);loc.classList.remove('wait');gps.textContent='📍 Къде съм';if(auto)return;msg.hidden=false;msg.textContent=err.code===1?'Разреши достъп до местоположението в настройките на браузъра.':'Не успях да намеря местоположението.'},{enableHighAccuracy:true,maximumAge:5000,timeout:20000});
+}
+gps.addEventListener('click',()=>startGps(false));
+loc.addEventListener('click',()=>{if(watch!==null&&follow)setFollow(false);else startGps()});
+document.getElementById('hb').addEventListener('click',()=>{setFollow(false);map.setView(HOTEL,16);hotelM.openPopup()});
+fsb.addEventListener('click',()=>{const on=!document.body.classList.contains('fs');document.body.classList.toggle('fs',on);fsb.textContent=on?'✕':'⛶';fsb.setAttribute('aria-label',on?'Затвори цял екран':'Цял екран');setTimeout(()=>map.invalidateSize(),50)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&document.body.classList.contains('fs'))fsb.click()});
+document.getElementById('map').addEventListener('click',e=>{const b=e.target.closest('[data-card]');if(b&&document.body.classList.contains('fs'))fsb.click()},true);
+drawBar();render();setInterval(render,300000);
+try{navigator.permissions&&navigator.permissions.query({name:'geolocation'}).then(r=>{if(r.state==='granted')startGps(true)}).catch(()=>{})}catch(e){}
+}
+</script>
+</body>
+</html>
