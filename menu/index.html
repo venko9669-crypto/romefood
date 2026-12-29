@@ -2,7 +2,7 @@
 <html lang="bg"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Меню за двама</title>
-<meta name="claude:search" content="Интерактивен избор на храна за деня за двама души. Избираш протеин, въглехидрат и зеленчук за всяко хранене, а страницата смята грамажите за всеки и суровите количества за готвене. Жълта покривка с две нарисувани чинии. Meal planner, meal prep, macro calculator, portion mixer.">
+<meta name="claude:search" content="Интерактивен избор на храна за деня за двама души. Избираш протеин, въглехидрат и зеленчук за всяко хранене, а страницата смята грамажите за всеки и суровите количества за готвене. Има и рецепти за шотове от замразени кубчета сок. Жълта покривка с две нарисувани чинии. Meal planner, meal prep, macro calculator, portion mixer.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sofia+Sans:wght@400;600;800&display=swap">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#1d0b1a);--ink:light-dark(#2b1026,#fbeff6);--soft:light-dark(#6b5167,#c9afc3);--cloth:light-dark(#ffc933,#4a1b40);--line:light-dark(#e6dbe3,#4b2f46);--hot:light-dark(#c9211a,#ff8d7d);--onhot:light-dark(#fff,#2b1026);--card:light-dark(#fff,#2a1226)}
@@ -64,7 +64,31 @@ th{font-size:15px;color:var(--soft)}td i{display:inline-block;width:13px;height:
 <p class="soft" style="margin-top:10px;max-width:65ch">Стойностите са приблизителни, по стандартни хранителни таблици. Гледайте средното тегло за 2–3 седмици: ако той не сваля, намалете с 100–150 kcal; ако тя отслабва, добавете толкова.</p>
 </section>
 
+<style>
+#shots{background:var(--cloth)}#shots .soft{color:var(--ink)}#shots>.row{margin-top:12px}
+#tray{display:grid;grid-template-columns:repeat(auto-fill,minmax(34px,1fr));gap:6px;margin-top:16px;padding:10px;border-radius:14px;background:#fff}
+#tray b{aspect-ratio:1;border-radius:8px;box-shadow:inset 0 5px 0 #ffffff59,inset 0 -5px 0 #0000001f}
+#shots .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:22px 48px;margin-top:18px}
+#shots li{margin-bottom:7px}#shots ol{margin:8px 0 0;padding-left:22px}
+</style>
+<section id="shots" class="band"><h2>Шотове от кубчета сок</h2>
+<p class="soft">Един шот е 50 мл, тоест 2 кубчета по 25 мл</p>
+<div class="row" id="srec" role="group" aria-label="Рецепта"></div>
+<div class="row" id="sday" role="group" aria-label="За колко дни"></div>
+<div id="tray" aria-hidden="true"></div>
+<div class="two"><div><h3 id="sname"></h3><p class="soft" id="sinfo"></p><table id="sing"></table></div>
+<div><h3>Как се прави</h3><ol><li>Измий всичко добре. Обели цитрусите, джинджифила и цвеклото, махни семките на ябълките.</li><li>Пусни меките и твърдите продукти на редуване, джинджифила по средата.</li><li>Разбъркай, налей веднага във формите и замрази.</li><li>На следващия ден прехвърли кубчетата в плик с надпис и дата. Ползвай ги до 2–3 месеца.</li><li>За шот размрази 2 кубчета за една нощ в хладилника, пусни ги във вода или ги добави към скира.</li></ol>
+<p class="soft" style="margin-top:12px">Шотът е добавка към плодовете и зеленчуците, не замества порцията в чинията: в сока почти няма фибри.</p>
+<p class="soft" style="margin-top:8px" id="swarn"></p></div></div></section>
+
 <script>{
+// шотове: количества за 14 шота (700 мл)
+const Z={
+cit:['Портокал и джинджифил','#ffa62b','Витамин C',20,[['Портокали',1100],['Лимони',350],['Джинджифил',60]],'При лекарства за разреждане на кръвта питай лекар или фармацевт за редовен джинджифил. При киселини намали лимона и джинджифила.'],
+mor:['Морков и куркума','#f47b20','Бета-каротин (провитамин A) и витамин C',20,[['Моркови',900],['Портокали',500],['Пресна куркума',30]],'Пий го с храна, защото бета-каротинът се усвоява с мазнина. При лекарства за разреждане на кръвта или камъни в жлъчката питай лекар за куркумата.'],
+cve:['Цвекло и ябълка','#a3123f','Фолат и естествени нитрати',20,[['Цвекло',600],['Ябълки',500],['Лимони',200]],'Може да оцвети урината в розово, това е безобидно. При склонност към камъни в бъбреците или ниско кръвно питай лекар.'],
+zel:['Зелен','#6f9e2f','Витамин K и фолат',15,[['Ябълки',500],['Целина на стръкове',300],['Спанак',150],['Лимони',200]],'Спанакът е богат на витамин K и оксалати: при варфарин/Синтром или камъни в бъбреците питай лекар.'],
+chu:['Червена чушка','#dd2c1e','Витамин C и бета-каротин',15,[['Червени чушки',700],['Ябълки',350],['Лимони',200]],'Най-малко сладък от всички. Ако ти е остър вкусът, смени една чушка с ябълка.']};
 // ключ: [име, kcal, белтък на 100 г готово, макс. г за него, готово/сурово, цвят, мазнини]
 const F={
 pile:['Пилешко филе',165,31,300,.75,'#e8b878'],puika:['Пуешко филе',147,30,300,.75,'#dba878'],but:['Пилешки бут без кожа',179,25,260,.72,'#c98146',8],
@@ -151,6 +175,13 @@ function draw(){
   $('tot').innerHTML=tot.map((t,w)=>`<div><h3>${who[w].n} <span style="font-weight:400">(${who[w].w})</span></h3><div class="big">${Math.round(t[0]/10)*10} kcal</div><div class="bar"><b style="width:${Math.min(100,t[1]/who[w].p*100)}%"></b></div><p class="soft">Белтък ${Math.round(t[1])} от ${who[w].p} г</p><div class="row st"><span>Цел в почивен ден: <b>${S.kc[w]} kcal</b></span><span class="row"><button id="k${w}m" data-w="${w}" data-d="-50" aria-label="По-малко калории">−</button><button id="k${w}p" data-w="${w}" data-d="50" aria-label="Повече калории">+</button></span></div></div>`).join('');
   $('days').innerHTML=[1,2,3,4].map(d=>`<button id="d${d}" data-d="${d}" aria-pressed="${d===S.days}">${d} ${d===1?'ден':'дни'}</button>`).join('');
   $('shop').innerHTML=shop().map(([n,g,x])=>`<tr><td><i style="background:${F[x][5]}"></i>${n}</td><td>${g}</td></tr>`).join('');
+  const z=Z[S.shot],n=S.sd*2;
+  $('srec').innerHTML=Object.entries(Z).map(([k,v])=>`<button id="z-${k}" data-z="${k}" aria-pressed="${k===S.shot}">${v[0]}</button>`).join('');
+  $('sday').innerHTML=[7,14].map(d=>`<button id="sd${d}" data-d="${d}" aria-pressed="${d===S.sd}">${d} дни за двама</button>`).join('');
+  $('tray').innerHTML=`<b style="background:${z[1]}"></b>`.repeat(n*2);
+  $('sname').textContent=`${n} шота, ${n*2} кубчета`;$('sinfo').textContent=`${z[2]}. Около ${z[3]} kcal на шот.`;
+  $('sing').innerHTML=z[4].map(([a,g])=>`<tr><td>${a}</td><td>${g*n/14>=1000?String(+(g*n/14000).toFixed(2)).replace('.',',')+' кг':g*n/14+' г'}</td></tr>`).join('');
+  $('swarn').textContent=z[5];
   if(id&&$(id)&&document.activeElement?.id!==id)$(id).focus({preventScroll:true});
   try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}
 }
@@ -160,10 +191,11 @@ on('tot',d=>{const w=+d.w;S.kc[w]=Math.min(who[w].max,Math.max(who[w].min,S.kc[w
 on('pick',d=>{const j=+d.j,a=S.s[S.tab][j],i=a.indexOf(d.x);
   if(i>=0){if(a.length>1)a.splice(i,1);else if(j<2)msg='Трябва поне един избор. Натисни друг, за да смесиш, после махни този.'}
   else{if(j===2)a.length=0;else if(a.length>1)a.shift();a.push(d.x)}});
+on('srec',d=>S.shot=d.z);on('sday',d=>S.sd=+d.d);
 on('rand',()=>{const r=l=>l[Math.floor(Math.random()*l.length)];S.s=M.map(m=>[[r(m.P.filter(x=>x!=='km'))],[r(m.C)],m.V?[r(m.V)]:[]])});
 $('copy').addEventListener('click',async()=>{const t=`За готвене, ${S.days} ${S.days===1?'ден':'дни'}, за двама:\n`+shop().map(([n,g])=>`${n}: ${g}`).join('\n');
   try{await navigator.clipboard.writeText(t);$('said').textContent='Копирано'}catch{$('said').textContent='Копирането не е позволено тук'}});
-const start=d=>{let v=d;if(!ok(v))try{v=JSON.parse(localStorage.getItem(KEY))}catch{}S=ok(v)?v:structuredClone(def);draw()};
+const start=d=>{let v=d;if(!ok(v))try{v=JSON.parse(localStorage.getItem(KEY))}catch{}S=ok(v)?v:structuredClone(def);if(!Z[S.shot])S.shot='cit';if(S.sd!==14)S.sd=7;draw()};
 const hot=window.claude?.hot;hot?.snapshot?.(()=>S);hot?.ready?hot.ready(start):start(hot?.data);
 }</script>
 </body></html>
