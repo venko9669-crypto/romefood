@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="bg"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Меню за двама</title>
+<meta name="claude:search" content="Интерактивен избор на храна за деня за двама души. Избираш протеин, въглехидрат и зеленчук за всяко хранене, а страницата смята грамажите за всеки и суровите количества за готвене. Жълта покривка с две нарисувани чинии. Meal planner, meal prep, macro calculator, portion mixer.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sofia+Sans:wght@400;600;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1d0b1a);--ink:light-dark(#2b1026,#fbeff6);--soft:light-dark(#6b5167,#c9afc3);--cloth:light-dark(#ffc933,#4a1b40);--line:light-dark(#e6dbe3,#4b2f46);--hot:light-dark(#c9211a,#ff8d7d);--onhot:light-dark(#fff,#2b1026);--card:light-dark(#fff,#2a1226)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.45 "Sofia Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(32px,6vw,48px);line-height:1.05;font-weight:800}h2{font-size:28px;line-height:1.1;font-weight:800}h3{font-size:18px;font-weight:800}
+.band{padding:22px max(16px,calc((100vw - 1080px)/2))}
+button{font:600 16px/1.2 "Sofia Sans",system-ui,sans-serif;color:var(--ink);background:var(--card);border:1.5px solid var(--line);border-radius:10px;min-height:44px;padding:8px 13px;cursor:pointer}
+button:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+button[aria-pressed=true],button[aria-selected=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.soft{color:var(--soft);font-size:15px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+
+<style>
+#top{background:var(--cloth);padding-bottom:26px}
+#top .row{margin-top:14px}
+#tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:16px}
+#tabs button{padding:8px 0;font-size:14px}
+#plates{display:grid;grid-template-columns:1fr 1fr;gap:14px;max-width:620px;margin:18px auto 0}
+#plates div{text-align:center;font-weight:800}#plates svg{display:block;width:100%;height:auto}
+#plates span{display:block;font-weight:600;font-size:15px}
+</style>
+<header id="top" class="band">
+<h1>Какво ни се яде днес</h1>
+<div class="row"><button id="train" aria-pressed="false">Днес тренираме</button><button id="rand">Изненадай ни</button></div>
+<div id="tabs" role="tablist" aria-label="Хранене"></div>
+<div id="plates"></div>
+</header>
+
+<style>
+#main{display:grid;gap:26px}
+@media(min-width:860px){#main{grid-template-columns:5fr 6fr;gap:48px}}
+table{width:100%;border-collapse:collapse}th,td{padding:10px 0;border-bottom:1px solid var(--line);text-align:right;font-variant-numeric:tabular-nums}
+th:first-child,td:first-child{text-align:left}td{font-weight:800;font-size:19px;white-space:nowrap;padding-left:12px}td:first-child{font-weight:600;font-size:17px;white-space:normal;padding-left:0}
+th{font-size:15px;color:var(--soft)}td i{display:inline-block;width:13px;height:13px;border-radius:50%;margin-right:9px;border:1px solid #0003}
+#pick section+section{margin-top:22px}#pick .row{margin-top:10px}
+.note{margin-top:12px;color:var(--hot);font-weight:600}
+</style>
+<main id="main" class="band">
+<div><h2 id="mname"></h2><p class="soft">Готово тегло на порция</p><table id="res"></table><p id="note" class="note" role="status"></p></div>
+<div id="pick"></div>
+</main>
+
+<style>
+#day{background:var(--cloth)}#day .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px 48px;margin-top:14px}
+.big{font-size:34px;font-weight:800;line-height:1.1}.bar{height:12px;border-radius:6px;background:var(--bg);overflow:hidden;margin:8px 0 4px}.bar b{display:block;height:100%;background:var(--hot)}
+#day .soft{color:var(--ink)}.st{margin-top:10px;justify-content:space-between}.st button{width:44px;padding:0;font-size:22px}
+</style>
+<section id="day" class="band"><h2>Целият ден</h2><div class="two" id="tot"></div></section>
+
+<section id="cook" class="band"><h2>За готвене</h2>
+<p class="soft">Сурово тегло за обяд и вечеря, общо за двамата</p>
+<div class="row" id="days" style="margin:12px 0" role="group" aria-label="Брой дни"></div>
+<table id="shop"></table>
+<div class="row" style="margin-top:16px"><button id="copy">Копирай списъка</button><span id="said" class="soft" role="status"></span></div>
+<p class="soft" style="margin-top:16px;max-width:65ch">Прибирай храната в хладилника до 1–2 часа. Порциите за третия ден и нататък замрази; картофите омекват след замразяване, затова готви тях за до 3 дни. Пилето и каймата трябва да стигнат 74°C вътре.</p>
+<p class="soft" style="margin-top:10px;max-width:65ch">Стойностите са приблизителни, по стандартни хранителни таблици. Гледайте средното тегло за 2–3 седмици: ако той не сваля, намалете с 100–150 kcal; ако тя отслабва, добавете толкова.</p>
+</section>
+
+<script>{
+// ключ: [име, kcal, белтък на 100 г готово, макс. г за него, готово/сурово, цвят, мазнини]
+const F={
+pile:['Пилешко филе',165,31,300,.75,'#e8b878'],puika:['Пуешко филе',147,30,300,.75,'#dba878'],but:['Пилешки бут без кожа',179,25,260,.72,'#c98146',8],
+kaima:['Пуешка кайма',190,26,240,.75,'#a8643e',10],svin:['Свинско бон филе',143,26,300,.75,'#cf8f7a'],tel:['Постно телешко',190,29,240,.68,'#7d3f2d',8],
+riba:['Бяла риба',105,23,320,.8,'#f0e3cf'],syomga:['Сьомга',206,22,180,.8,'#f58a5e',12],ton:['Риба тон в собствен сок',116,26,240,1,'#cfa08e'],
+eggs:['Яйца',155,12.6,150,1,'#ffd34d',10],leshta:['Леща',116,9,380,2.5,'#8a5a34'],bob:['Боб',130,9,350,2.4,'#e2c9a0'],nahut:['Нахут',164,8.9,280,2.3,'#dcb060'],tofu:['Тофу',140,15,250,1,'#f3ead6',8],
+kart:['Варени картофи',87,1.9,450,1,'#f2d478'],pkart:['Печени картофи',93,2.5,420,.8,'#d99b3a'],sladki:['Сладки картофи',90,2,420,.8,'#e8742c'],
+oriz:['Бял ориз',130,2.7,350,3,'#faf6ea'],koriz:['Кафяв ориз',123,2.7,350,2.7,'#c7a071'],bulgur:['Булгур',83,3.1,420,2.8,'#c99a4e'],pasta:['Паста',158,5.8,300,2.3,'#f0cf7c'],ppasta:['Пълнозърнеста паста',149,6,300,2.3,'#b5834a'],
+kinoa:['Киноа',120,4.4,350,2.8,'#dcc391'],kuskus:['Кускус',112,3.8,350,2.5,'#eed79c'],elda:['Елда',92,3.4,400,2.8,'#94694a'],polenta:['Качамак',70,1.7,450,4.5,'#ffc62e'],carev:['Царевица',96,3.4,300,1,'#ffd21f'],hlyab:['Пълнозърнест хляб',250,10,140,1,'#a06a3c'],tort:['Тортила',300,8,130,1,'#ecd2a0'],
+dom:['Домати и краставици',17,.8,0,1,'#e23b2e'],zel:['Зелена салата',17,1.3,0,1,'#7fb83a'],brok:['Броколи',35,2.4,0,1,'#3f8a3a'],chush:['Чушки и тиквички',28,1.2,0,1,'#d8422a'],gabi:['Гъби',28,3,0,1,'#b79b84'],fas:['Зелен фасул',35,1.9,0,1,'#5a9a3c'],kzele:['Кисело зеле',19,.9,0,1,'#dfe3a8'],mork:['Моркови и зеле',32,1,0,1,'#f08a2a'],
+skir:['Скир',62,11,350,1,'#fbfbf7'],izv:['Извара',110,15,250,1,'#f4f1e4'],kot:['Котидж сирене',98,12,280,1,'#f6f3ea'],km:['Кисело мляко 2%',50,3.7,300,1,'#fdfcf5'],prot:['Протеин на прах',390,78,30,1,'#c9a98a'],
+oves:['Овесени ядки',380,13,100,1,'#d9bd8e'],myus:['Мюсли без захар',370,10,100,1,'#b98a56'],orizovki:['Оризовки',385,8,60,1,'#f1e8d2'],
+yab:['Ябълка',52,.3,250,1,'#d23b34'],ban:['Банан',89,1.1,180,1,'#ffdf4f'],gor:['Горски плодове',48,.9,250,1,'#5a3a82'],port:['Портокал',47,.9,250,1,'#ff9a2b'],yadki:['Ядки',600,20,25,1,'#9a6236'],
+olio:['Зехтин',884,0,0,1,'#c2b32c']};
+const MP='pile puika but kaima svin tel riba syomga ton eggs leshta bob nahut tofu'.split(' '),MC='kart pkart sladki oriz koriz bulgur pasta ppasta kinoa kuskus elda polenta carev hlyab tort'.split(' '),MV='dom zel brok chush gabi fas kzele mork'.split(' ');
+const M=[
+{n:'Закуска',k:.23,p:.21,P:['skir','izv','kot','km','eggs','prot'],C:['oves','myus','hlyab','orizovki'],V:['ban','yab','gor','port'],vn:'Плод',vg:[150,150]},
+{n:'Обяд',k:.35,p:.38,P:MP,C:MC,V:MV,vn:'Зеленчук',vg:[200,200],oil:1},
+{n:'Междинно',k:.12,p:.13,P:['izv','skir','kot','prot','eggs','km'],C:['yab','ban','gor','port','yadki','orizovki']},
+{n:'Вечеря',k:.30,p:.28,P:MP,C:MC,V:MV,vn:'Зеленчук',vg:[200,200],oil:1}];
+const who=[{n:'Той',w:'сваляне',p:160,min:1700,max:2600,cap:1},{n:'Тя',w:'поддържане',p:110,min:1500,max:2300,cap:.7}];
+const def={tab:1,train:false,days:3,kc:[1900,1700],s:[[['skir'],['oves'],['ban']],[['pile'],['kart'],['dom']],[['izv'],['yab'],[]],[['kaima'],['oriz'],['brok']]]};
+const $=i=>document.getElementById(i),KEY='menu-za-dvama-1';let S;
+const ok=d=>d&&d.s&&d.s.length===4&&d.kc&&d.s.every((m,i)=>m.length===3&&m[0].length&&m[1].length&&m[0].every(x=>M[i].P.includes(x))&&m[1].every(x=>M[i].C.includes(x))&&m[2].every(x=>(M[i].V||[]).includes(x)));
+const step=x=>['oves','myus','prot','yadki','orizovki'].includes(x)?5:x==='eggs'?50:10;
+const rnd=(x,g)=>Math.round(g/step(x))*step(x);
+
+function solve(mi,w){
+  const m=M[mi],[ps,cs,vs]=S.s[mi],W=who[w];
+  let K=S.kc[w]*m.k+(S.train&&m.oil?75:0),P=W.p*m.p;const out=[],add=(x,g)=>out.push({x,g});
+  const fat=ps.reduce((a,x)=>a+(F[x][6]||0),0)/ps.length,extra=[];
+  if(vs.length)extra.push({x:vs[0],g:m.vg[w]});
+  if(m.oil)extra.push({x:'olio',g:fat>=5?5:10});
+  for(const e of extra){K-=F[e.x][1]*e.g/100;P-=F[e.x][2]*e.g/100}
+  const a=cs.reduce((t,x)=>t+F[x][2]/F[x][1],0)/cs.length,ymin=K*.2;
+  let free=[...ps],Y=0;const got={};
+  while(free.length){
+    const b=free.reduce((t,x)=>t+F[x][1]/F[x][2],0)/free.length;
+    Y=(K-b*P)/(1-a*b);let X=P-a*Y;
+    if(Y<ymin||X<0){Y=ymin;X=Math.max(0,(K-Y)/b)}
+    const over=free.filter(x=>X/free.length/F[x][2]*100>F[x][3]*W.cap);
+    if(!over.length){for(const x of free)got[x]=X/free.length/F[x][2]*100;break}
+    for(const x of over){const g=F[x][3]*W.cap;got[x]=g;K-=F[x][1]*g/100;P-=F[x][2]*g/100}
+    free=free.filter(x=>!over.includes(x));Y=Math.max(K,0);
+  }
+  for(const x of ps)add(x,Math.max(step(x),rnd(x,got[x])));
+  // въглехидратът запълва остатъка след закръгляне на протеина
+  let left=S.kc[w]*m.k+(S.train&&m.oil?75:0);for(const e of[...out,...extra])left-=F[e.x][1]*e.g/100;
+  left=Math.max(left,0);
+  let c2=[...cs],cg={};
+  while(c2.length){const y=left/c2.length,ov=c2.filter(x=>y/F[x][1]*100>F[x][3]);
+    if(!ov.length){for(const x of c2)cg[x]=y/F[x][1]*100;break}
+    for(const x of ov){cg[x]=F[x][3];left-=cg[x]*F[x][1]/100}c2=c2.filter(x=>!ov.includes(x))}
+  for(const x of cs)add(x,rnd(x,cg[x]));
+  out.push(...extra);return out}
+const sum=l=>l.reduce((t,e)=>[t[0]+F[e.x][1]*e.g/100,t[1]+F[e.x][2]*e.g/100],[0,0]);
+const show=e=>e.x==='eggs'?e.g/50+' бр.':e.x==='olio'?(e.g===5?'1 ч.л.':'2 ч.л.'):e.g+' г';
+
+function plate(l,big){
+  const it=l.filter(e=>e.x!=='olio'&&e.g>0),t=it.reduce((a,e)=>a+e.g,0),R=big?74:66;let a=-Math.PI/2,s='';
+  const pt=(r,an)=>(100+r*Math.cos(an)).toFixed(1)+' '+(100+r*Math.sin(an)).toFixed(1);
+  for(const e of it){const d=e.g/t*2*Math.PI,b=a+d,f=F[e.x][5];
+    s+=it.length===1?`<circle cx="100" cy="100" r="${R}" fill="${f}"/>`:`<path d="M100 100L${pt(R,a)}A${R} ${R} 0 ${d>Math.PI?1:0} 1 ${pt(R,b)}Z" fill="${f}" stroke="#fff" stroke-width="4" stroke-linejoin="round"/>`;
+    for(let i=0;i<Math.round(d*7);i++){const an=a+d*(.12+.76*((i*.618)%1)),r=R*(.3+.6*((i*.377+.2)%1));if(d*r>14)s+=`<ellipse cx="${pt(r,an).replace(' ','" cy="')}" rx="4.5" ry="2.6" transform="rotate(${i*47%180} ${pt(r,an)})" fill="${i%2?'#0000001f':'#ffffff66'}"/>`}
+    a=b}
+  return`<svg viewBox="0 0 200 200" aria-hidden="true"><ellipse cx="103" cy="106" rx="94" ry="92" fill="#0002"/><circle cx="100" cy="100" r="94" fill="#fff"/><circle cx="100" cy="100" r="80" fill="#f1ecef"/><circle cx="100" cy="100" r="78" fill="#fbf9fa"/>${s}</svg>`}
+
+const chips=(mi,j,title,hint,list)=>`<section><h3>${title}</h3><p class="soft">${hint}</p><div class="row">${list.map(x=>`<button id="c${mi}-${j}-${x}" data-j="${j}" data-x="${x}" aria-pressed="${S.s[mi][j].includes(x)}">${F[x][0]}</button>`).join('')}</div></section>`;
+let msg='';
+function shop(){const t={};for(const mi of[1,3])for(const w of[0,1])for(const e of solve(mi,w))t[e.x]=(t[e.x]||0)+e.g/F[e.x][4]*S.days;
+  return Object.entries(t).filter(([,g])=>g>0).map(([x,g])=>[F[x][0]+(F[x][4]>=2?' (сухо)':''),x==='eggs'?Math.ceil(g/50)+' бр.':x==='olio'?Math.round(g/9)+' с.л.':g>=1000?(Math.ceil(g/50)/20).toFixed(2).replace(/0$/,'').replace('.',',')+' кг':Math.ceil(g/10)*10+' г',x])}
+
+function draw(){
+  const id=document.activeElement?.id,mi=S.tab,m=M[mi],r=[solve(mi,0),solve(mi,1)];
+  $('train').setAttribute('aria-pressed',S.train);
+  $('tabs').innerHTML=M.map((x,i)=>`<button id="t${i}" role="tab" data-i="${i}" aria-selected="${i===mi}">${x.n}</button>`).join('');
+  $('plates').innerHTML=r.map((l,w)=>`<div>${plate(l,!w)}${who[w].n}<span>${Math.round(sum(l)[0]/10)*10} kcal, ${Math.round(sum(l)[1])} г белтък</span></div>`).join('');
+  $('mname').textContent=m.n;
+  $('res').innerHTML='<tr><th>Продукт</th><th>Той</th><th>Тя</th></tr>'+r[0].map((e,i)=>`<tr><td><i style="background:${F[e.x][5]}"></i>${F[e.x][0]}</td><td>${show(e)}</td><td>${show(r[1][i])}</td></tr>`).join('');
+  $('pick').innerHTML=chips(mi,0,'Протеин','Един или два за микс',m.P)+chips(mi,1,mi===2?'Добавка':'Въглехидрат','Един или два за микс',m.C)+(m.V?chips(mi,2,m.vn,'Избери един',m.V):'');
+  const tot=[0,1].map(w=>M.map((_,i)=>sum(solve(i,w))).reduce((a,b)=>[a[0]+b[0],a[1]+b[1]],[0,0]));
+  const low=[0,1].filter(w=>sum(r[w])[1]<who[w].p*m.p*.82);
+  $('note').textContent=msg||(low.length?'Белтъкът тук е по-малко от целта'+(low.length===1?' за '+(low[0]?'нея':'него'):'')+'. Добави втори протеин, например '+(m.oil?'пилешко или риба тон.':'скир или извара.'):'');msg='';
+  $('tot').innerHTML=tot.map((t,w)=>`<div><h3>${who[w].n} <span style="font-weight:400">(${who[w].w})</span></h3><div class="big">${Math.round(t[0]/10)*10} kcal</div><div class="bar"><b style="width:${Math.min(100,t[1]/who[w].p*100)}%"></b></div><p class="soft">Белтък ${Math.round(t[1])} от ${who[w].p} г</p><div class="row st"><span>Цел в почивен ден: <b>${S.kc[w]} kcal</b></span><span class="row"><button id="k${w}m" data-w="${w}" data-d="-50" aria-label="По-малко калории">−</button><button id="k${w}p" data-w="${w}" data-d="50" aria-label="Повече калории">+</button></span></div></div>`).join('');
+  $('days').innerHTML=[1,2,3,4].map(d=>`<button id="d${d}" data-d="${d}" aria-pressed="${d===S.days}">${d} ${d===1?'ден':'дни'}</button>`).join('');
+  $('shop').innerHTML=shop().map(([n,g,x])=>`<tr><td><i style="background:${F[x][5]}"></i>${n}</td><td>${g}</td></tr>`).join('');
+  if(id&&$(id)&&document.activeElement?.id!==id)$(id).focus({preventScroll:true});
+  try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}
+}
+const on=(i,f)=>$(i).addEventListener('click',e=>{const b=e.target.closest('button');if(b){f(b.dataset,b);$('said').textContent='';draw()}});
+on('tabs',d=>S.tab=+d.i);on('train',()=>S.train=!S.train);on('days',d=>S.days=+d.d);
+on('tot',d=>{const w=+d.w;S.kc[w]=Math.min(who[w].max,Math.max(who[w].min,S.kc[w]+ +d.d))});
+on('pick',d=>{const j=+d.j,a=S.s[S.tab][j],i=a.indexOf(d.x);
+  if(i>=0){if(a.length>1)a.splice(i,1);else if(j<2)msg='Трябва поне един избор. Натисни друг, за да смесиш, после махни този.'}
+  else{if(j===2)a.length=0;else if(a.length>1)a.shift();a.push(d.x)}});
+on('rand',()=>{const r=l=>l[Math.floor(Math.random()*l.length)];S.s=M.map(m=>[[r(m.P.filter(x=>x!=='km'))],[r(m.C)],m.V?[r(m.V)]:[]])});
+$('copy').addEventListener('click',async()=>{const t=`За готвене, ${S.days} ${S.days===1?'ден':'дни'}, за двама:\n`+shop().map(([n,g])=>`${n}: ${g}`).join('\n');
+  try{await navigator.clipboard.writeText(t);$('said').textContent='Копирано'}catch{$('said').textContent='Копирането не е позволено тук'}});
+const start=d=>{let v=d;if(!ok(v))try{v=JSON.parse(localStorage.getItem(KEY))}catch{}S=ok(v)?v:structuredClone(def);draw()};
+const hot=window.claude?.hot;hot?.snapshot?.(()=>S);hot?.ready?hot.ready(start):start(hot?.data);
+}</script>
+</body></html>
