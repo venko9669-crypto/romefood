@@ -2,7 +2,7 @@
 <html lang="bg"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Меню за двама</title>
-<meta name="claude:search" content="Интерактивен избор на храна за деня за двама души. Избираш протеин, въглехидрат и зеленчук за всяко хранене, а страницата смята грамажите за всеки и суровите количества за готвене. Има и рецепти за шотове от замразени кубчета сок. Жълта покривка с две нарисувани чинии. Meal planner, meal prep, macro calculator, portion mixer.">
+<meta name="claude:search" content="Интерактивен избор на храна за деня за двама души. Избираш протеин, въглехидрат и зеленчук за всяко хранене, а страницата смята грамажите за всеки и суровите количества за готвене. Има и рецепти за шотове от замразени кубчета сок, дневни норми за витамини и кои добавки имат смисъл. Жълта покривка с две нарисувани чинии. Meal planner, meal prep, macro calculator, portion mixer.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sofia+Sans:wght@400;600;800&display=swap">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#1d0b1a);--ink:light-dark(#2b1026,#fbeff6);--soft:light-dark(#6b5167,#c9afc3);--cloth:light-dark(#ffc933,#4a1b40);--line:light-dark(#e6dbe3,#4b2f46);--hot:light-dark(#c9211a,#ff8d7d);--onhot:light-dark(#fff,#2b1026);--card:light-dark(#fff,#2a1226)}
@@ -81,7 +81,45 @@ th{font-size:15px;color:var(--soft)}td i{display:inline-block;width:13px;height:
 <p class="soft" style="margin-top:12px">Шотът е добавка към плодовете и зеленчуците, не замества порцията в чинията: в сока почти няма фибри.</p>
 <p class="soft" style="margin-top:8px" id="swarn"></p></div></div></section>
 
+<style>
+#vit ul{list-style:none;margin:16px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));column-gap:48px}
+#vit li{border-top:1px solid var(--line);padding:12px 0}#vit li div{display:flex;justify-content:space-between;gap:12px;font-weight:800;font-size:18px}#vit li div span{white-space:nowrap}
+#vit li p{margin-top:3px}#nuts{margin-top:12px}
+#sup{background:var(--ink);color:var(--bg)}#sup .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:22px 48px;margin-top:16px}#sup h3{font-size:20px}#sup p{margin-top:4px;max-width:62ch}
+#sup button{color:var(--ink)}
+</style>
+<section id="vit" class="band"><h2>Витамини и минерали за деня</h2>
+<p class="soft">Дневна норма за здрав възрастен (EFSA) и с каква храна се покрива. Не е нужно да уцелвате всичко всеки ден, гледайте средното за седмицата.</p>
+<div id="nuts"><button id="nut" aria-pressed="true">Ядки и семена, 20 г на ден</button><p class="soft" style="margin-top:8px">10 г тиквени семки и 10 г бадеми или слънчоглед, сурови и несолени. Влизат в междинното, а 120-те им калории се вадят от обяда и вечерята.</p></div>
+<ul id="vl"></ul></section>
+<section id="sup" class="band"><h2>Какво има смисъл като добавка</h2><div class="two">
+<div><h3>Витамин D: да, през зимата</h3><p>15–20 µg (600–800 IU) на ден с храна, от октомври до април. От храна трудно се стига до нормата, а зимното слънце в България не стига. Не минавай 100 µg (4000 IU) на ден общо без лекар.</p></div>
+<div><h3>Омега-3: само ако не ядете риба</h3><p>Две порции риба седмично, едната мазна, са достатъчни. Иначе капсула с поне 250 мг EPA и DHA общо на ден.</p></div>
+<div><h3>Магнезий: първо храната</h3><p>Ако менюто е бедно на семки, овес, елда и бобови, до 250 мг на ден от добавка е горната граница.</p></div>
+<div><h3>Желязо: само след изследване</h3><p>Жените в детеродна възраст имат по-висока нужда. Пускат се кръвна картина и феритин и лекарят решава. Не го пийте „за всеки случай“.</p></div>
+<div><h3>Фолиева киселина: при планирана бременност</h3><p>400 µg на ден, започва се поне месец преди това.</p></div>
+<div><h3>Без нужда</h3><p>Витамин C, B12 и мултивитамини, ако ядете разнообразно с месо, яйца и млечни. Не събирайте няколко продукта с едни и същи витамини.</p></div>
+</div><p style="margin-top:20px">При лекарства, хронично заболяване, бременност или кърмене питайте лекар или фармацевт преди добавка.</p></section>
+
 <script>{
+const VT=[
+['Витамин C','110 мг','95 мг','90 г сурова червена чушка. Шотът с портокал дава около една пета.'],
+['Витамин A','750 µg','650 µg','90 г моркови или 100 г печен сладък картоф, с малко мазнина'],
+['Витамин D','15 µg','15 µg','150 г сьомга е близо до нормата, 2 яйца са само около 2 µg. Трудно от храна.'],
+['Витамин E','13 мг','11 мг','20 г бадеми и слънчоглед дават около 6 мг, останалото идва от зехтин, риба и зеленчуци'],
+['Витамин K','70 µg','70 µg','30 г пресен спанак или 80 г броколи'],
+['Фолат (B9)','330 µg','330 µg','200 г сготвена леща, или 200 г броколи и голяма зелена салата, и 2 яйца'],
+['Витамин B12','4 µg','4 µg','120 г телешко или сьомга и 200 г скир'],
+['Витамин B6','1,7 мг','1,6 мг','150 г пилешко, 300 г картофи и банан'],
+['Калций','950 мг','950 мг','250 г скир, 200 г кисело мляко и 50 г сирене са около 800 мг, зеленчуците добавят още. До 24 г. възраст: 1000 мг.'],
+['Магнезий','350 мг','300 мг','20 г тиквени семки, 50 г овес, 150 г елда и банан'],
+['Желязо','11 мг','16 мг','200 г леща са около 6,5 мг, 120 г телешко около 3 мг. Яжте ги с чушка или лимон, кафето и чаят един час по-късно. След менопауза: 11 мг.'],
+['Цинк','9–16 мг','8–13 мг','120 г телешко е около 6–7 мг, останалото от семки, млечни и бобови. Горният край е при много пълнозърнести и бобови.'],
+['Йод','150 µg','150 µg','Йодирана сол (общо до 5 г сол на ден), риба, яйца и млечни'],
+['Селен','70 µg','70 µg','Риба, месо и яйца. Бразилски орех: 1 брой 2–3 пъти седмично, не повече от 1 на ден.'],
+['Калий','3500 мг','3500 мг','300 г картофи, банан, леща или боб и 400 г зеленчуци'],
+['Омега-3 (EPA и DHA)','250 мг','250 мг','150 г сьомга веднъж и друга риба веднъж седмично']];
+document.getElementById('vl').innerHTML=VT.map(v=>`<li><div>${v[0]}<span>${v[1]===v[2]?v[1]:`той ${v[1]}, тя ${v[2]}`}</span></div><p class="soft">${v[3]}</p></li>`).join('');
 // шотове: количества за 14 шота (700 мл)
 const Z={
 cit:['Портокал и джинджифил','#ffa62b','Витамин C',20,[['Портокали',1100],['Лимони',350],['Джинджифил',60]],'При лекарства за разреждане на кръвта питай лекар или фармацевт за редовен джинджифил. При киселини намали лимона и джинджифила.'],
@@ -102,7 +140,7 @@ dom:['Домати и краставици',17,.8,0,1,'#e23b2e'],zel:['Зеле�
 skir:['Скир',62,11,350,1,'#fbfbf7'],izv:['Извара',110,15,250,1,'#f4f1e4'],kot:['Котидж сирене',98,12,280,1,'#f6f3ea'],km:['Кисело мляко 2%',50,3.7,300,1,'#fdfcf5'],prot:['Протеин на прах',390,78,30,1,'#c9a98a'],
 oves:['Овесени ядки',380,13,100,1,'#d9bd8e'],myus:['Мюсли без захар',370,10,100,1,'#b98a56'],orizovki:['Оризовки',385,8,60,1,'#f1e8d2'],
 yab:['Ябълка',52,.3,250,1,'#d23b34'],ban:['Банан',89,1.1,180,1,'#ffdf4f'],gor:['Горски плодове',48,.9,250,1,'#5a3a82'],port:['Портокал',47,.9,250,1,'#ff9a2b'],yadki:['Ядки',600,20,25,1,'#9a6236'],
-olio:['Зехтин',884,0,0,1,'#c2b32c']};
+mix:['Ядки и семена (дневни)',600,20,0,1,'#8f6a3a'],olio:['Зехтин',884,0,0,1,'#c2b32c']};
 const MP='pile puika but kaima svin tel riba syomga ton eggs leshta bob nahut tofu'.split(' '),MC='kart pkart sladki oriz koriz bulgur pasta ppasta kinoa kuskus elda polenta carev hlyab tort'.split(' '),MV='dom zel brok chush gabi fas kzele mork'.split(' ');
 const M=[
 {n:'Закуска',k:.23,p:.21,P:['skir','izv','kot','km','eggs','prot'],C:['oves','myus','hlyab','orizovki'],V:['ban','yab','gor','port'],vn:'Плод',vg:[150,150]},
@@ -116,12 +154,14 @@ const ok=d=>d&&d.s&&d.s.length===4&&d.kc&&d.s.every((m,i)=>m.length===3&&m[0].le
 const step=x=>['oves','myus','prot','yadki','orizovki'].includes(x)?5:x==='eggs'?50:10;
 const rnd=(x,g)=>Math.round(g/step(x))*step(x);
 
+const goal=(mi,w)=>S.kc[w]*M[mi].k+(S.train&&M[mi].oil?75:0)+(S.nuts?(M[mi].oil?-60:mi===2?120:0):0);
 function solve(mi,w){
   const m=M[mi],[ps,cs,vs]=S.s[mi],W=who[w];
-  let K=S.kc[w]*m.k+(S.train&&m.oil?75:0),P=W.p*m.p;const out=[],add=(x,g)=>out.push({x,g});
+  let K=goal(mi,w),P=W.p*m.p+(S.nuts&&mi===2?4:0);const out=[],add=(x,g)=>out.push({x,g});
   const fat=ps.reduce((a,x)=>a+(F[x][6]||0),0)/ps.length,extra=[];
   if(vs.length)extra.push({x:vs[0],g:m.vg[w]});
   if(m.oil)extra.push({x:'olio',g:fat>=5?5:10});
+  if(S.nuts&&mi===2)extra.push({x:'mix',g:20});
   for(const e of extra){K-=F[e.x][1]*e.g/100;P-=F[e.x][2]*e.g/100}
   const a=cs.reduce((t,x)=>t+F[x][2]/F[x][1],0)/cs.length,ymin=K*.2;
   let free=[...ps],Y=0;const got={};
@@ -136,7 +176,7 @@ function solve(mi,w){
   }
   for(const x of ps)add(x,Math.max(step(x),rnd(x,got[x])));
   // въглехидратът запълва остатъка след закръгляне на протеина
-  let left=S.kc[w]*m.k+(S.train&&m.oil?75:0);for(const e of[...out,...extra])left-=F[e.x][1]*e.g/100;
+  let left=goal(mi,w);for(const e of[...out,...extra])left-=F[e.x][1]*e.g/100;
   left=Math.max(left,0);
   let c2=[...cs],cg={};
   while(c2.length){const y=left/c2.length,ov=c2.filter(x=>y/F[x][1]*100>F[x][3]);
@@ -175,6 +215,7 @@ function draw(){
   $('tot').innerHTML=tot.map((t,w)=>`<div><h3>${who[w].n} <span style="font-weight:400">(${who[w].w})</span></h3><div class="big">${Math.round(t[0]/10)*10} kcal</div><div class="bar"><b style="width:${Math.min(100,t[1]/who[w].p*100)}%"></b></div><p class="soft">Белтък ${Math.round(t[1])} от ${who[w].p} г</p><div class="row st"><span>Цел в почивен ден: <b>${S.kc[w]} kcal</b></span><span class="row"><button id="k${w}m" data-w="${w}" data-d="-50" aria-label="По-малко калории">−</button><button id="k${w}p" data-w="${w}" data-d="50" aria-label="Повече калории">+</button></span></div></div>`).join('');
   $('days').innerHTML=[1,2,3,4].map(d=>`<button id="d${d}" data-d="${d}" aria-pressed="${d===S.days}">${d} ${d===1?'ден':'дни'}</button>`).join('');
   $('shop').innerHTML=shop().map(([n,g,x])=>`<tr><td><i style="background:${F[x][5]}"></i>${n}</td><td>${g}</td></tr>`).join('');
+  $('nut').setAttribute('aria-pressed',S.nuts);
   const z=Z[S.shot],n=S.sd*2;
   $('srec').innerHTML=Object.entries(Z).map(([k,v])=>`<button id="z-${k}" data-z="${k}" aria-pressed="${k===S.shot}">${v[0]}</button>`).join('');
   $('sday').innerHTML=[7,14].map(d=>`<button id="sd${d}" data-d="${d}" aria-pressed="${d===S.sd}">${d} дни за двама</button>`).join('');
@@ -191,11 +232,11 @@ on('tot',d=>{const w=+d.w;S.kc[w]=Math.min(who[w].max,Math.max(who[w].min,S.kc[w
 on('pick',d=>{const j=+d.j,a=S.s[S.tab][j],i=a.indexOf(d.x);
   if(i>=0){if(a.length>1)a.splice(i,1);else if(j<2)msg='Трябва поне един избор. Натисни друг, за да смесиш, после махни този.'}
   else{if(j===2)a.length=0;else if(a.length>1)a.shift();a.push(d.x)}});
-on('srec',d=>S.shot=d.z);on('sday',d=>S.sd=+d.d);
+on('nut',()=>S.nuts=!S.nuts);on('srec',d=>S.shot=d.z);on('sday',d=>S.sd=+d.d);
 on('rand',()=>{const r=l=>l[Math.floor(Math.random()*l.length)];S.s=M.map(m=>[[r(m.P.filter(x=>x!=='km'))],[r(m.C)],m.V?[r(m.V)]:[]])});
 $('copy').addEventListener('click',async()=>{const t=`За готвене, ${S.days} ${S.days===1?'ден':'дни'}, за двама:\n`+shop().map(([n,g])=>`${n}: ${g}`).join('\n');
   try{await navigator.clipboard.writeText(t);$('said').textContent='Копирано'}catch{$('said').textContent='Копирането не е позволено тук'}});
-const start=d=>{let v=d;if(!ok(v))try{v=JSON.parse(localStorage.getItem(KEY))}catch{}S=ok(v)?v:structuredClone(def);if(!Z[S.shot])S.shot='cit';if(S.sd!==14)S.sd=7;draw()};
+const start=d=>{let v=d;if(!ok(v))try{v=JSON.parse(localStorage.getItem(KEY))}catch{}S=ok(v)?v:structuredClone(def);if(!Z[S.shot])S.shot='cit';if(S.sd!==14)S.sd=7;S.nuts=S.nuts!==false;draw()};
 const hot=window.claude?.hot;hot?.snapshot?.(()=>S);hot?.ready?hot.ready(start):start(hot?.data);
 }</script>
 </body></html>
