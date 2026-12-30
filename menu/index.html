@@ -2,106 +2,165 @@
 <html lang="bg"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Меню за двама</title>
-<meta name="claude:search" content="Интерактивен избор на храна за деня за двама души. Избираш протеин, въглехидрат и зеленчук за всяко хранене, а страницата смята грамажите за всеки и суровите количества за готвене. Има и рецепти за шотове от замразени кубчета сок, дневни норми за витамини и кои добавки имат смисъл. Жълта покривка с две нарисувани чинии. Meal planner, meal prep, macro calculator, portion mixer.">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sofia+Sans:wght@400;600;800&display=swap">
+<meta name="claude:search" content="Приложение за меню на двама души с отделен профил за него и за нея. Избираш рисувани храни за всяко хранене и виждаш грамажите в чинията, списък за готвене, шотове от кубчета сок, дневни витамини и настройки, от които махаш продукти. Жълто и корал, рисувана храна отгоре. Meal planner, meal prep, portion calculator.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sofia+Sans:wght@400;600;800;900&display=swap">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fff,#1d0b1a);--ink:light-dark(#2b1026,#fbeff6);--soft:light-dark(#6b5167,#c9afc3);--cloth:light-dark(#ffc933,#4a1b40);--line:light-dark(#e6dbe3,#4b2f46);--hot:light-dark(#c9211a,#ff8d7d);--onhot:light-dark(#fff,#2b1026);--card:light-dark(#fff,#2a1226)}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1c0d19);--ink:light-dark(#2b1026,#fceff6);--soft:light-dark(#6d5468,#cdb3c6);--tile:light-dark(#f7f1f4,#301a2b);--line:light-dark(#ebe1e8,#46293f);--him:light-dark(#ffc933,#6a4310);--her:light-dark(#ff8f78,#7c2f35);--both:light-dark(#ffd9c7,#4a2440);--hot:light-dark(#b8201a,#ff9a8a);--p:var(--him)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.45 "Sofia Sans",system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3,p{margin:0}h1{font-size:clamp(32px,6vw,48px);line-height:1.05;font-weight:800}h2{font-size:28px;line-height:1.1;font-weight:800}h3{font-size:18px;font-weight:800}
-.band{padding:22px max(16px,calc((100vw - 1080px)/2))}
-button{font:600 16px/1.2 "Sofia Sans",system-ui,sans-serif;color:var(--ink);background:var(--card);border:1.5px solid var(--line);border-radius:10px;min-height:44px;padding:8px 13px;cursor:pointer}
-button:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
-button[aria-pressed=true],button[aria-selected=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.soft{color:var(--soft);font-size:15px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.42 "Sofia Sans",system-ui,sans-serif;overflow-x:clip;padding-bottom:104px;-webkit-tap-highlight-color:transparent}
+body.her{--p:var(--her)}body.both{--p:var(--both)}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(34px,8vw,50px);line-height:1;font-weight:900}h2{font-size:25px;line-height:1.1;font-weight:900}h3{font-size:18px;line-height:1.2;font-weight:800}
+.soft{color:var(--soft);font-size:15px}.art{display:block;width:100%;height:auto}
+.w{padding-inline:max(16px,calc((100vw - 1040px)/2))}
+button{font:700 16px/1.2 "Sofia Sans",system-ui,sans-serif;color:inherit;background:var(--tile);border:0;border-radius:14px;min-height:44px;padding:10px 15px;cursor:pointer}
+button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+button:focus-visible,input:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.sec{padding-top:28px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style></head><body>
-
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><radialGradient id="lit" cx=".32" cy=".25" r=".85"><stop offset="0" stop-color="#fff" stop-opacity=".42"/><stop offset=".45" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#3a1020" stop-opacity=".34"/></radialGradient></defs></svg>
 <style>
-#top{background:var(--cloth);padding-bottom:26px}
-#top .row{margin-top:14px}
-#tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:16px}
-#tabs button{padding:8px 0;font-size:14px}
-#plates{display:grid;grid-template-columns:1fr 1fr;gap:14px;max-width:620px;margin:18px auto 0}
-#plates div{text-align:center;font-weight:800}#plates svg{display:block;width:100%;height:auto}
-#plates span{display:block;font-weight:600;font-size:15px}
+.hero{background:var(--p);padding-top:14px;padding-bottom:44px;transition:background .25s}
+.who{display:grid;grid-template-columns:1fr 1fr;flex:0 1 300px;background:#2b10261f;border-radius:18px;padding:4px}
+.who button{background:none;border-radius:14px;font-size:18px}.who button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.top{display:flex;gap:10px;justify-content:space-between;align-items:center}
+.top>button{flex:none;background:#2b10261f}
+.day{display:grid;gap:6px 40px;align-items:center;margin-top:18px}
+.plate{width:min(84%,340px);margin:2px auto 0;display:block}
+.num{display:flex;gap:20px}.ttl{display:flex;justify-content:space-between;align-items:end;gap:14px}@media(min-width:760px){.ttl{display:block}.ttl .num{margin-top:16px}}.num b{display:block;font-size:32px;line-height:1;font-weight:900}.num span{font-size:15px;font-weight:600}
+.meals{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:14px}
+.meals button{padding:6px 2px 9px;border-radius:18px;font-size:14px}.meals button:not([aria-pressed=true]){background:#ffffff59}.meals svg{width:min(78%,120px);margin:0 auto 3px;display:block}
+:root[data-theme=dark] .meals button:not([aria-pressed=true]){background:#ffffff1f}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .meals button:not([aria-pressed=true]){background:#ffffff1f}}
+.sheet{background:var(--bg);border-radius:28px 28px 0 0;margin-top:-26px;padding-top:26px;padding-bottom:20px}
+@media(min-width:760px){.day{grid-template-columns:1fr 1fr}.day .plate{grid-column:2;grid-row:1/4;width:min(100%,420px)}}
+.food{list-style:none;margin:10px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));column-gap:40px}
+.food li{display:grid;grid-template-columns:54px 1fr auto;gap:13px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line);font-weight:600}
+.food b{font-size:23px;font-weight:900;white-space:nowrap;font-variant-numeric:tabular-nums}
+.note{color:var(--hot);font-weight:700;margin-top:12px}
+.hd{display:flex;justify-content:space-between;align-items:end;gap:12px}
+.pick{display:flex;gap:9px;overflow-x:auto;padding:12px 16px 6px;margin-inline:-16px;scrollbar-width:none}
+.pick::-webkit-scrollbar{display:none}
+.t{flex:none;width:106px;padding:8px 6px 10px;border-radius:20px;font-size:14px;line-height:1.12;display:flex;flex-direction:column;align-items:center;gap:5px;position:relative;scroll-margin:16px}
+.t svg{width:78px}.t span{display:grid;place-items:center;flex:1;overflow-wrap:break-word;max-width:100%}
+.t i{position:absolute;top:5px;right:5px;width:26px;height:26px;border-radius:50%;background:var(--hot);color:var(--bg);font:900 17px/26px system-ui;text-align:center}
+.t[aria-pressed=true] i.ok{background:var(--p);color:var(--ink)}
+@media(min-width:760px){.pick{flex-wrap:wrap;overflow:visible;margin-inline:0;padding-inline:0}}
+.cols{width:100%;border-collapse:collapse;margin-top:12px;font-variant-numeric:tabular-nums}.cols th{font-size:14px;color:var(--soft);text-align:right;padding:4px 0}.cols th:first-child{text-align:left}
+.cols td{border-top:1px solid var(--line);padding:7px 0 7px 8px;text-align:right;white-space:nowrap;font-size:15px}.cols td:first-child{padding-left:0;text-align:left;white-space:normal;font-weight:700}.cols td:last-child{font-weight:900;font-size:18px}
+.cols label{display:flex;align-items:center;gap:9px;cursor:pointer;min-height:44px}.cols svg{width:40px;flex:none}.cols input{width:22px;height:22px;flex:none;accent-color:var(--hot);margin:0}.cols tr.done td{opacity:.45}.cols tr.done td:first-child{text-decoration:line-through}
+.strip{display:flex;margin-top:12px;max-width:560px}.strip svg{flex:1;margin-right:-3%}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(285px,1fr));gap:24px 48px}
+.sup{background:var(--ink);color:var(--bg);margin-top:30px;padding-block:28px}.sup h3{font-size:20px;margin-bottom:4px}.sup .two{margin-top:18px}
+ol{padding-left:22px;margin:10px 0 0}ol li{margin-bottom:8px}
+.shot{width:132px}.shot svg{width:108px}
+.set{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:13px 0;border-bottom:1px solid var(--line)}
+.sw{flex:none;width:58px;min-height:44px;padding:0;background:none!important;position:relative}.sw::before{content:"";position:absolute;inset:6px 0;border-radius:16px;background:var(--soft)}.sw::after{content:"";position:absolute;top:9px;left:3px;width:26px;height:26px;border-radius:50%;background:var(--bg);transition:left .15s}.sw[aria-pressed=true]::before{background:var(--ink)}.sw[aria-pressed=true]::after{left:29px}
+.step{flex:none;display:flex;align-items:center;gap:8px;white-space:nowrap}.step button{flex:none;width:44px;padding:0;font-size:22px}
+#q{width:100%;font:16px "Sofia Sans",system-ui,sans-serif;min-height:48px;border:0;border-radius:14px;background:var(--tile);color:var(--ink);padding:0 16px;margin-top:12px}
+.all{display:grid;grid-template-columns:repeat(auto-fill,minmax(98px,1fr));gap:9px;margin-top:12px}.all .t{width:auto}.all .t.off svg{filter:grayscale(1);opacity:.35}.all .t.off{color:var(--soft)}
+nav{position:fixed;z-index:5;left:50%;bottom:max(12px,env(safe-area-inset-bottom,0px));transform:translateX(-50%);width:min(calc(100% - 20px),520px);display:flex;background:var(--ink);border-radius:24px;padding:6px;box-shadow:0 8px 24px #2b102640}
+nav a{flex:1;color:var(--bg);text-decoration:none;text-align:center;font-size:13px;font-weight:700;padding:7px 0 6px;border-radius:18px;min-height:50px}nav a svg{display:block;width:24px;height:24px;margin:0 auto 2px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+nav a[aria-current]{background:var(--p);color:var(--ink)}nav a:focus-visible{outline:3px solid var(--hot)}
+#toast{position:fixed;z-index:6;left:50%;bottom:98px;transform:translateX(-50%);width:min(calc(100% - 32px),440px);background:var(--ink);color:var(--bg);border-radius:16px;padding:8px 8px 8px 16px;display:flex;justify-content:space-between;align-items:center;gap:12px;font-weight:600}#toast[hidden]{display:none}#toast button{background:var(--p);color:var(--ink)}
 </style>
-<header id="top" class="band">
-<h1>Какво ни се яде днес</h1>
-<div class="row"><button id="train" aria-pressed="false">Днес тренираме</button><button id="rand">Изненадай ни</button></div>
-<div id="tabs" role="tablist" aria-label="Хранене"></div>
-<div id="plates"></div>
-</header>
+<main id="app"></main>
+<div id="toast" role="status" hidden></div>
+<nav id="nav" aria-label="Страници"></nav>
+<script>
+{
+// Рисунки на храните: изглед отгоре, светлина от горе вляво. Всяка е в кутия 100×100.
+const tone=(c,k)=>'#'+[1,3,5].map(i=>{const v=parseInt(c.slice(i,i+2),16);return Math.round(k>0?v+(255-v)*k:v*(1+k)).toString(16).padStart(2,'0')}).join('');
+const rng=s=>()=>(s=(s*16807)%2147483647)/2147483647;
+const obj=(d,c,t='')=>`<g ${t&&`transform="${t}"`}><path d="${d}" transform="translate(2 4)" fill="#3a10203a"/><path d="${d}" fill="${c}"/><path d="${d}" fill="url(#lit)"/></g>`;
+const ell=(x,y,a,b,c,r=0)=>`<g transform="rotate(${r} ${x} ${y})"><ellipse cx="${x+1}" cy="${y+3}" rx="${a}" ry="${b}" fill="#3a102033"/><ellipse cx="${x}" cy="${y}" rx="${a}" ry="${b}" fill="${c}"/><ellipse cx="${x}" cy="${y}" rx="${a}" ry="${b}" fill="url(#lit)"/></g>`;
+const flat=(x,y,a,b,c,r=0)=>`<ellipse cx="${x}" cy="${y}" rx="${a}" ry="${b}" fill="${c}" transform="rotate(${r} ${x} ${y})"/>`;
+const line=(d,c,w,o=1)=>`<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" opacity="${o}"/>`;
+const herb=(x,y,r=0,k=1)=>`<g transform="translate(${x} ${y}) rotate(${r}) scale(${k})">${line('M0 9L0 -3','#3f7a2e',1.4)}<path d="M0-9C4-7 4-3 0-1C-4-3-4-7 0-9ZM1 0C5-4 9-2 9 1C6 4 3 3 1 0ZM-1 0C-5-4-9-2-9 1C-6 4-3 3-1 0Z" fill="#5b9c3b"/><path d="M0-8L0-2M2 0L7 0M-2 0L-7 0" stroke="#3f7a2e" stroke-width=".7"/></g>`;
+const bowl=(c='#fff')=>`<circle cx="52" cy="55" r="45" fill="#3a10202e"/><circle cx="50" cy="50" r="45" fill="${c}"/><circle cx="50" cy="50" r="45" fill="url(#lit)"/><circle cx="50" cy="50" r="39" fill="${tone(c,-.14)}"/>`;
+// купчинка зърна: редят се отвън навътре, за да се застъпват
+function heap(c,g,n,seed,R=36){const q=rng(seed);let s=`<path d="M14 54C12 34 28 17 49 16C71 15 88 31 87 51C86 72 71 86 50 86C29 86 16 73 14 54Z" transform="translate(2 3)" fill="#3a10202e"/><path d="M14 54C12 34 28 17 49 16C71 15 88 31 87 51C86 72 71 86 50 86C29 86 16 73 14 54Z" fill="${tone(c,-.2)}"/>`;
+  for(let i=n;i>0;i--){const r=R*Math.sqrt(i/n),a=i*2.39996,x=50+r*Math.cos(a)+q()*3-1.5,y=51+r*.96*Math.sin(a)+q()*3-1.5,l=(50-x+51-y)/180+(1-i/n)*.16;s+=g(+x.toFixed(1),+y.toFixed(1),Math.round(q()*180),tone(c,Math.max(-.22,Math.min(.5,l+q()*.16-.1))),q)}
+  return s+'<circle cx="50" cy="51" r="37" fill="url(#lit)" opacity=".55"/>'}
+const grain=(a,b,edge='#3a102026')=>(x,y,r,c)=>`<ellipse cx="${x}" cy="${y}" rx="${a}" ry="${b}" fill="${c}" stroke="${edge}" stroke-width=".7" transform="rotate(${r} ${x} ${y})"/>`;
+const flake=(x,y,r,c)=>`<g transform="translate(${x} ${y}) rotate(${r})"><path d="M-6 0C-5-5 4-5 6-1C6 4-4 5-6 0Z" fill="${c}" stroke="#5a2f0a40" stroke-width=".7"/><path d="M-3 0L4-.4" stroke="#5a2f0a40" stroke-width=".8"/></g>`;
+const leaf=(x,y,r,k,c)=>`<g transform="translate(${x} ${y}) rotate(${r}) scale(${k})">${obj('M0 24C-10 20-19 10-16 0C-19-6-13-12-13-17C-8-19-5-26 0-26C6-26 8-19 13-17C13-11 19-6 16 1C19 10 10 20 0 24Z',c)}${line('M0 24L0-18M0 10L-9 2M0 10L9 2M0-2L-7-9M0-2L7-9',tone(c,.5),1.5,.8)}</g>`;
+const slice=(x,y,r,rim,inn,det)=>`<circle cx="${x+1}" cy="${y+3}" r="${r}" fill="#3a102033"/><circle cx="${x}" cy="${y}" r="${r}" fill="${rim}"/><circle cx="${x}" cy="${y}" r="${r*.86}" fill="${inn}"/>${det(x,y,r)}<circle cx="${x}" cy="${y}" r="${r}" fill="url(#lit)" opacity=".6"/>`;
+const tomato=(x,y,r)=>slice(x,y,r,'#d32a1f','#f0523f',(x,y,r)=>[0,1,2,3,4].map(i=>{const a=i*72;return`<g transform="rotate(${a} ${x} ${y})"><path d="M${x} ${y-r*.2}C${x+r*.42} ${y-r*.4} ${x+r*.32} ${y-r*.76} ${x} ${y-r*.76}C${x-r*.32} ${y-r*.76} ${x-r*.42} ${y-r*.4} ${x} ${y-r*.2}Z" fill="#c9261c"/>${flat(x-r*.1,y-r*.55,r*.055,r*.09,'#ffe08a')}${flat(x+r*.12,y-r*.46,r*.055,r*.09,'#ffe08a')}</g>`}).join(''));
+const cuke=(x,y,r,c='#4d8f35')=>slice(x,y,r,c,'#d9edae',(x,y,r)=>`<circle cx="${x}" cy="${y}" r="${r*.52}" fill="#c4e08f"/>`+[0,1,2,3,4,5].map(i=>`<g transform="rotate(${i*60} ${x} ${y})">${flat(x,y-r*.36,r*.07,r*.15,'#f6fbe2')}</g>`).join(''));
+const citrus=(x,y,r,c)=>slice(x,y,r,c,tone(c,.78),(x,y,r)=>[0,1,2,3,4,5,6,7].map(i=>`<path transform="rotate(${i*45} ${x} ${y})" d="M${x} ${y-r*.08}L${x+r*.27} ${y-r*.66}Q${x} ${y-r*.88} ${x-r*.27} ${y-r*.66}Z" fill="${tone(c,.18)}"/>`).join(''));
+const cubeP=(x,y,k,c)=>`<g transform="translate(${x} ${y}) scale(${k})"><ellipse cx="3" cy="21" rx="25" ry="9" fill="#3a10202e"/><path d="M0-22L20-12Q22-11 22-8L22 8Q22 11 20 12L2 21Q0 22-2 21L-20 12Q-22 11-22 8L-22-8Q-22-11-20-12Z" fill="${c}"/><path d="M0-22L21-11.500L0-1L-21-11.500Z" fill="${tone(c,.42)}"/><path d="M0-1L22-11L22 8Q22 11 20 12L0 22Z" fill="${tone(c,-.2)}"/><path d="M-3-17L-13-12M-17-4L-17 5" stroke="#fff" stroke-width="2.6" stroke-linecap="round" opacity=".75"/><path d="M5 5L14 0M7 12L11 10" stroke="#fff" stroke-width="1.5" stroke-linecap="round" opacity=".3"/></g>`;
+const glass=(x,y,k,c)=>`<g transform="translate(${x} ${y}) scale(${k})"><ellipse cx="4" cy="34" rx="20" ry="6" fill="#3a10202e"/><path d="M-20-32L-14 32Q0 38 14 32L20-32Z" fill="#ffffff" opacity=".55"/><path d="M-17-16L-12.5 26Q0 31 12.5 26L17-16Z" fill="${c}"/><path d="M4-16L4 28.500Q9 28 12.5 26L17-16Z" fill="${tone(c,-.16)}"/><ellipse cx="0" cy="-16" rx="17" ry="4.5" fill="${tone(c,.35)}"/><ellipse cx="0" cy="-32" rx="20" ry="5.5" fill="none" stroke="#fff" stroke-width="2"/><path d="M-14-20L-10 20" stroke="#fff" stroke-width="2.5" stroke-linecap="round" opacity=".7"/></g>`;
+const swirl=(c,top='')=>`<circle cx="50" cy="50" r="38" fill="${c}"/><circle cx="50" cy="50" r="38" fill="url(#lit)" opacity=".5"/>${line('M24 54C26 34 48 25 63 35C77 45 70 66 53 66C40 66 36 53 45 47C53 43 60 50 55 55',tone(c,-.13),4.5)}${line('M24 51C26 31 48 22 63 32C77 42 70 63 53 63C40 63 36 50 45 44C53 40 60 47 55 52','#ffffff',3)}${top}`;
+const almond=(x,y,r,k=1)=>`<g transform="translate(${x} ${y}) rotate(${r}) scale(${k})">${obj('M0-15C8-9 10 4 0 13C-10 4-8-9 0-15Z','#b8743a')}${line('M-3-6C-4 0-3 5-1 8M3-6C4 0 3 5 2 7M0-10L0 9','#7d4517',.9,.7)}</g>`;
+const pseed=(x,y,r,k=1)=>`<g transform="translate(${x} ${y}) rotate(${r}) scale(${k})">${obj('M0-10C6-6 7 4 0 8C-7 4-6-6 0-10Z','#7f9a4a')}${line('M0-6C3-3 3 2 0 5','#c9d99a',1,.8)}</g>`;
+const berry=(x,y,r,c)=>ell(x,y,r,r,c)+`<path d="M${x-r*.35} ${y-r*.2}l${r*.35}-${r*.25}l${r*.35} ${r*.25}l-${r*.12} ${r*.4}l-${r*.46} 0Z" fill="${tone(c,-.4)}"/>`;
+const rasp=(x,y,k)=>`<g transform="translate(${x} ${y}) scale(${k})">${[[0,9],[-6,4],[6,4],[-8,-3],[0,-1],[8,-3],[-4,-8],[4,-8]].map(p=>ell(p[0],p[1],5,5,'#d8264a')).join('')}</g>`;
+const steakMed=(x,y,r,o,i)=>ell(x,y,r,r*.92,o)+flat(x,y,r*.8,r*.72,i)+line(`M${x-r*.5} ${y-r*.2}Q${x} ${y-r*.5} ${x+r*.5} ${y-r*.1}M${x-r*.45} ${y+r*.25}Q${x} ${y} ${x+r*.45} ${y+r*.3}`,tone(i,-.12),1.4,.8);
 
-<style>
-#main{display:grid;gap:26px}
-@media(min-width:860px){#main{grid-template-columns:5fr 6fr;gap:48px}}
-table{width:100%;border-collapse:collapse}th,td{padding:10px 0;border-bottom:1px solid var(--line);text-align:right;font-variant-numeric:tabular-nums}
-th:first-child,td:first-child{text-align:left}td{font-weight:800;font-size:19px;white-space:nowrap;padding-left:12px}td:first-child{font-weight:600;font-size:17px;white-space:normal;padding-left:0}
-th{font-size:15px;color:var(--soft)}td i{display:inline-block;width:13px;height:13px;border-radius:50%;margin-right:9px;border:1px solid #0003}
-#pick section+section{margin-top:22px}#pick .row{margin-top:10px}
-.note{margin-top:12px;color:var(--hot);font-weight:600}
-</style>
-<main id="main" class="band">
-<div><h2 id="mname"></h2><p class="soft">Готово тегло на порция</p><table id="res"></table><p id="note" class="note" role="status"></p></div>
-<div id="pick"></div>
-</main>
-
-<style>
-#day{background:var(--cloth)}#day .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px 48px;margin-top:14px}
-.big{font-size:34px;font-weight:800;line-height:1.1}.bar{height:12px;border-radius:6px;background:var(--bg);overflow:hidden;margin:8px 0 4px}.bar b{display:block;height:100%;background:var(--hot)}
-#day .soft{color:var(--ink)}.st{margin-top:10px;justify-content:space-between}.st button{width:44px;padding:0;font-size:22px}
-</style>
-<section id="day" class="band"><h2>Целият ден</h2><div class="two" id="tot"></div></section>
-
-<section id="cook" class="band"><h2>За готвене</h2>
-<p class="soft">Сурово тегло за обяд и вечеря, общо за двамата</p>
-<div class="row" id="days" style="margin:12px 0" role="group" aria-label="Брой дни"></div>
-<table id="shop"></table>
-<div class="row" style="margin-top:16px"><button id="copy">Копирай списъка</button><span id="said" class="soft" role="status"></span></div>
-<p class="soft" style="margin-top:16px;max-width:65ch">Прибирай храната в хладилника до 1–2 часа. Порциите за третия ден и нататък замрази; картофите омекват след замразяване, затова готви тях за до 3 дни. Пилето и каймата трябва да стигнат 74°C вътре.</p>
-<p class="soft" style="margin-top:10px;max-width:65ch">Стойностите са приблизителни, по стандартни хранителни таблици. Гледайте средното тегло за 2–3 седмици: ако той не сваля, намалете с 100–150 kcal; ако тя отслабва, добавете толкова.</p>
-</section>
-
-<style>
-#shots{background:var(--cloth)}#shots .soft{color:var(--ink)}#shots>.row{margin-top:12px}
-#tray{display:grid;grid-template-columns:repeat(auto-fill,minmax(34px,1fr));gap:6px;margin-top:16px;padding:10px;border-radius:14px;background:#fff}
-#tray b{aspect-ratio:1;border-radius:8px;box-shadow:inset 0 5px 0 #ffffff59,inset 0 -5px 0 #0000001f}
-#shots .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:22px 48px;margin-top:18px}
-#shots li{margin-bottom:7px}#shots ol{margin:8px 0 0;padding-left:22px}
-</style>
-<section id="shots" class="band"><h2>Шотове от кубчета сок</h2>
-<p class="soft">Един шот е 50 мл, тоест 2 кубчета по 25 мл</p>
-<div class="row" id="srec" role="group" aria-label="Рецепта"></div>
-<div class="row" id="sday" role="group" aria-label="За колко дни"></div>
-<div id="tray" aria-hidden="true"></div>
-<div class="two"><div><h3 id="sname"></h3><p class="soft" id="sinfo"></p><table id="sing"></table></div>
-<div><h3>Как се прави</h3><ol><li>Измий всичко добре. Обели цитрусите, джинджифила и цвеклото, махни семките на ябълките.</li><li>Пусни меките и твърдите продукти на редуване, джинджифила по средата.</li><li>Разбъркай, налей веднага във формите и замрази.</li><li>На следващия ден прехвърли кубчетата в плик с надпис и дата. Ползвай ги до 2–3 месеца.</li><li>За шот размрази 2 кубчета за една нощ в хладилника, пусни ги във вода или ги добави към скира.</li></ol>
-<p class="soft" style="margin-top:12px">Шотът е добавка към плодовете и зеленчуците, не замества порцията в чинията: в сока почти няма фибри.</p>
-<p class="soft" style="margin-top:8px" id="swarn"></p></div></div></section>
-
-<style>
-#vit ul{list-style:none;margin:16px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));column-gap:48px}
-#vit li{border-top:1px solid var(--line);padding:12px 0}#vit li div{display:flex;justify-content:space-between;gap:12px;font-weight:800;font-size:18px}#vit li div span{white-space:nowrap}
-#vit li p{margin-top:3px}#nuts{margin-top:12px}
-#sup{background:var(--ink);color:var(--bg)}#sup .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:22px 48px;margin-top:16px}#sup h3{font-size:20px}#sup p{margin-top:4px;max-width:62ch}
-#sup button{color:var(--ink)}
-</style>
-<section id="vit" class="band"><h2>Витамини и минерали за деня</h2>
-<p class="soft">Дневна норма за здрав възрастен (EFSA) и с каква храна се покрива. Не е нужно да уцелвате всичко всеки ден, гледайте средното за седмицата.</p>
-<div id="nuts"><button id="nut" aria-pressed="true">Ядки и семена, 20 г на ден</button><p class="soft" style="margin-top:8px">10 г тиквени семки и 10 г бадеми или слънчоглед, сурови и несолени. Влизат в междинното, а 120-те им калории се вадят от обяда и вечерята.</p></div>
-<ul id="vl"></ul></section>
-<section id="sup" class="band"><h2>Какво има смисъл като добавка</h2><div class="two">
-<div><h3>Витамин D: да, през зимата</h3><p>15–20 µg (600–800 IU) на ден с храна, от октомври до април. От храна трудно се стига до нормата, а зимното слънце в България не стига. Не минавай 100 µg (4000 IU) на ден общо без лекар.</p></div>
-<div><h3>Омега-3: само ако не ядете риба</h3><p>Две порции риба седмично, едната мазна, са достатъчни. Иначе капсула с поне 250 мг EPA и DHA общо на ден.</p></div>
-<div><h3>Магнезий: първо храната</h3><p>Ако менюто е бедно на семки, овес, елда и бобови, до 250 мг на ден от добавка е горната граница.</p></div>
-<div><h3>Желязо: само след изследване</h3><p>Жените в детеродна възраст имат по-висока нужда. Пускат се кръвна картина и феритин и лекарят решава. Не го пийте „за всеки случай“.</p></div>
-<div><h3>Фолиева киселина: при планирана бременност</h3><p>400 µg на ден, започва се поне месец преди това.</p></div>
-<div><h3>Без нужда</h3><p>Витамин C, B12 и мултивитамини, ако ядете разнообразно с месо, яйца и млечни. Не събирайте няколко продукта с едни и същи витамини.</p></div>
-</div><p style="margin-top:20px">При лекарства, хронично заболяване, бременност или кърмене питайте лекар или фармацевт преди добавка.</p></section>
-
-<script>{
+const BREAST='M17 60C10 38 30 18 55 18C78 18 91 33 85 50C80 63 67 62 59 73C48 87 24 82 17 60Z';
+const ART={
+pile:()=>obj(BREAST,'#eeb768')+line('M30 38Q34 54 30 72M46 26Q51 46 46 74M62 23Q67 42 62 62M77 29Q80 40 77 53','#8f4a16',4.2,.75)+line('M22 46C27 32 40 24 54 23','#fff2cc',2.5,.7)+herb(58,48,35,.9),
+puika:()=>[0,1,2,3,4].map(i=>obj('M-13-24C6-31 20-14 17 5C14 24-4 30-14 24C-20 9-20-9-13-24Z',i%2?'#f0cf9f':'#f4d7aa',`translate(${24+i*13} ${46+i*3}) rotate(12)`)+line(`M${32+i*13} ${25+i*3}Q${46+i*13} ${44+i*3} ${31+i*13} ${68+i*3}`,'#c98a45',2.6,.9)).join('')+herb(38,54,-20,.8),
+but:()=>obj('M66 66L82 80C88 78 93 84 88 88C90 94 82 96 80 90L62 74Z','#f6ead2')+obj('M14 44C12 24 34 12 54 20C74 27 82 46 74 64C68 78 50 80 36 72C24 66 15 58 14 44Z','#c8752c')+line('M22 42C24 30 36 23 48 26','#ffe0a8',4,.65)+flat(44,52,2,1.4,'#6f330d',20)+flat(56,40,2,1.4,'#6f330d',60)+flat(60,56,2,1.4,'#6f330d')+flat(34,56,1.6,1.2,'#6f330d')+herb(50,48,50,.8),
+kaima:()=>[[32,36],[66,33],[48,62],[78,62],[20,66]].map((p,i)=>ell(p[0],p[1],17,16,['#a55f35','#9a5530','#ad683c','#9d5a33','#a15c34'][i])+[[-6,-4],[4,-8],[7,3],[-3,6],[0,-1]].map(q=>flat(p[0]+q[0],p[1]+q[1],1.7,1.2,q[0]>0?'#6b3316':'#6e9a3c',q[0]*9)).join('')+line(`M${p[0]-9} ${p[1]-6}Q${p[0]-5} ${p[1]-12} ${p[0]+1} ${p[1]-12}`,'#ffd9ad',2,.6)).join(''),
+svin:()=>steakMed(66,34,20,'#a85f35','#e3a78c')+steakMed(31,42,21,'#a85f35','#e8b096')+steakMed(56,68,21,'#a85f35','#e6ab90')+herb(44,52,-15,.9),
+tel:()=>obj('M12 48C12 26 36 14 60 18C82 22 92 40 86 58C80 76 60 84 40 80C22 77 12 66 12 48Z','#6b3222')+obj('M19 48C20 32 38 22 58 25C77 28 85 42 80 56C75 70 58 76 42 73C28 70 19 61 19 48Z','#c75a4c')+line('M30 36Q44 48 36 66M48 29Q62 44 54 70M66 31Q76 46 70 62','#8d3328',2,.6)+line('M26 56Q34 44 48 48T72 42','#f3c3ad',2.2,.8)+herb(62,54,30,.8),
+riba:()=>obj('M10 62C16 40 40 22 66 24C82 25 92 34 90 46C87 62 70 70 50 74C32 78 8 78 10 62Z','#f7ecd9')+line('M30 44Q40 56 34 74M44 34Q56 48 50 73M59 28Q71 44 66 68M74 27Q82 40 79 58','#d5bd97',2,.9)+line('M18 57C24 44 42 32 62 30','#e3b26a',3,.6)+citrus(30,30,15,'#ffd21f'),
+syomga:()=>obj('M12 40C24 20 60 14 84 28C92 34 90 46 84 56C70 76 34 84 16 70C8 62 8 50 12 40Z','#f7804e')+line('M24 34Q36 50 26 70M36 27Q50 48 40 74M49 23Q64 46 55 72M62 22Q77 42 69 66M75 25Q86 40 80 56','#ffd0b2',2.8,.9)+line('M15 42C22 32 32 27 44 24','#fff',2,.5)+herb(52,50,65,.9),
+ton:()=>`<ellipse cx="52" cy="56" rx="43" ry="41" fill="#3a10202e"/><circle cx="50" cy="51" r="42" fill="#c3cad1"/><circle cx="50" cy="51" r="42" fill="url(#lit)"/><circle cx="50" cy="51" r="37" fill="#8e98a2"/><circle cx="50" cy="51" r="34" fill="#d8b09a"/>`+[[36,38,20],[60,35,-15],[70,54,40],[52,54,5],[32,60,-30],[56,72,15]].map((p,i)=>obj('M-12-7C-4-11 8-9 12-2C12 6 0 10-9 7C-14 4-15-3-12-7Z',i%2?'#e6bfa8':'#dbab92',`translate(${p[0]} ${p[1]}) rotate(${p[2]})`)+`<g transform="translate(${p[0]} ${p[1]}) rotate(${p[2]})">${line('M-8-3Q0-6 8-2M-8 2Q0 0 7 3','#b9826a',1.2,.8)}</g>`).join(''),
+eggs:()=>[[34,38,-25],[65,63,20]].map(p=>`<g transform="translate(${p[0]} ${p[1]}) rotate(${p[2]})">${obj('M0-29C15-27 23-8 22 5C21 20 11 28 0 28C-11 28-21 20-22 5C-23-8-15-27 0-29Z','#fffdf6')}${ell(0,5,13,13,'#ffb41f')}<path d="M-7 0Q-4-5 1-5" stroke="#fff3c4" stroke-width="2.5" fill="none" stroke-linecap="round"/></g>`).join('')+flat(70,34,1.5,1.5,'#5a3a2a')+flat(76,40,1.2,1.2,'#5a3a2a')+flat(30,76,1.5,1.5,'#5a3a2a'),
+leshta:()=>heap('#8b5a32',(x,y,r,c)=>`<ellipse cx="${x}" cy="${y}" rx="4.4" ry="3.7" fill="${c}" stroke="#3a180855" stroke-width=".7" transform="rotate(${r} ${x} ${y})"/><circle cx="${x-1}" cy="${y-1.2}" r="1" fill="#ffe2bc" opacity=".55"/>`,95,11),
+bob:()=>heap('#efdcb6',(x,y,r,c)=>`<g transform="translate(${x} ${y}) rotate(${r})"><path d="M-8 0C-8-6 6-7 8-1C8 5 3 5 0 3C-3 2-8 6-8 0Z" fill="${c}" stroke="#7a552b55" stroke-width=".8"/><path d="M-4-2Q0-4 4-2" stroke="#fff" stroke-width="1.2" fill="none" opacity=".8"/></g>`,42,7),
+nahut:()=>heap('#e3b660',(x,y,r,c)=>`<g transform="translate(${x} ${y}) rotate(${r})"><circle r="6" fill="${c}" stroke="#7a4a1055" stroke-width=".8"/><path d="M0-6Q3-2 1 2" stroke="#8a5a1a" stroke-width="1" fill="none" opacity=".6"/><circle cx="-2" cy="-2" r="1.3" fill="#fff" opacity=".6"/></g>`,42,5),
+tofu:()=>[[28,32,-12],[62,28,8],[78,56,-6],[45,56,14],[22,68,4],[60,80,-10]].map(p=>obj('M-13-11Q-13-13-11-13L11-13Q13-13 13-11L13 11Q13 13 11 13L-11 13Q-13 13-13 11Z','#f7ecd2',`translate(${p[0]} ${p[1]}) rotate(${p[2]})`)+`<g transform="translate(${p[0]} ${p[1]}) rotate(${p[2]})">${line('M-10-10L10-10M-10 10L10 10','#d49a4a',3,.65)}${flat(-3,0,1,1,'#d9c69b')}${flat(4,3,1.2,1,'#d9c69b')}</g>`).join('')+herb(46,42,10,.6),
+kart:()=>ell(33,38,22,18,'#f5d877',-18)+ell(68,42,20,17,'#f2d06a',22)+ell(48,68,23,17,'#f7de85',4)+flat(26,34,2,1.2,'#c79a34',20)+flat(72,38,2,1.2,'#c79a34')+flat(42,64,1.8,1.2,'#c79a34')+flat(58,72,1.5,1,'#c79a34')+[[30,44],[40,33],[64,50],[76,46],[50,60],[36,72],[60,66],[52,44]].map((p,i)=>flat(p[0],p[1],2.6,1.3,'#4f9136',i*47)).join(''),
+pkart:()=>[[30,30,-30],[60,26,15],[78,48,70],[50,50,-10],[24,60,40],[46,76,5],[72,74,-35]].map((p,i)=>obj('M-19 2C-14-9 13-10 19 0C14 9-13 11-19 2Z',i%2?'#e9ac3e':'#f0ba4c',`translate(${p[0]} ${p[1]}) rotate(${p[2]})`)+`<g transform="translate(${p[0]} ${p[1]}) rotate(${p[2]})">${line('M-17 3C-12 9 12 9 17 1','#a75c16',2.6,.85)}${line('M-10-3Q0-7 9-4','#fff0bd',2,.7)}</g>`).join('')+herb(58,60,60,.7),
+sladki:()=>[[32,34],[64,30],[78,58],[48,58],[22,66],[56,80]].map((p,i)=>slice(p[0],p[1],16.5,'#8f3f24',i%2?'#f0813a':'#f58e46',(x,y,r)=>line(`M${x-7} ${y-3}Q${x} ${y-8} ${x+7} ${y-2}M${x-6} ${y+5}Q${x} ${y+1} ${x+6} ${y+6}`,'#d0601c',1.5,.7))).join(''),
+oriz:()=>heap('#faf5e6',grain(5.2,1.9,'#a08a5a66'),130,3),
+koriz:()=>heap('#c9a06d',grain(5.2,2,'#5a341255'),125,9),
+bulgur:()=>heap('#d3a350',(x,y,r,c)=>`<path d="M${x-3.2} ${y+2}L${x-1} ${y-3}L${x+3.5} ${y-1}L${x+2} ${y+3}Z" fill="${c}" stroke="#6b410f4d" stroke-width=".7" transform="rotate(${r} ${x} ${y})"/>`,150,13),
+kinoa:()=>heap('#ead3a0',(x,y,r,c,q)=>`<circle cx="${x}" cy="${y}" r="2.7" fill="${q()>.85?'#a24a3a':c}" stroke="#7a552b55" stroke-width=".6"/><path d="M${x-1.8} ${y}a1.8 1.8 0 0 1 3 -1" stroke="#fff" stroke-width=".9" fill="none"/>`,150,17),
+kuskus:()=>heap('#f3d98f',(x,y,r,c)=>`<circle cx="${x}" cy="${y}" r="2.2" fill="${c}" stroke="#8a662055" stroke-width=".5"/>`,210,19)+[[40,40],[60,54],[46,66],[64,36]].map((p,i)=>flat(p[0],p[1],2.6,1.3,'#4f9136',i*50)).join(''),
+elda:()=>heap('#96684a',(x,y,r,c)=>`<path d="M${x} ${y-4}L${x+4} ${y+3}L${x-4} ${y+3}Z" fill="${c}" stroke="#2c120655" stroke-width=".8" stroke-linejoin="round" transform="rotate(${r*2} ${x} ${y})"/>`,115,23),
+polenta:()=>obj('M12 54C9 33 28 14 50 15C73 14 91 32 88 53C86 74 70 87 49 86C28 87 14 74 12 54Z','#ffc52e')+line('M24 56C24 38 44 28 60 36C74 44 68 64 52 63','#e09c10',3.5,.7)+line('M24 53C24 35 44 25 60 33C74 41 68 61 52 60','#fff0a8',2.5,.8)+[[46,46,10],[57,50,-20],[42,57,35],[55,40,5]].map(p=>`<g transform="translate(${p[0]} ${p[1]}) rotate(${p[2]})">${obj('M-5-4L5-5L5 4L-5 5Z','#fffdf4')}</g>`).join(''),
+carev:()=>heap('#ffcf1c',(x,y,r,c)=>`<g transform="translate(${x} ${y}) rotate(${r})"><path d="M-4-4Q0-7 4-4L3 4Q0 6-3 4Z" fill="${c}" stroke="#a8690055" stroke-width=".8"/><path d="M-2 3.500L2 3.5" stroke="#fff6c9" stroke-width="1.5"/></g>`,68,29),
+pasta:()=>[[28,28,20],[56,24,-30],[78,40,60],[42,46,-10],[66,58,15],[24,58,75],[46,70,-35],[74,78,-15],[30,80,10]].map(p=>`<g transform="translate(${p[0]} ${p[1]}) rotate(${p[2]})">${obj('M-15-6L18-6L13 6L-19 6Z','#f5cd68')}${line('M-13-2L14-2M-15 2L12 2','#d39b2b',1.1,.8)}<path d="M18-6L13 6Q9 0 18-6Z" fill="#b87f1c"/></g>`).join('')+herb(52,52,20,.7),
+ppasta:()=>[[30,26,15],[62,28,-25],[80,54,75],[46,48,5],[22,56,60],[62,70,-10],[36,78,-30]].map(p=>`<g transform="translate(${p[0]} ${p[1]}) rotate(${p[2]})">${[-14,-7,0,7,14].map(x=>obj('M-6-7C0-9 6-6 6 0C6 6 0 9-6 7C-1 3-1-3-6-7Z','#b9824a',`translate(${x} 0)`)).join('')}</g>`).join('')+herb(48,62,40,.7),
+hlyab:()=>obj('M16 34C10 18 30 12 50 13C70 12 90 18 84 34C82 40 82 44 82 50L82 78Q82 86 74 86L26 86Q18 86 18 78L18 50C18 44 18 40 16 34Z','#9b5f2b')+`<path d="M22 34C18 23 34 18 50 19C66 18 82 23 78 34C76 40 76 44 76 50L76 76Q76 80 72 80L28 80Q24 80 24 76L24 50C24 44 24 40 22 34Z" fill="#dcae74"/>`+[[34,32],[50,28],[64,34],[40,46],[58,48],[68,60],[34,62],[48,70],[62,74],[50,56]].map((p,i)=>i%2?flat(p[0],p[1],3,1.7,'#7a4a1f',i*37):flat(p[0],p[1],2.4,1.8,'#c08f52',i*25)).join(''),
+tort:()=>ell(50,52,40,39,'#f1dcae')+[[34,36,6],[60,30,5],[70,52,7],[44,60,7],[56,76,5],[28,60,4],[50,44,3]].map((p,i)=>flat(p[0],p[1],p[2],p[2]*.7,'#b9813f8c',i*40)).join('')+obj('M50 13C73 13 90 31 90 52L50 52Z','#e9cf98')+line('M52 50L88 51M51 16L51 50','#c49a55',1.5,.7),
+dom:()=>tomato(32,34,21)+cuke(68,30,16)+tomato(66,66,20)+cuke(34,72,17)+cuke(50,50,13)+herb(82,48,40,.7),
+zel:()=>leaf(30,46,-38,1.050,'#6fae35')+leaf(70,44,38,1.050,'#7dbb3f')+leaf(50,62,175,1,'#5f9e2c')+leaf(50,42,4,1.150,'#92cb4e'),
+brok:()=>[[34,38,1],[66,64,.92]].map(p=>`<g transform="translate(${p[0]} ${p[1]}) scale(${p[2]})">${obj('M-7 6L-5 30Q0 34 6 30L8 6Z','#a9cc6a')}${[[-15,2],[15,2],[-9,-12],[9,-12],[0,-3],[0,8],[-18,-6],[18,-6],[0,-18]].map((q,i)=>ell(q[0],q[1],10,9.5,i%2?'#3c8a37':'#4a9a3e')+flat(q[0]-3,q[1]-3,1.6,1.6,'#8fd070')+flat(q[0]+2,q[1]-4,1.3,1.3,'#8fd070')+flat(q[0]+4,q[1]+2,1.3,1.3,'#2a6b2a')).join('')}</g>`).join(''),
+chush:()=>obj('M18 36C16 20 32 16 40 22C48 15 64 19 62 36C62 52 52 66 40 66C28 66 18 52 18 36Z','#d92a1c')+line('M40 23C36 34 36 50 40 64','#a01810',2,.6)+line('M25 30C24 38 27 47 31 53','#ffb7a5',3.5,.75)+obj('M36 24C34 16 38 12 36 7L42 6C44 12 42 18 45 24Z','#4f9136')+cuke(72,44,17,'#3f7f2e')+cuke(60,74,17,'#3f7f2e')+cuke(84,72,12,'#3f7f2e'),
+gabi:()=>[[32,34,-15],[68,38,18],[46,70,5]].map(p=>`<g transform="translate(${p[0]} ${p[1]}) rotate(${p[2]})">${obj('M-23 2C-24-14-10-22 0-22C10-22 24-14 23 2C22 8 12 6 7 5L8 20Q0 25-8 20L-7 5C-12 6-22 8-23 2Z','#ecdcc6')}<path d="M-16 1C-16-8-8-14 0-14C8-14 16-8 16 1C10-2 6 0 5 3L-5 3C-6 0-10-2-16 1Z" fill="#b3907233"/>${line('M-14 1C-12-3-8-3-6 1M14 1C12-3 8-3 6 1','#8a664a',2.5,.8)}</g>`).join('')+herb(76,72,20,.8),
+fas:()=>[[-1,24,-14],[2,38,6],[0,51,-5],[3,64,9],[-2,78,-8]].map((p,i)=>obj('M8 0C24-7 76-7 90 0C92 3 90 4 88 3C74 9 26 9 10 4C7 4 6 2 8 0Z',i%2?'#5fa23c':'#6fb247',`translate(${p[0]} ${p[1]}) rotate(${p[2]} 48 0)`)+`<g transform="translate(${p[0]} ${p[1]}) rotate(${p[2]} 48 0)">${line('M20-1C40-4 60-4 78-1','#c5e79a',1.6,.8)}</g>`).join(''),
+kzele:()=>{const q=rng(31);let s=obj('M14 54C12 34 28 17 49 16C71 15 88 31 87 51C86 72 71 86 50 86C29 86 16 73 14 54Z','#d9d58c');for(let i=0;i<46;i++){const a=q()*6.28,r=30*Math.sqrt(q()),x=50+r*Math.cos(a),y=51+r*Math.sin(a),b=q()*6.28,d=9+q()*7;s+=line(`M${(x-d*Math.cos(b)).toFixed(1)} ${(y-d*Math.sin(b)).toFixed(1)}Q${(x+q()*16-8).toFixed(1)} ${(y+q()*16-8).toFixed(1)} ${(x+d*Math.cos(b)).toFixed(1)} ${(y+d*Math.sin(b)).toFixed(1)}`,['#f2efbb','#e6e3a2','#c3bd6a','#fbf9d8'][i%4],2.6)}return s+flat(44,40,2,2,'#5a3a2a')+flat(60,58,2,2,'#5a3a2a')},
+mork:()=>[[34,52,18],[60,48,-14]].map((p,i)=>`<g transform="translate(${p[0]} ${p[1]}) rotate(${p[2]})">${line('M0-26C-8-34-10-40-12-44M0-26C0-36 0-40 2-46M0-26C8-34 10-38 13-42','#5a9a3c',3.6)}${obj('M-11-22C-8-29 8-29 11-22C12-6 5 22 0 38C-5 22-12-6-11-22Z',i?'#f58a2c':'#ef7a1c')}${line('M-9-14L-2-13M9-6L2-5M-6 4L0 5M5 13L1 14','#c4560b',1.6,.8)}${line('M-5-20C-6-8-4 6-2 16','#ffd09a',2,.6)}</g>`).join('')+slice(82,72,10,'#ef7a1c','#fba04e',(x,y)=>`<circle cx="${x}" cy="${y}" r="4" fill="#f58a2c"/>`)+slice(22,82,9,'#ef7a1c','#fba04e',(x,y)=>`<circle cx="${x}" cy="${y}" r="3.5" fill="#f58a2c"/>`),
+skir:()=>bowl('#7fa8c9')+swirl('#fdfcf8')+berry(66,40,5.5,'#4a4a8f')+berry(72,50,5,'#54549c')+berry(62,50,5,'#434387'),
+izv:()=>bowl('#e58b6b')+heap('#fbf6e6',(x,y,r,c)=>`<path d="M${x-6} ${y+2}C${x-7} ${y-5} ${x+3} ${y-7} ${x+6} ${y-2}C${x+8} ${y+4} ${x-3} ${y+7} ${x-6} ${y+2}Z" fill="${c}" stroke="#a08a5a40" stroke-width=".8" transform="rotate(${r} ${x} ${y})"/>`,46,37,33),
+kot:()=>bowl('#6fae8d')+`<circle cx="50" cy="50" r="38" fill="#fffef8"/>`+heap('#fffdf4',(x,y,r,c)=>`<circle cx="${x}" cy="${y}" r="4.6" fill="${c}" stroke="#a08a5a4d" stroke-width=".9"/><circle cx="${x-1.3}" cy="${y-1.5}" r="1.2" fill="#fff"/>`,58,41,32),
+km:()=>bowl('#b5683c')+`<circle cx="50" cy="50" r="45" fill="none" stroke="#f3d9b5" stroke-width="1.6" stroke-dasharray="3 5" opacity=".8" transform="rotate(4 50 50)"/>`+swirl('#fffef9'),
+prot:()=>obj('M62 58L92 86Q96 91 91 94Q87 96 83 92L55 66Z','#3f4a57')+`<circle cx="44" cy="48" r="34" fill="#3a102030"/><circle cx="42" cy="44" r="34" fill="#4d5a69"/><circle cx="42" cy="44" r="34" fill="url(#lit)"/><circle cx="42" cy="44" r="28" fill="#c79c6c"/>`+line('M24 48C26 36 38 30 48 34M34 58C44 62 56 56 58 46','#e6c79c',4,.8)+[[30,38],[44,46],[54,36],[40,58],[50,54],[34,48]].map(p=>flat(p[0],p[1],1.3,1.3,'#8d6236')).join(''),
+oves:()=>bowl('#f0b64a')+heap('#e6cb98',flake,78,43,33),
+myus:()=>bowl('#c65b4a')+heap('#cf9e60',flake,70,47,33)+[[38,40],[60,36],[62,60],[42,64],[50,50]].map((p,i)=>i%2?ell(p[0],p[1],4.5,3.5,'#5b2438',i*30):almond(p[0],p[1],i*50,.5)).join(''),
+orizovki:()=>[[38,40],[60,62]].map((p,k)=>{const q=rng(53+k);let s=ell(p[0],p[1],29,28,'#e3cfa0');for(let i=60;i>0;i--){const r=25.5*Math.sqrt(i/60),a=i*2.4;s+=`<ellipse cx="${(p[0]+r*Math.cos(a)).toFixed(1)}" cy="${(p[1]+r*Math.sin(a)).toFixed(1)}" rx="3.7" ry="2.7" fill="${tone('#f6ebcf',q()*.6-.08)}" stroke="#a9854a55" stroke-width=".7" transform="rotate(${Math.round(q()*180)} ${(p[0]+r*Math.cos(a)).toFixed(1)} ${(p[1]+r*Math.sin(a)).toFixed(1)})"/>`}return s}).join(''),
+yab:()=>obj('M50 28C58 18 82 18 87 40C92 64 72 90 58 89C54 89 53 87 50 87C47 87 46 89 42 89C28 90 8 64 13 40C18 18 42 18 50 28Z','#d8342c')+line('M23 42C24 34 30 29 37 29','#ffc6b8',5,.8)+line('M66 40C74 52 70 70 60 80','#f5b23c',4,.4)+line('M50 30C49 22 51 16 56 10','#6b3b1c',3.6)+obj('M55 20C62 8 76 8 82 12C78 22 66 26 55 20Z','#6aa83a'),
+ban:()=>obj('M17 22C18 48 38 68 70 68C80 68 88 64 91 58C94 60 95 64 93 68C84 84 58 90 38 78C18 66 8 44 11 22C12 18 17 18 17 22Z','#ffd338')+line('M15 30C19 56 42 76 76 74','#d9a012',2.2,.8)+obj('M19 18C32 38 52 50 80 44C88 42 92 38 94 32C97 34 97 40 95 44C86 60 62 64 44 56C28 48 16 34 14 20C14 15 17 15 19 18Z','#ffdc55')+line('M20 26C34 44 58 54 84 48','#d9a012',2,.7)+flat(13,18,4,3.5,'#7a5220',30)+flat(95,33,3,3,'#7a5220')+flat(92,62,3,3,'#7a5220'),
+gor:()=>berry(28,34,13,'#46468c')+rasp(58,28,1.150)+berry(80,46,12,'#54549c')+rasp(32,64,1.2)+berry(56,56,13,'#3e3e80')+rasp(76,76,1.1)+berry(52,82,10,'#4c4c94')+leaf(12,54,-70,.35,'#6aa83a'),
+port:()=>ell(66,36,25,25,'#ff9326')+[[58,28],[70,24],[76,34],[64,40],[74,46]].map(p=>flat(p[0],p[1],1.1,1.1,'#cf6207')).join('')+line('M50 30C52 23 57 19 63 18','#ffe0b0',3,.8)+citrus(38,62,28,'#ff9326'),
+yadki:()=>almond(26,34,-35,1.150)+almond(74,30,40,1.150)+almond(52,24,5,1)+[[44,58],[76,66]].map((p,k)=>`<g transform="translate(${p[0]} ${p[1]}) rotate(${k*70})">${obj('M0-17C10-20 19-10 16 0C19 10 9 19 0 16C-9 19-19 10-16 0C-19-10-10-20 0-17Z','#c08d50')}${line('M0-14L0 14M-4-10C-13-9-12-1-5-2M-5 3C-13 3-11 12-4 10M4-10C13-9 12-1 5-2M5 3C13 3 11 12 4 10','#7d4d1f',2,.75)}</g>`).join('')+ell(24,68,10,10,'#a5602c')+flat(24,62,6,3,'#e3c091')+ell(54,84,9,9,'#a5602c')+flat(54,79,5,2.6,'#e3c091'),
+mix:()=>almond(30,30,-30,1.1)+almond(70,34,35,1.1)+almond(48,66,80,1.1)+[[50,28,10],[24,54,60],[50,46,-40],[78,58,-10],[26,78,20],[72,78,70],[60,52,30],[40,86,-60],[88,40,40],[56,88,15]].map(p=>pseed(p[0],p[1],p[2],1.050)).join(''),
+olio:()=>bowl('#f4efe2')+`<circle cx="50" cy="50" r="36" fill="#c9b41f"/><circle cx="50" cy="50" r="36" fill="url(#lit)"/><path d="M26 44C30 28 48 20 62 25" stroke="#fff6b0" stroke-width="5" fill="none" stroke-linecap="round" opacity=".8"/><circle cx="62" cy="62" r="5" fill="#e6d552"/><circle cx="52" cy="70" r="3" fill="#e6d552"/>`,
+limon:()=>`<g transform="translate(62 36) rotate(-25)">${obj('M-32 0C-28-4-26-20 0-20C22-20 25-6 32-2C34 0 34 3 31 4C25 8 20 20 0 20C-24 20-27 6-32 4Z','#ffd92e')}${line('M-16-10C-8-15 2-16 10-14','#fffbd0',3,.85)}</g>`+citrus(36,66,23,'#ffd21f'),
+djin:()=>obj('M12 58C10 46 22 42 30 44C30 32 34 18 46 20C56 22 52 36 54 42C62 38 68 26 80 30C92 35 88 48 76 52C84 56 88 68 80 74C70 80 62 68 56 66C48 74 24 76 12 58Z','#d6a868')+line('M22 50Q28 56 24 64M36 34Q44 38 50 32M66 40Q72 46 78 42M66 60Q74 62 78 58M40 52Q48 58 44 68','#a5753a',1.8,.7)+slice(70,80,12,'#c7965a','#f7e29a',(x,y)=>`<circle cx="${x}" cy="${y}" r="6" fill="none" stroke="#dcc06a" stroke-width="1.2"/>`),
+kurk:()=>obj('M14 40C16 28 34 26 52 32C68 36 86 32 88 44C88 56 70 56 58 54C54 62 56 78 46 80C36 80 36 64 36 54C26 54 12 52 14 40Z','#b86a1e')+line('M28 32Q32 42 28 52M46 32Q50 42 46 54M64 36Q68 44 64 54','#7d430f',1.8,.7)+[[70,74,13],[24,74,10]].map(p=>slice(p[0],p[1],p[2],'#b86a1e','#ff9d12',(x,y,r)=>`<circle cx="${x}" cy="${y}" r="${r*.5}" fill="#f58400"/>`)).join(''),
+cvek:()=>line('M46 30C40 18 36 12 28 6M48 28C48 16 48 10 50 3M52 30C58 18 64 12 72 8','#b3245a',4)+leaf(26,10,-40,.42,'#5f9e2c')+leaf(74,12,45,.42,'#6fae35')+obj('M50 26C70 24 82 40 78 56C74 72 58 78 52 94C50 96 48 94 47 92C42 78 24 72 20 56C17 40 30 26 50 26Z','#8e1a44')+line('M29 46C31 38 37 33 44 32','#e88aa8',4,.75)+slice(80,78,15,'#8e1a44','#c22a62',(x,y,r)=>`<circle cx="${x}" cy="${y}" r="${r*.6}" fill="none" stroke="#e2779c" stroke-width="1.6"/><circle cx="${x}" cy="${y}" r="${r*.28}" fill="none" stroke="#e2779c" stroke-width="1.3"/>`),
+cel:()=>[[30,-6],[50,2],[69,9]].map((p,i)=>`<g transform="translate(${p[0]} 52) rotate(${p[1]})">${obj('M-9-22Q0-27 9-22L11 38Q0 44-11 38Z',i%2?'#a9d06a':'#95c255')}${line('M-4-18L-5 34M1-19L1 36M6-18L6 33','#6d9c33',1.5,.7)}</g>`).join('')+leaf(24,18,-15,.6,'#6fae35')+leaf(52,14,5,.65,'#7dbb3f')+leaf(80,20,25,.6,'#5f9e2c'),
+chervena:()=>obj('M14 46C10 22 34 18 48 26C62 16 90 22 86 46C86 70 72 90 50 90C28 90 14 70 14 46Z','#d92a1c')+line('M48 28C40 44 40 70 49 88M60 26C70 42 68 68 58 88','#a01810',2.2,.5)+line('M24 38C22 50 26 64 33 73','#ffb7a5',5,.8)+obj('M42 28C40 18 46 12 42 5L51 3C54 12 50 18 56 28Z','#4f9136')};
+const cache={};const inner=x=>cache[x]||(cache[x]=ART[x]());
+const art=x=>`<svg class="art" viewBox="0 0 100 100" aria-hidden="true">${inner(x)}</svg>`;
 const VT=[
 ['Витамин C','110 мг','95 мг','90 г сурова червена чушка. Шотът с портокал дава около една пета.'],
 ['Витамин A','750 µg','650 µg','90 г моркови или 100 г печен сладък картоф, с малко мазнина'],
@@ -119,15 +178,13 @@ const VT=[
 ['Селен','70 µg','70 µg','Риба, месо и яйца. Бразилски орех: 1 брой 2–3 пъти седмично, не повече от 1 на ден.'],
 ['Калий','3500 мг','3500 мг','300 г картофи, банан, леща или боб и 400 г зеленчуци'],
 ['Омега-3 (EPA и DHA)','250 мг','250 мг','150 г сьомга веднъж и друга риба веднъж седмично']];
-document.getElementById('vl').innerHTML=VT.map(v=>`<li><div>${v[0]}<span>${v[1]===v[2]?v[1]:`той ${v[1]}, тя ${v[2]}`}</span></div><p class="soft">${v[3]}</p></li>`).join('');
-// шотове: количества за 14 шота (700 мл)
+const VA=['chervena','mork','syomga','mix','brok','leshta','tel','pile','skir','mix','leshta','tel','riba','yadki','kart','syomga'];
 const Z={
 cit:['Портокал и джинджифил','#ffa62b','Витамин C',20,[['Портокали',1100],['Лимони',350],['Джинджифил',60]],'При лекарства за разреждане на кръвта питай лекар или фармацевт за редовен джинджифил. При киселини намали лимона и джинджифила.'],
 mor:['Морков и куркума','#f47b20','Бета-каротин (провитамин A) и витамин C',20,[['Моркови',900],['Портокали',500],['Пресна куркума',30]],'Пий го с храна, защото бета-каротинът се усвоява с мазнина. При лекарства за разреждане на кръвта или камъни в жлъчката питай лекар за куркумата.'],
 cve:['Цвекло и ябълка','#a3123f','Фолат и естествени нитрати',20,[['Цвекло',600],['Ябълки',500],['Лимони',200]],'Може да оцвети урината в розово, това е безобидно. При склонност към камъни в бъбреците или ниско кръвно питай лекар.'],
 zel:['Зелен','#6f9e2f','Витамин K и фолат',15,[['Ябълки',500],['Целина на стръкове',300],['Спанак',150],['Лимони',200]],'Спанакът е богат на витамин K и оксалати: при варфарин/Синтром или камъни в бъбреците питай лекар.'],
 chu:['Червена чушка','#dd2c1e','Витамин C и бета-каротин',15,[['Червени чушки',700],['Ябълки',350],['Лимони',200]],'Най-малко сладък от всички. Ако ти е остър вкусът, смени една чушка с ябълка.']};
-// ключ: [име, kcal, белтък на 100 г готово, макс. г за него, готово/сурово, цвят, мазнини]
 const F={
 pile:['Пилешко филе',165,31,300,.75,'#e8b878'],puika:['Пуешко филе',147,30,300,.75,'#dba878'],but:['Пилешки бут без кожа',179,25,260,.72,'#c98146',8],
 kaima:['Пуешка кайма',190,26,240,.75,'#a8643e',10],svin:['Свинско бон филе',143,26,300,.75,'#cf8f7a'],tel:['Постно телешко',190,29,240,.68,'#7d3f2d',8],
@@ -147,21 +204,33 @@ const M=[
 {n:'Обяд',k:.35,p:.38,P:MP,C:MC,V:MV,vn:'Зеленчук',vg:[200,200],oil:1},
 {n:'Междинно',k:.12,p:.13,P:['izv','skir','kot','prot','eggs','km'],C:['yab','ban','gor','port','yadki','orizovki']},
 {n:'Вечеря',k:.30,p:.28,P:MP,C:MC,V:MV,vn:'Зеленчук',vg:[200,200],oil:1}];
-const who=[{n:'Той',w:'сваляне',p:160,min:1700,max:2600,cap:1},{n:'Тя',w:'поддържане',p:110,min:1500,max:2300,cap:.7}];
-const def={tab:1,train:false,days:3,kc:[1900,1700],s:[[['skir'],['oves'],['ban']],[['pile'],['kart'],['dom']],[['izv'],['yab'],[]],[['kaima'],['oriz'],['brok']]]};
-const $=i=>document.getElementById(i),KEY='menu-za-dvama-1';let S;
-const ok=d=>d&&d.s&&d.s.length===4&&d.kc&&d.s.every((m,i)=>m.length===3&&m[0].length&&m[1].length&&m[0].every(x=>M[i].P.includes(x))&&m[1].every(x=>M[i].C.includes(x))&&m[2].every(x=>(M[i].V||[]).includes(x)));
-const step=x=>['oves','myus','prot','yadki','orizovki'].includes(x)?5:x==='eggs'?50:10;
-const rnd=(x,g)=>Math.round(g/step(x))*step(x);
-
-const goal=(mi,w)=>S.kc[w]*M[mi].k+(S.train&&M[mi].oil?75:0)+(S.nuts?(M[mi].oil?-60:mi===2?120:0):0);
+const G=[['Протеин',MP],['Въглехидрати',MC],['Зеленчуци',MV],['Закуска и междинно',['skir','izv','kot','km','prot','oves','myus','orizovki','ban','yab','gor','port','yadki']]];
+const who=[{n:'Той',to:'него',w:'Сваляне на килограми',p:160,min:1700,max:2600,cap:1},{n:'Тя',to:'нея',w:'Поддържане и тонус',p:110,min:1500,max:2300,cap:.7}];
+const PG={menu:['Днес','<circle cx="12" cy="12" r="6"/><path d="M2 4v5M22 4v16M2 13v7"/>'],cook:['Готвене','<path d="M4 10h16v6a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4zM2 10h20M9 6V3M15 6V3"/>'],shots:['Шотове','<path d="M6 3h12l-2 18H8zM7 10h10"/>'],vitamins:['Витамини','<path d="M12 21C4 16 3 9 6 4c6 0 12 4 12 10 0 4-3 6-6 7zM8 8l5 8"/>'],options:['Опции','<path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/>']};
+const base=[[['skir'],['oves'],['ban']],[['pile'],['kart'],['dom']],[['izv'],['yab'],[]],[['kaima'],['oriz'],['brok']]];
+const $=i=>document.getElementById(i),cl=o=>JSON.parse(JSON.stringify(o)),KEY='menu-za-dvama-2',OLD='menu-za-dvama-1';
+let S,edit=false,q='',undo=null,tm;
+const arr=v=>Array.isArray(v)?v:[],lists=mi=>[M[mi].P,M[mi].C,M[mi].V||[]];
+const vis=(mi,j,w)=>lists(mi)[j].filter(x=>!S.hid[w].includes(x)&&(!S.same||!S.hid[1-w].includes(x)));
+// чете и стария запис от първата версия
+function norm(d){d=d&&typeof d==='object'?d:{};const old=d.s&&d.s.length===4,two=v=>Array.isArray(v)?[!!v[0],!!v[1]]:[!!v,!!v];
+  S={w:d.w===1?1:0,tab:[0,1,2,3].includes(d.tab)?d.tab:1,days:[1,2,3,4].includes(d.days)?d.days:3,train:two(d.train),nuts:d.nuts===undefined?[true,true]:two(d.nuts),
+    kc:[0,1].map(w=>{const k=+arr(d.kc)[w]||[1900,1700][w];return Math.min(who[w].max,Math.max(who[w].min,k))}),same:d.same!==false,
+    hid:[0,1].map(w=>arr(arr(d.hid)[w]).filter(x=>F[x])),s:old?[cl(d.s),cl(d.s)]:arr(d.s).length===2?cl(d.s):[cl(base),cl(base)],
+    shot:Z[d.shot]?d.shot:'cit',sd:d.sd===14?14:7,hs:arr(d.hs).filter(k=>Z[k]),off:arr(d.off).filter(k=>['cook','shots','vitamins'].includes(k)),done:arr(d.done)};
+  if(!fix()){S.hid=[[],[]];fix()}if(S.hs.length>=Object.keys(Z).length)S.hs=[];fixShot()}
+function fix(){for(const w of[0,1])for(let mi=0;mi<4;mi++)for(let j=0;j<3;j++){const v=vis(mi,j,w),L=lists(mi)[j];if(L.length&&!v.length&&j<2)return false;
+    let a=arr(arr(S.s[w][mi])[j]).filter(x=>v.includes(x)).slice(0,j<2?2:1);if(!a.length&&v.length)a=[v[0]];S.s[w][mi]=arr(S.s[w][mi]);S.s[w][mi][j]=a}return true}
+const fixShot=()=>{if(S.hs.includes(S.shot))S.shot=Object.keys(Z).find(k=>!S.hs.includes(k))};
+const step=x=>['oves','myus','prot','yadki','orizovki'].includes(x)?5:x==='eggs'?50:10,rnd=(x,g)=>Math.round(g/step(x))*step(x);
+const goal=(mi,w)=>S.kc[w]*M[mi].k+(S.train[w]&&M[mi].oil?75:0)+(S.nuts[w]?(M[mi].oil?-60:mi===2?120:0):0);
 function solve(mi,w){
-  const m=M[mi],[ps,cs,vs]=S.s[mi],W=who[w];
-  let K=goal(mi,w),P=W.p*m.p+(S.nuts&&mi===2?4:0);const out=[],add=(x,g)=>out.push({x,g});
+  const m=M[mi],[ps,cs,vs]=S.s[w][mi],W=who[w];
+  let K=goal(mi,w),P=W.p*m.p+(S.nuts[w]&&mi===2?4:0);const out=[],add=(x,g)=>out.push({x,g});
   const fat=ps.reduce((a,x)=>a+(F[x][6]||0),0)/ps.length,extra=[];
   if(vs.length)extra.push({x:vs[0],g:m.vg[w]});
   if(m.oil)extra.push({x:'olio',g:fat>=5?5:10});
-  if(S.nuts&&mi===2)extra.push({x:'mix',g:20});
+  if(S.nuts[w]&&mi===2)extra.push({x:'mix',g:20});
   for(const e of extra){K-=F[e.x][1]*e.g/100;P-=F[e.x][2]*e.g/100}
   const a=cs.reduce((t,x)=>t+F[x][2]/F[x][1],0)/cs.length,ymin=K*.2;
   let free=[...ps],Y=0;const got={};
@@ -184,59 +253,96 @@ function solve(mi,w){
     for(const x of ov){cg[x]=F[x][3];left-=cg[x]*F[x][1]/100}c2=c2.filter(x=>!ov.includes(x))}
   for(const x of cs)add(x,rnd(x,cg[x]));
   out.push(...extra);return out}
+
 const sum=l=>l.reduce((t,e)=>[t[0]+F[e.x][1]*e.g/100,t[1]+F[e.x][2]*e.g/100],[0,0]);
 const show=e=>e.x==='eggs'?e.g/50+' бр.':e.x==='olio'?(e.g===5?'1 ч.л.':'2 ч.л.'):e.g+' г';
+const r10=v=>Math.round(v/10)*10;
+const POS={1:[[100,100]],2:[[71,100],[130,100]],3:[[72,76],[130,80],[100,132]],4:[[72,72],[131,74],[70,130],[130,130]],5:[[68,72],[130,70],[100,101],[70,134],[132,132]]};
+function plate(l,cls=''){const it=l.filter(e=>e.x!=='olio'&&e.g>0).slice(0,5),t=it.reduce((a,e)=>a+e.g,0),n=it.length;
+  // големите порции отдолу, малките отгоре
+  const d=it.map((e,i)=>({x:e.x,p:POS[n][i],k:(n===1?1.35:n===2?.58:.5)+Math.sqrt(e.g/t)*(n===1?0:.6)})).sort((a,b)=>b.k-a.k);
+  return`<svg class="${cls}" viewBox="0 0 200 200" aria-hidden="true"><ellipse cx="103" cy="107" rx="93" ry="91" fill="#2b10262b"/><circle cx="100" cy="100" r="93" fill="#fffdfa"/><circle cx="100" cy="100" r="93" fill="url(#lit)" opacity=".45"/><circle cx="100" cy="100" r="77" fill="#f3ebe6"/><circle cx="101" cy="102" r="75" fill="#fffdfb"/>${d.map(o=>`<g transform="translate(${o.p[0]-50*o.k} ${o.p[1]-50*o.k}) scale(${o.k.toFixed(3)})">${inner(o.x)}</g>`).join('')}</svg>`}
+const persons=()=>`<div class="who" role="group" aria-label="За кого">${who.map((p,i)=>`<button id="w${i}" data-a="who" data-v="${i}" aria-pressed="${S.w===i}">${p.n}</button>`).join('')}</div>`;
+const tile=(id,a,x,on,extra='',mark='')=>`<button class="t ${extra}" id="${id}" ${a} aria-pressed="${on}">${mark}${art(x)}<span>${F[x][0]}</span></button>`;
 
-function plate(l,big){
-  const it=l.filter(e=>e.x!=='olio'&&e.g>0),t=it.reduce((a,e)=>a+e.g,0),R=big?74:66;let a=-Math.PI/2,s='';
-  const pt=(r,an)=>(100+r*Math.cos(an)).toFixed(1)+' '+(100+r*Math.sin(an)).toFixed(1);
-  for(const e of it){const d=e.g/t*2*Math.PI,b=a+d,f=F[e.x][5];
-    s+=it.length===1?`<circle cx="100" cy="100" r="${R}" fill="${f}"/>`:`<path d="M100 100L${pt(R,a)}A${R} ${R} 0 ${d>Math.PI?1:0} 1 ${pt(R,b)}Z" fill="${f}" stroke="#fff" stroke-width="4" stroke-linejoin="round"/>`;
-    for(let i=0;i<Math.round(d*7);i++){const an=a+d*(.12+.76*((i*.618)%1)),r=R*(.3+.6*((i*.377+.2)%1));if(d*r>14)s+=`<ellipse cx="${pt(r,an).replace(' ','" cy="')}" rx="4.5" ry="2.6" transform="rotate(${i*47%180} ${pt(r,an)})" fill="${i%2?'#0000001f':'#ffffff66'}"/>`}
-    a=b}
-  return`<svg viewBox="0 0 200 200" aria-hidden="true"><ellipse cx="103" cy="106" rx="94" ry="92" fill="#0002"/><circle cx="100" cy="100" r="94" fill="#fff"/><circle cx="100" cy="100" r="80" fill="#f1ecef"/><circle cx="100" cy="100" r="78" fill="#fbf9fa"/>${s}</svg>`}
+const V={
+menu(){const w=S.w,mi=S.tab,m=M[mi],all=M.map((_,i)=>solve(i,w)),l=all[mi],[k,p]=sum(l),d=all.map(sum).reduce((a,b)=>[a[0]+b[0],a[1]+b[1]]);
+  const low=p<(who[w].p*m.p)*.82;
+  const pick=(j,t)=>{const v=vis(mi,j,w);return v.length?`<div class="sec"><div class="hd"><h2>${t}</h2><span class="soft">${j<2?'до два':'един'}</span></div><div class="pick" id="p${mi}${j}">${v.map(x=>{const on=S.s[w][mi][j].includes(x);return tile(`c${j}-${x}`,`data-a="${edit?'hide':'pick'}" data-j="${j}" data-x="${x}" ${edit?`aria-label="Махни ${F[x][0]}"`:''}`,x,on,'',edit?'<i>×</i>':on?'<i class="ok">✓</i>':'')}).join('')}</div></div>`:''};
+  return`<header class="hero w"><div class="top">${persons()}<button id="rand" data-a="rand">Изненада</button></div>
+  <div class="day"><div class="ttl"><h1>${m.n}</h1><div class="num"><div><b>${r10(k)}</b><span>kcal</span></div><div><b>${Math.round(p)} г</b><span>белтък</span></div></div></div>${plate(l,'plate')}
+  <div class="row"><button id="train" data-a="train" aria-pressed="${S.train[w]}" style="${S.train[w]?'':'background:#2b10261f'}">Днес тренирам</button><span style="font-weight:600">Целият ден: ${r10(d[0])} kcal, ${Math.round(d[1])} г белтък</span></div></div>
+  <div class="meals" role="group" aria-label="Хранене">${M.map((x,i)=>`<button id="m${i}" data-a="tab" data-v="${i}" aria-pressed="${i===mi}">${plate(all[i])}${x.n}</button>`).join('')}</div></header>
+  <div class="sheet w"><h2>Порция за ${who[w].to}</h2><p class="soft">Готово тегло</p><ul class="food">${l.map(e=>`<li>${art(e.x)}<span>${F[e.x][0]}</span><b>${show(e)}</b></li>`).join('')}</ul>
+  ${low?`<p class="note">Белтъкът тук е под целта. Добави втори протеин, например ${m.oil?'пилешко или риба тон':'скир или извара'}.</p>`:''}
+  <div class="sec row" style="justify-content:space-between"><p class="soft" style="flex:1 1 200px">${edit?'Натисни продукт, за да го махнеш. Връща се от Опции.':S.same?'Ядете едно и също, само грамажите са различни.':'Изборът тук е само за '+who[w].to+'.'}</p><button id="edit" data-a="edit" aria-pressed="${edit}">${edit?'Готово':'Махни продукти'}</button></div>
+  ${pick(0,'Протеин')}${pick(1,mi===2?'Добавка':'Въглехидрат')}${pick(2,m.vn)}</div>`},
 
-const chips=(mi,j,title,hint,list)=>`<section><h3>${title}</h3><p class="soft">${hint}</p><div class="row">${list.map(x=>`<button id="c${mi}-${j}-${x}" data-j="${j}" data-x="${x}" aria-pressed="${S.s[mi][j].includes(x)}">${F[x][0]}</button>`).join('')}</div></section>`;
-let msg='';
-function shop(){const t={};for(const mi of[1,3])for(const w of[0,1])for(const e of solve(mi,w))t[e.x]=(t[e.x]||0)+e.g/F[e.x][4]*S.days;
-  return Object.entries(t).filter(([,g])=>g>0).map(([x,g])=>[F[x][0]+(F[x][4]>=2?' (сухо)':''),x==='eggs'?Math.ceil(g/50)+' бр.':x==='olio'?Math.round(g/9)+' с.л.':g>=1000?(Math.ceil(g/50)/20).toFixed(2).replace(/0$/,'').replace('.',',')+' кг':Math.ceil(g/10)*10+' г',x])}
+cook(){const L=shop();return`<header class="hero w"><h1>Готвене</h1><p style="margin-top:8px;font-weight:600">Сурово тегло за обяд и вечеря</p><div class="strip">${L.filter(e=>e.x!=='olio').slice(0,6).map(e=>art(e.x)).join('')}</div></header>
+  <div class="sheet w"><div class="row" role="group" aria-label="Брой дни">${[1,2,3,4].map(d=>`<button id="d${d}" data-a="days" data-v="${d}" aria-pressed="${d===S.days}">${d} ${d===1?'ден':'дни'}</button>`).join('')}</div>
+  <table class="cols"><thead><tr><th>Продукт</th><th>Той</th><th>Тя</th><th>Общо</th></tr></thead><tbody>${L.map(e=>{const on=S.done.includes(e.x);return`<tr class="${on?'done':''}"><td><label><input type="checkbox" id="x-${e.x}" data-a="done" data-x="${e.x}" ${on?'checked':''}>${art(e.x)}<span>${e.n}</span></label></td>${e.v.map(g=>`<td>${g?amt(e.x,g):'–'}</td>`).join('')}<td>${amt(e.x,e.v[0]+e.v[1])}</td></tr>`}).join('')}</tbody></table>
+  <div class="row" style="margin-top:18px"><button id="copy" data-a="copy" aria-pressed="true">Копирай списъка</button>${S.done.length?'<button id="clear" data-a="clear">Изчисти отметките</button>':''}</div>
+  <div class="two sec"><div><h3>Съхранение</h3><p class="soft">В хладилника до 1–2 часа след готвене. Порциите за третия ден нататък замрази. Картофите омекват от замразяване, затова тях ги сготви за до 3 дни.</p></div><div><h3>Температура</h3><p class="soft">Пилето, пуешкото и каймата трябва да стигнат 74°C вътре. Филето се пече около 20–25 минути на 200°C.</p></div></div></div>`},
 
-function draw(){
-  const id=document.activeElement?.id,mi=S.tab,m=M[mi],r=[solve(mi,0),solve(mi,1)];
-  $('train').setAttribute('aria-pressed',S.train);
-  $('tabs').innerHTML=M.map((x,i)=>`<button id="t${i}" role="tab" data-i="${i}" aria-selected="${i===mi}">${x.n}</button>`).join('');
-  $('plates').innerHTML=r.map((l,w)=>`<div>${plate(l,!w)}${who[w].n}<span>${Math.round(sum(l)[0]/10)*10} kcal, ${Math.round(sum(l)[1])} г белтък</span></div>`).join('');
-  $('mname').textContent=m.n;
-  $('res').innerHTML='<tr><th>Продукт</th><th>Той</th><th>Тя</th></tr>'+r[0].map((e,i)=>`<tr><td><i style="background:${F[e.x][5]}"></i>${F[e.x][0]}</td><td>${show(e)}</td><td>${show(r[1][i])}</td></tr>`).join('');
-  $('pick').innerHTML=chips(mi,0,'Протеин','Един или два за микс',m.P)+chips(mi,1,mi===2?'Добавка':'Въглехидрат','Един или два за микс',m.C)+(m.V?chips(mi,2,m.vn,'Избери един',m.V):'');
-  const tot=[0,1].map(w=>M.map((_,i)=>sum(solve(i,w))).reduce((a,b)=>[a[0]+b[0],a[1]+b[1]],[0,0]));
-  const low=[0,1].filter(w=>sum(r[w])[1]<who[w].p*m.p*.82);
-  $('note').textContent=msg||(low.length?'Белтъкът тук е по-малко от целта'+(low.length===1?' за '+(low[0]?'нея':'него'):'')+'. Добави втори протеин, например '+(m.oil?'пилешко или риба тон.':'скир или извара.'):'');msg='';
-  $('tot').innerHTML=tot.map((t,w)=>`<div><h3>${who[w].n} <span style="font-weight:400">(${who[w].w})</span></h3><div class="big">${Math.round(t[0]/10)*10} kcal</div><div class="bar"><b style="width:${Math.min(100,t[1]/who[w].p*100)}%"></b></div><p class="soft">Белтък ${Math.round(t[1])} от ${who[w].p} г</p><div class="row st"><span>Цел в почивен ден: <b>${S.kc[w]} kcal</b></span><span class="row"><button id="k${w}m" data-w="${w}" data-d="-50" aria-label="По-малко калории">−</button><button id="k${w}p" data-w="${w}" data-d="50" aria-label="Повече калории">+</button></span></div></div>`).join('');
-  $('days').innerHTML=[1,2,3,4].map(d=>`<button id="d${d}" data-d="${d}" aria-pressed="${d===S.days}">${d} ${d===1?'ден':'дни'}</button>`).join('');
-  $('shop').innerHTML=shop().map(([n,g,x])=>`<tr><td><i style="background:${F[x][5]}"></i>${n}</td><td>${g}</td></tr>`).join('');
-  $('nut').setAttribute('aria-pressed',S.nuts);
-  const z=Z[S.shot],n=S.sd*2;
-  $('srec').innerHTML=Object.entries(Z).map(([k,v])=>`<button id="z-${k}" data-z="${k}" aria-pressed="${k===S.shot}">${v[0]}</button>`).join('');
-  $('sday').innerHTML=[7,14].map(d=>`<button id="sd${d}" data-d="${d}" aria-pressed="${d===S.sd}">${d} дни за двама</button>`).join('');
-  $('tray').innerHTML=`<b style="background:${z[1]}"></b>`.repeat(n*2);
-  $('sname').textContent=`${n} шота, ${n*2} кубчета`;$('sinfo').textContent=`${z[2]}. Около ${z[3]} kcal на шот.`;
-  $('sing').innerHTML=z[4].map(([a,g])=>`<tr><td>${a}</td><td>${g*n/14>=1000?String(+(g*n/14000).toFixed(2)).replace('.',',')+' кг':g*n/14+' г'}</td></tr>`).join('');
-  $('swarn').textContent=z[5];
-  if(id&&$(id)&&document.activeElement?.id!==id)$(id).focus({preventScroll:true});
-  try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}
-}
-const on=(i,f)=>$(i).addEventListener('click',e=>{const b=e.target.closest('button');if(b){f(b.dataset,b);$('said').textContent='';draw()}});
-on('tabs',d=>S.tab=+d.i);on('train',()=>S.train=!S.train);on('days',d=>S.days=+d.d);
-on('tot',d=>{const w=+d.w;S.kc[w]=Math.min(who[w].max,Math.max(who[w].min,S.kc[w]+ +d.d))});
-on('pick',d=>{const j=+d.j,a=S.s[S.tab][j],i=a.indexOf(d.x);
-  if(i>=0){if(a.length>1)a.splice(i,1);else if(j<2)msg='Трябва поне един избор. Натисни друг, за да смесиш, после махни този.'}
-  else{if(j===2)a.length=0;else if(a.length>1)a.shift();a.push(d.x)}});
-on('nut',()=>S.nuts=!S.nuts);on('srec',d=>S.shot=d.z);on('sday',d=>S.sd=+d.d);
-on('rand',()=>{const r=l=>l[Math.floor(Math.random()*l.length)];S.s=M.map(m=>[[r(m.P.filter(x=>x!=='km'))],[r(m.C)],m.V?[r(m.V)]:[]])});
-$('copy').addEventListener('click',async()=>{const t=`За готвене, ${S.days} ${S.days===1?'ден':'дни'}, за двама:\n`+shop().map(([n,g])=>`${n}: ${g}`).join('\n');
-  try{await navigator.clipboard.writeText(t);$('said').textContent='Копирано'}catch{$('said').textContent='Копирането не е позволено тук'}});
-const start=d=>{let v=d;if(!ok(v))try{v=JSON.parse(localStorage.getItem(KEY))}catch{}S=ok(v)?v:structuredClone(def);if(!Z[S.shot])S.shot='cit';if(S.sd!==14)S.sd=7;S.nuts=S.nuts!==false;draw()};
+shots(){const z=Z[S.shot],n=S.sd*2,I={'Портокали':'port','Лимони':'limon','Джинджифил':'djin','Моркови':'mork','Пресна куркума':'kurk','Цвекло':'cvek','Ябълки':'yab','Целина на стръкове':'cel','Спанак':'zel','Червени чушки':'chervena'},c=z[1];
+  return`<header class="hero w"><h1>Шотове</h1><p style="margin-top:8px;font-weight:600">2 кубчета замразен сок, 50 мл на човек</p><svg viewBox="0 0 320 130" style="display:block;width:min(100%,560px);margin:6px auto 0" aria-hidden="true">${glass(70,66,1.35,c)+glass(118,74,1.2,c)+cubeP(182,84,1.15,c)+cubeP(242,86,1.1,c)+cubeP(212,48,1.1,c)+cubeP(282,96,.75,c)}</svg></header>
+  <div class="sheet w"><div class="pick" id="ps" style="padding-top:0">${Object.keys(Z).filter(k=>!S.hs.includes(k)).map(k=>`<button class="t shot" id="z-${k}" data-a="${edit?'hshot':'shot'}" data-v="${k}" aria-pressed="${k===S.shot}">${edit?'<i>×</i>':''}<svg viewBox="0 0 110 84" aria-hidden="true">${glass(36,42,.95,Z[k][1])+cubeP(80,54,.85,Z[k][1])}</svg><span>${Z[k][0]}</span></button>`).join('')}</div>
+  <div class="row" style="margin-top:14px">${[7,14].map(d=>`<button id="sd${d}" data-a="sd" data-v="${d}" aria-pressed="${d===S.sd}">${d} дни за двама</button>`).join('')}<button id="edit" data-a="edit" aria-pressed="${edit}">${edit?'Готово':'Махни рецепта'}</button></div>
+  <div class="two sec"><div><h2>${z[0]}</h2><p class="soft">${n} шота, ${n*2} кубчета. ${z[2]}. Около ${z[3]} kcal на шот.</p><ul class="food">${z[4].map(([a,g])=>`<li>${art(I[a])}<span>${a}</span><b>${kg(g*n/14)}</b></li>`).join('')}</ul><p class="soft" style="margin-top:12px">${z[5]}</p></div>
+  <div><h2>Как се прави</h2><ol><li>Измий всичко. Обели цитрусите, джинджифила и цвеклото, махни семките на ябълките.</li><li>Пускай меките и твърдите продукти на редуване.</li><li>Разбъркай, налей във формите и замрази веднага.</li><li>На другия ден ги прехвърли в плик с дата. Ползвай ги до 2–3 месеца.</li><li>Размрази 2 кубчета за една нощ в хладилника или ги пусни във вода или скир.</li></ol><p class="soft">Шотът не замества зеленчуците в чинията: в сока почти няма фибри.</p></div></div></div>`},
+
+vitamins(){const w=S.w,her=w===1;const sup=[['Витамин D: да, през зимата','15–20 µg (600–800 IU) на ден с храна, от октомври до април. От храна трудно се стига до нормата. Без лекар не минавай 100 µg (4000 IU) общо на ден.'],['Омега-3: само ако не ядеш риба','Две порции риба седмично, едната мазна, стигат. Иначе капсула с поне 250 мг EPA и DHA общо на ден.'],['Магнезий: първо храната','Семки, овес, елда и бобови. От добавка най-много 250 мг на ден.'],
+  her?['Желязо: само след изследване','Нуждата ти е по-висока от неговата. Пускат се кръвна картина и феритин и лекарят решава. Не го пий „за всеки случай“.']:['Желязо: без добавка','Месото и бобовите покриват нормата ти. Излишното желязо се трупа, затова добавка се пие само при доказан дефицит.'],...(her?[['Фолиева киселина: при планирана бременност','400 µg на ден, започва се поне месец преди това.']]:[]),['Без нужда','Витамин C, B12 и мултивитамини, ако ядеш разнообразно с месо, яйца и млечни.']];
+  return`<header class="hero w"><div class="top">${persons()}</div><h1 style="margin-top:20px">Витамини за деня</h1><div class="strip">${['chervena','mork','zel','syomga','mix','eggs'].map(art).join('')}</div></header>
+  <div class="sheet w"><p class="soft" style="max-width:62ch">Норми на EFSA за здрав възрастен и храна, която ги покрива. Гледай средното за седмицата, не всеки ден поотделно. Страницата не смята какво има в избраното меню.</p>
+  <ul class="food" style="grid-template-columns:repeat(auto-fit,minmax(300px,1fr))">${VT.map((v,i)=>`<li style="align-items:start">${art(VA[i])}<span><h3>${v[0]}</h3><span class="soft" style="font-weight:400;display:block;line-height:1.35">${w?v[3]:v[3].replace(" След менопауза: 11 мг.","")}</span></span><b style="font-size:19px">${v[1+w]}</b></li>`).join('')}</ul></div>
+  <section class="sup w"><h2>Добавки за ${who[w].to}</h2><div class="two">${sup.map(s=>`<div><h3>${s[0]}</h3><p>${s[1]}</p></div>`).join('')}</div><p style="margin-top:20px">При лекарства, хронично заболяване, бременност или кърмене питай лекар или фармацевт преди добавка.</p></section>`},
+
+options(){const w=S.w,sw=(id,a,on,t,h)=>`<div class="set"><div><h3 id="l-${id}">${t}</h3><p class="soft">${h}</p></div><button class="sw" id="${id}" ${a} aria-pressed="${on}" aria-labelledby="l-${id}"></button></div>`;
+  return`<header class="hero w"><div class="top">${persons()}</div><h1 style="margin-top:20px">Опции за ${who[w].to}</h1><p style="margin-top:8px;font-weight:600">${who[w].w}</p></header>
+  <div class="sheet w"><div class="set"><div><h3>Калории в почивен ден</h3><p class="soft">Белтък ${who[w].p} г. В тренировъчен ден се добавят 150 kcal.</p></div><div class="step"><button id="k0" data-a="kc" data-v="-50" aria-label="По-малко калории">−</button><b>${S.kc[w]}</b><button id="k1" data-a="kc" data-v="50" aria-label="Повече калории">+</button></div></div>
+  ${sw('nuts','data-a="nuts"',S.nuts[w],'Ядки и семена, 20 г на ден','10 г тиквени семки и 10 г бадеми или слънчоглед в междинното. Калориите се вадят от обяда и вечерята.')}
+  ${sw('same','data-a="same"',S.same,'Ядем едно и също','Общо меню за двама ви, всеки със свои грамажи. Изключи го, за да избирате поотделно.')}
+  <div class="sec"><h2>Продукти за ${who[w].to}</h2><p class="soft">Натисни продукт, за да го махнеш или върнеш.${S.same?' При общо меню махнатото от единия липсва и при другия.':''}</p><input id="q" type="search" placeholder="Търси продукт" aria-label="Търси продукт" value="${q.replace(/[&"<>]/g,'')}"><div id="foods">${foods()}</div></div>
+  <div class="sec"><h2>Страници и рецепти</h2>${[['cook','Готвене','Списъкът с сурови количества'],['shots','Шотове','Кубчета замразен сок'],['vitamins','Витамини','Дневни норми и добавки']].map(p=>sw('g-'+p[0],`data-a="page" data-v="${p[0]}"`,!S.off.includes(p[0]),p[1],p[2].replace('с сурови','със сурови'))).join('')}
+  ${Object.keys(Z).map(k=>sw('h-'+k,`data-a="tshot" data-v="${k}"`,!S.hs.includes(k),'Шот: '+Z[k][0],Z[k][2])).join('')}</div>
+  <div class="sec"><button id="reset" data-a="reset">Върни всички продукти и страници</button></div>
+  <p class="soft sec" style="max-width:65ch">Стойностите са приблизителни, по стандартни хранителни таблици. Гледайте средното тегло за 2–3 седмици: ако той не сваля, намалете с 100–150 kcal, ако тя отслабва, добавете толкова. Всичко се пази само на този телефон.</p></div>`}};
+const foods=()=>{const w=S.w;return G.map(([t,l])=>{const f=l.filter(x=>F[x][0].toLowerCase().includes(q.toLowerCase()));return f.length?`<h3 style="margin-top:20px">${t}</h3><div class="all">${f.map(x=>{const off=S.hid[w].includes(x);return`<button class="t ${off?'off':''}" id="f-${x}" data-a="food" data-x="${x}" aria-pressed="false" aria-label="${F[x][0]}: ${off?'махнат, върни':'в менюто, махни'}">${art(x)}<span>${F[x][0]}${off?' (махнат)':''}</span></button>`}).join('')}</div>`:''}).join('')||'<p class="soft" style="margin-top:16px">Няма такъв продукт.</p>'};
+const kg=g=>g>=1000?(+(g/1000).toFixed(2)+'').replace('.',',')+' кг':Math.round(g)+' г';
+const amt=(x,g)=>x==='eggs'?g+' бр.':x==='olio'?g+' с.л.':kg(g);
+function shop(){const t={};for(const mi of[1,3])for(const w of[0,1])for(const e of solve(mi,w))if(e.g>0)(t[e.x]??=[0,0])[w]+=e.g/F[e.x][4]*S.days;
+  return Object.entries(t).map(([x,v])=>({x,n:F[x][0].replace(/^(Варени|Печени) к/,'К')+(F[x][4]>=2?' (сухо)':''),v:v.map(g=>!g?0:x==='eggs'?Math.ceil(g/50):x==='olio'?Math.ceil(g/13.5):Math.ceil(g/10-1e-6)*10)})).reduce((a,e)=>{const o=a.find(k=>k.n===e.n);if(o)o.v=o.v.map((g,i)=>g+e.v[i]);else a.push(e);return a},[])}
+const page=()=>{const h=location.hash.slice(1);return V[h]&&!S.off.includes(h)?h:'menu'};
+function draw(){const pg=page(),id=document.activeElement?.id,sc=[...document.querySelectorAll('.pick')].map(e=>[e.id,e.scrollLeft]);
+  document.body.className=pg==='cook'||pg==='shots'?'both':S.w?'her':'';
+  $('app').innerHTML=V[pg]();
+  $('nav').innerHTML=Object.entries(PG).filter(([k])=>!S.off.includes(k)).map(([k,v])=>`<a id="n-${k}" href="#${k}" ${k===pg?'aria-current="page"':''}><svg viewBox="0 0 24 24" aria-hidden="true">${v[1]}</svg>${v[0]}</a>`).join('');
+  for(const[i,x]of sc)if($(i))$(i).scrollLeft=x;
+  if(id&&$(id)&&id!=='q')$(id).focus({preventScroll:true});
+  try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}}
+function toast(t,back){clearTimeout(tm);undo=back||null;$('toast').innerHTML=`<span></span>${back?'<button data-a="undo">Върни</button>':''}`;$('toast').firstChild.textContent=t;$('toast').hidden=false;tm=setTimeout(()=>$('toast').hidden=true,back?6000:3200)}
+function hide(x){const b=cl(S);S.hid[S.w].push(x);if(fix())toast(F[x][0]+' е махнат',b);else{S=b;toast('Остави поне един продукт за всяко хранене')}}
+const A={
+who:d=>{S.w=+d.v},tab:d=>{S.tab=+d.v},days:d=>{S.days=+d.v},shot:d=>{S.shot=d.v},sd:d=>{S.sd=+d.v},edit:()=>{edit=!edit},
+train:()=>{S.train[S.w]=!S.train[S.w]},nuts:()=>{S.nuts[S.w]=!S.nuts[S.w]},
+kc:d=>{const w=S.w,n=S.kc[w]+ +d.v;if(n<who[w].min||n>who[w].max)toast(`Границите тук са ${who[w].min}–${who[w].max} kcal`);else S.kc[w]=n},
+same:()=>{const b=cl(S);S.same=!S.same;if(S.same){S.s[1-S.w]=cl(S.s[S.w]);if(!fix()){S=b;toast('Махнатите продукти не оставят общо меню. Върни няколко.')}}},
+pick:d=>{const j=+d.j,a=S.s[S.w][S.tab][j],i=a.indexOf(d.x);if(i>=0){if(a.length>1)a.splice(i,1);else return toast('Избери друг продукт, за да смениш този')}else{if(j===2)a.length=0;else if(a.length>1)a.shift();a.push(d.x)}if(S.same)S.s[1-S.w]=cl(S.s[S.w])},
+hide:d=>hide(d.x),food:d=>{const h=S.hid[S.w],i=h.indexOf(d.x);if(i>=0){h.splice(i,1);fix()}else hide(d.x)},
+hshot:d=>{if(S.hs.length>=Object.keys(Z).length-1)return toast('Остави поне една рецепта');const b=cl(S);S.hs.push(d.v);fixShot();toast(Z[d.v][0]+' е махнат',b)},
+tshot:d=>{const i=S.hs.indexOf(d.v);if(i>=0)S.hs.splice(i,1);else A.hshot(d)},
+page:d=>{const i=S.off.indexOf(d.v);i>=0?S.off.splice(i,1):S.off.push(d.v)},
+reset:()=>{const b=cl(S);S.hid=[[],[]];S.hs=[];S.off=[];toast('Всичко е върнато',b)},
+undo:()=>{if(undo)norm(undo);undo=null;$('toast').hidden=true},
+done:d=>{const i=S.done.indexOf(d.x);i>=0?S.done.splice(i,1):S.done.push(d.x)},clear:()=>{S.done=[]},
+rand:()=>{const r=l=>l[Math.floor(Math.random()*l.length)],w=S.w;S.s[w]=M.map((m,mi)=>[0,1,2].map(j=>{const v=vis(mi,j,w);return v.length?[r(v)]:[]}));if(S.same)S.s[1-w]=cl(S.s[w])},
+copy:async()=>{const t=`За готвене, ${S.days} ${S.days===1?'ден':'дни'}, за двама:\n`+shop().map(e=>`${e.n}: ${amt(e.x,e.v[0]+e.v[1])}`).join('\n');try{await navigator.clipboard.writeText(t);toast('Списъкът е копиран')}catch{toast('Копирането не е позволено тук')}}};
+document.addEventListener('click',e=>{const b=e.target.closest('button[data-a]');if(b){A[b.dataset.a](b.dataset);draw()}});
+document.addEventListener('change',e=>{if(e.target.dataset.a==='done'){A.done(e.target.dataset);draw()}});
+document.addEventListener('input',e=>{if(e.target.id==='q'){q=e.target.value;$('foods').innerHTML=foods()}});
+addEventListener('hashchange',()=>{edit=false;q='';draw();scrollTo(0,0)});
+const start=d=>{let v=d&&d.s?d:null;for(const k of[KEY,OLD])if(!v)try{v=JSON.parse(localStorage.getItem(k))}catch{}norm(v);draw()};
 const hot=window.claude?.hot;hot?.snapshot?.(()=>S);hot?.ready?hot.ready(start):start(hot?.data);
 }</script>
 </body></html>
